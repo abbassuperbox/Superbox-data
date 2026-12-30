@@ -1,0 +1,127 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><!--ui:10--><script>
+if(!window.__u){try{const u=localStorage.ui,v=u&&+(u.match(/<!--ui:(\d+)-->/)||[])[1];
+if(localStorage.boot=='1'){localStorage.bad=u||'';localStorage.removeItem('ui');localStorage.boot='0'}
+else if(v>10){window.__u=1;localStorage.boot='1';document.open();document.write(u);document.close()}}catch(e){}}
+</script><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box;margin:0;font-family:sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:#000;color:#fff;padding-bottom:84px}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 16px}
+h1{font-size:24px;direction:ltr;letter-spacing:-1px}h1 b{color:#ff3d57}
+h2{font-size:17px;margin:22px 16px 10px}
+button{border:0;border-radius:8px;padding:11px 18px;font-size:14px;background:#232733;color:#fff}
+.main{background:#ff3d57;font-weight:bold}
+input,select{width:100%;padding:13px;border-radius:10px;border:0;background:#1a1d27;color:#fff;font-size:16px;margin-bottom:8px}
+.pad{padding:0 16px}
+.hero{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.slide{flex:0 0 100%;height:56vh;min-height:320px;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:20px;text-align:center;background-size:cover;background-position:center}
+.slide h3{font-size:30px;margin-bottom:6px}.slide small{color:#d0d3dc;margin-bottom:14px}
+.row{display:flex;gap:10px;overflow-x:auto;padding:0 16px;scrollbar-width:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:12px;padding:0 16px}
+.row .card{flex:0 0 118px}
+.art{aspect-ratio:2/3;border-radius:8px;display:flex;align-items:flex-end;justify-content:center;text-align:center;padding:10px;font-weight:bold;background-size:cover;background-position:center}
+.card small{color:#8d93a3;display:block;margin-top:5px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:0 16px 14px}.chips button{border-radius:20px;white-space:nowrap}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#11131a;border-top:1px solid #222}
+nav button{flex:1;background:none;padding:10px 2px;color:#8d93a3;font-size:12px}
+nav i{display:block;font-style:normal;font-size:21px;margin-bottom:3px}
+nav button.on{color:#ff3d57}
+#page{position:fixed;inset:0;background:#0b0d12;overflow:auto;display:none;z-index:2;padding-bottom:30px}
+.back{position:absolute;top:12px;right:12px;z-index:3;background:#0009}
+.acts{display:flex;gap:8px;padding:0 16px;flex-wrap:wrap}
+.ep{display:block;width:calc(100% - 32px);margin:0 16px 8px;text-align:right;padding:16px}
+video{width:100%;background:#000;display:block}
+p{line-height:1.8;margin:12px 16px;color:#b9bfce}
+</style><style>.top{display:flex;gap:10px}.top button{width:42px;height:42px;padding:0;border-radius:50%;background:#171a22;display:grid;place-items:center}
+.me{text-align:center;padding-top:70px}.av{width:88px;height:88px;border-radius:50%;margin:0 auto 12px;background:#e8101c;display:grid;place-items:center;font-size:36px;font-weight:bold}</style><style>#page{background:#000}
+.back{position:absolute;top:10px;right:10px;width:36px;height:36px;padding:0;border-radius:50%;background:#0006;display:grid;place-items:center}
+.dh{height:52vh;min-height:300px;display:flex;align-items:flex-end;background-size:cover;background-position:center top}
+.dh>div{width:100%;padding:70px 16px 12px;background:linear-gradient(transparent,#000d 55%,#000)}.dh h2{margin:0 0 8px;font-size:26px}
+.meta{display:flex;flex-wrap:wrap;gap:6px}.meta span{font-size:12px;background:#ffffff1f;border-radius:6px;padding:4px 9px}
+#player video,#player iframe{margin-top:56px}
+.two{display:flex;gap:10px;padding:14px 16px 0}.two button{flex:1;padding:15px 8px;font-size:15px;border-radius:10px}.two .main{flex:1.4;font-size:17px;background:#e8101c}
+.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}#more{background:none;color:#ff4d57;padding:0 16px;font-weight:bold}
+.eps{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px;padding:0 16px}
+.card2{background:#15171e;padding:14px 6px;border:1px solid #262a35}.card2 i{display:grid;place-items:center;width:34px;height:34px;margin:0 auto 8px;border-radius:50%;background:#e8101c;font-style:normal}.card2.now{border-color:#e8101c;background:#2a0d12}</style></head><body><style>
+#splash{position:fixed;inset:0;z-index:9;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;animation:out .6s 2.8s forwards}
+#splash img{width:88%;max-width:460px;animation:reveal 1.3s .2s cubic-bezier(.2,.7,.2,1) both,beat .8s 1.6s ease-in-out}
+#splash div{width:150px;height:3px;margin-top:24px;background:#e8101c;box-shadow:0 0 14px #e8101c;animation:line 2.4s .3s ease-in-out both}
+@keyframes reveal{from{opacity:0;transform:scale(.82);clip-path:inset(0 50% 0 50%)}to{opacity:1;transform:scale(1);clip-path:inset(0 0 0 0)}}
+@keyframes beat{50%{transform:scale(1.06);filter:brightness(1.25)}}
+@keyframes line{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes out{to{opacity:0;visibility:hidden}}
+</style><div id="splash"><img src="logo.jpg" alt="Superbox"><div></div></div>
+
+<header><img src="logo.jpg" alt="Superbox" style="height:44px;direction:ltr"><div class="top"><button aria-label="بحث" onclick="openSearch()"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button><button aria-label="الملف الشخصي" onclick="profile()"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 15-5 16 0"/></svg></button></div></header>
+<main id="list"></main><section id="page"></section><nav></nav>
+<script>
+const BBB='https://download.blender.org/peach/bigbuckbunny_movies/BigBuckBunny_320x180.mp4';
+const demo=[
+{id:1,g:'رسوم متحركة',t:'Big Buck Bunny',k:'m',y:2008,d:'فيلم رسوم متحركة قصير مفتوح المصدر من Blender.',u:BBB},
+{id:2,g:'مغامرة',t:'رحلة الشمال',k:'m',y:2025,d:'عنوان تجريبي: مغامرة عبر الجبال.'},
+{id:3,g:'غموض',t:'ليلة المرفأ',k:'m',y:2024,d:'عنوان تجريبي: غموض في مدينة ساحلية.'},
+{id:4,g:'كوميديا',t:'بيت الجيران',k:'s',y:2026,d:'عنوان تجريبي: مسلسل كوميدي عائلي.',e:['','','']},
+{id:5,g:'دراما',t:'المحطة الأخيرة',k:'s',y:2025,d:'عنوان تجريبي: دراما تشويق.',e:['','','','']},
+{id:6,g:'مغامرة',t:'وادي الصقور',k:'m',y:2026,d:'عنوان تجريبي: رحلة بحث في الصحراء.'},
+{id:7,g:'دراما',t:'رسائل متأخرة',k:'m',y:2023,d:'عنوان تجريبي: قصة عائلة.'},
+{id:8,g:'غموض',t:'الغرفة السابعة',k:'s',y:2026,d:'عنوان تجريبي: لغز في فندق قديم.',e:['','','']}];
+const get=k=>{try{return JSON.parse(localStorage[k])}catch(e){return[]}};
+const put=(k,v)=>{try{localStorage[k]=JSON.stringify(v)}catch(e){}};
+let cfg=get('cfg'),cache=get('cache'),base=Array.isArray(cache)&&cfg.o?cache:demo,fav=get('fav'),seen=get('seen'),tab=0,cur,genre='';
+const $=s=>document.querySelector(s),all=()=>base,find=id=>all().find(x=>x.id==id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const colors=['#8e1f3a','#12624f','#3d2f7d','#9a4d0e','#14507a'];
+const art=x=>`background-image:linear-gradient(transparent 45%,#0b0d12f0)${x.p?`,url('${esc(encodeURI(x.p).replace(/'/g,'%27'))}')`:''};background-color:${colors[x.id%5]}`;
+const kind=x=>[x.k=='m'?'فيلم':'مسلسل',x.g,x.y].filter(Boolean).map(esc).join('، ');
+const card=x=>`<article class="card" onclick="openItem(${x.id})"><div class="art" style="${art(x)}">${esc(x.t)}</div><small>${kind(x)}</small></article>`;
+const row=(n,a)=>a.length?`<h2>${n}</h2><div class="row">${a.map(card).join('')}</div>`:'';
+const grid=a=>a.length?`<div class="grid">${a.map(card).join('')}</div>`:'<p>لا توجد عناوين هنا بعد.</p>';
+const tabs=[['⌂','الرئيسية'],['▶','أفلام'],['▤','مسلسلات'],['⌕','بحث'],['♥','قائمتي']];
+function draw(){
+ $('nav').innerHTML=tabs.map((n,i)=>i==3?'':`<button class="${i==tab?'on':''}" onclick="tab=${i};genre='';draw();scrollTo(0,0)"><i>${n[0]}</i>${n[1]}</button>`).join('');
+ const a=all(),m=a.filter(x=>x.k=='m'),s=a.filter(x=>x.k=='s');let h='';
+ if(tab==0){h='<div class="hero">'+a.slice().reverse().slice(0,4).map(x=>`<div class="slide" style="${art({...x,p:x.b||x.p})}"><h3>${esc(x.t)}</h3><small>${kind(x)}</small><button class="main" onclick="openItem(${x.id})">▶ شاهد الآن</button></div>`).join('')+'</div>'+
+  row('تابع المشاهدة',seen.map(find).filter(Boolean))+row('أضيف حديثاً',a.slice().reverse())+row('أفلام',m)+row('مسلسلات',s)}
+ else if(tab<3){const l=tab==1?m:s,gs=[...new Set(l.map(x=>x.g).filter(Boolean))];
+  h='<div class="chips">'+['',...gs].map(g=>`<button class="${g==genre?'main':''}" data-g="${esc(g)}" onclick="genre=this.dataset.g;draw()">${esc(g)||'الكل'}</button>`).join('')+'</div>'+grid(l.filter(x=>!genre||x.g==genre))}
+ else if(tab==3){h='<div class="pad"><input id="q" placeholder="ابحث باسم الفيلم أو المسلسل" oninput="find_()"></div><div id="res">'+grid(a)+'</div>'}
+ else h=grid(a.filter(x=>fav.includes(x.id)));
+ $('#list').innerHTML=h}
+function openSearch(){tab=3;genre='';draw();scrollTo(0,0);$('#q').focus()}
+function profile(){const n=get('name'),name=typeof n=='string'?n:'';
+ show(`<div class="me"><div class="av">${esc(name.charAt(0)||'S')}</div><h2>${esc(name||'ملفي الشخصي')}</h2></div><div class="pad"><input id="nm" placeholder="اسمك" value="${esc(name)}"><button class="main" onclick="put('name',$('#nm').value.trim());profile()">حفظ الاسم</button></div><h2>المكتبة</h2><button class="ep" onclick="goBack();tab=4;draw()">قائمتي</button><button class="ep" onclick="sync(true)">تحديث المكتبة</button><button class="ep" onclick="settings()">ربط المكتبة</button>`+row('شاهدتها مؤخراً',seen.map(find).filter(Boolean))+'<p style="font-size:11px;direction:ltr">This product uses the TMDB API but is not endorsed or certified by TMDB.</p>')}
+function find_(){const q=$('#q').value.trim().toLowerCase();$('#res').innerHTML=grid(all().filter(x=>x.t.toLowerCase().includes(q)))}
+function show(h){$('#page').innerHTML='<button class="back" aria-label="رجوع" onclick="goBack()"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>'+h;$('#page').style.display='block';$('#page').scrollTop=0}
+function goBack(){if($('#page').style.display!='block')return false;$('#page').innerHTML='';$('#page').style.display='none';draw();return true}
+function openItem(id){cur=find(id);const x=cur,img=x.b||x.p;
+ const meta=[x.k=='m'?'فيلم':'مسلسل',x.g,x.y,x.r?'★ '+x.r:''].filter(Boolean).map(v=>`<span>${esc(v)}</span>`).join('');
+ show(`<div id="player"><div class="dh" style="background-color:${colors[x.id%5]};${img?`background-image:url('${esc(encodeURI(img).replace(/'/g,'%27'))}')`:''}"><div><h2>${esc(x.t)}</h2><div class="meta">${meta}</div></div></div></div><h2 id="pt" hidden>${esc(x.t)}</h2>
+ <div class="two"><button class="main" onclick="watch()">▶ شاهد الآن</button><button id="f" onclick="toggle()"></button></div>
+ <p id="ds" class="clamp">${esc(x.d||'')}</p><button id="more" hidden onclick="more_()">اقرأ المزيد</button><div id="eps"></div>`+row('قد يعجبك',all().filter(i=>i.k==x.k&&i.id!=id)));
+ label();const d=$('#ds');$('#more').hidden=!(d.scrollHeight>d.clientHeight+2||(x.d||'').length>140);if(x.k=='s')season(seasonOf(0))}
+const seasonOf=i=>cur.sn?cur.sn[i]:1;
+function season(n){const ids=cur.e.map((u,i)=>i).filter(i=>seasonOf(i)==n),list=[...new Set(cur.e.map((u,i)=>seasonOf(i)))];
+ $('#eps').innerHTML='<h2>الحلقات</h2><div class="chips">'+list.map(s=>`<button class="${s==n?'main':''}" onclick="season(${+s})">الموسم ${+s}</button>`).join('')+'</div><div class="eps">'+ids.map((i,j)=>`<button class="card2" id="e${i}" onclick="playEp(${i})"><i>▶</i>الحلقة ${j+1}</button>`).join('')+'</div>'}
+function playEp(i){play(cur.e[i]);$('#pt').hidden=false;document.querySelectorAll('.card2').forEach(c=>c.classList.toggle('now',c.id=='e'+i))}
+function watch(){if(cur.k=='s'){season(seasonOf(0));playEp(0)}else{play(cur.u);$('#pt').hidden=false}}
+function more_(){const c=$('#ds').classList.toggle('clamp');$('#more').textContent=c?'اقرأ المزيد':'عرض أقل'}
+function label(){$('#f').textContent=fav.includes(cur.id)?'إزالة من قائمتي':'أضف إلى قائمتي'}
+function toggle(){fav=fav.includes(cur.id)?fav.filter(i=>i!=cur.id):fav.concat(cur.id);put('fav',fav);label()}
+function play(u){if(u){seen=[cur.id].concat(seen.filter(i=>i!=cur.id)).slice(0,10);put('seen',seen)}$('#player').innerHTML=u&&!/\.(mp4|webm|mkv|m3u8)(\?|$)/i.test(u)&&u.startsWith('https://')?`<iframe allowfullscreen allow="autoplay" style="width:100%;aspect-ratio:16/9;border:0" src="${esc(u)}"></iframe>`:u?`<video controls autoplay src="${esc(u)}" onerror="this.outerHTML='<p>تعذر تشغيل الفيديو. تحقق من الرابط والإنترنت.</p>'"></video>`:'<p>لا يوجد فيديو لهذا العنوان بعد.</p>';$('#page').scrollTop=0}
+function settings(){show(`<h2 style="margin-top:70px">ربط المكتبة</h2><div class="pad"><input id="o" dir="ltr" placeholder="اسم مستخدم GitHub" value="${esc(cfg.o||'')}"><input id="r" dir="ltr" placeholder="اسم المستودع" value="${esc(cfg.r||'superbox-data')}"><button class="main" onclick="link()">ربط وتحديث</button></div>`)}
+function link(){cfg={o:$('#o').value.trim(),r:$('#r').value.trim()};put('cfg',cfg);goBack();sync(true)}
+const raw=f=>`https://raw.githubusercontent.com/${cfg.o}/${cfg.r}/HEAD/${f}?t=${Date.now()}`;
+const json=async u=>{const r=await fetch(u);if(!r.ok)throw Error(r.status);return r.json()};
+async function fromTmdb(x,key){const tv=x.type=='tv',url=l=>`https://api.themoviedb.org/3/${tv?'tv':'movie'}/${+x.tmdb_id}?api_key=${encodeURIComponent(key)}&language=${l}`;
+ const d=await json(url('ar-SA'));if(!d.overview)d.overview=(await json(url('en-US'))).overview;
+ const e=[],l=[],sn=[];if(tv)Object.entries(x.seasons||{1:x.episodes||[]}).forEach(([s,a])=>a.forEach((u,i)=>{e.push(u);sn.push(+s);l.push(`الموسم ${s}، الحلقة ${i+1}`)}));
+ const im=(f,w)=>f?'https://image.tmdb.org/t/p/'+w+f:'';
+ return{id:x.tmdb_id*2+(tv?1:0),k:tv?'s':'m',t:d.title||d.name,y:(d.release_date||d.first_air_date||'').slice(0,4),g:d.genres&&d.genres[0]?d.genres[0].name:'',d:d.overview,p:im(d.poster_path,'w342'),b:im(d.backdrop_path,'w780'),r:d.vote_average?d.vote_average.toFixed(1):'',sn,u:x.url,e,l}}
+async function sync(say){if(!cfg.o){if(say)settings();return}
+ try{const a=await fetch(raw('app.html'));if(a.ok){const u=await a.text();if(u.includes('<!--ui:')&&u.trim().endsWith('</html>')&&u!==localStorage.bad)localStorage.ui=u}}catch(e){}
+ try{const key=(await json(raw('config.json'))).tmdb,list=await json(raw('movies.json'));
+ const d=(await Promise.all(list.map(x=>fromTmdb(x,key).catch(()=>null)))).filter(Boolean);if(list.length&&!d.length)throw 0;
+ base=d;put('cache',d);if($('#page').style.display!='block'&&tab!=3)draw();if(say)alert('تم تحديث المكتبة')}
+ catch(e){if(say)alert('تعذر التحديث. تأكد من الإنترنت والربط، وأنك نشرت عملاً من تطبيق الأدمن.')}}
+draw();try{localStorage.boot="0"}catch(e){}sync();
+</script></body></html>
