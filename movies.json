@@ -39,6 +39,96 @@
       "name": "سيرفر 2",
       "url": "https://aflm-s5-njh.cdnz.quest/yh5chvdwmhikjnl75yv2ryzaw7no32lydfm6wxcxjxw746rkoindalrxqaoa/v.mp4"
      }
+    ],
+    [
+     {
+      "name": "سيرفر 1",
+      "url": "https://usercontent-media-cdn-w6d24ewyqo0vrnypcosp.latencywriter-uplink.com/engine/hls2-c/01/19234/mqckujxavvvh_,n,.urlset/master.m3u8?t=ymKqWj39xeXLU9B8CHNmkGpU4csHirEFAr59OKOp_Ho&s=1798734331&e=14400&f=96174459&node=N/G76mykTHOFx8msbPormB+ZjxjrSOGLNgZhimOxcEQ=&i=0.1&sp=2500&asn=207598&q=n&rq=IiMLUQBZ2w71Ti6Ft6yjzRHyJL53kJxnELyjAmST"
+     },
+     {
+      "name": "سيرفر 2",
+      "url": "https://aflm-srv1-lkf.cdnz.quest/yh5chx3wmhikjnl75yv2r2zqxwbngnwsz34ggn5sxbhb7aepot7azeiaogrq/v.mp4"
+     }
+    ],
+    [
+     {
+      "name": "سيرفر 1",
+      "url": "https://usercontent-media-cdn-w6d2bxh6u9xm267xdsgo.latencywriter-uplink.com/engine/hls2-c/01/19235/kqyoehbqfiog_,n,.urlset/master.m3u8?t=jbdGwdifqI_f5x544RH4AxueleJ0J2Js9Ni4bZ7jlo4&s=1798734855&e=14400&f=96175372&node=yJCPIyb458N6p1htWBaV8e1XplN4caH/F7DUy6v6bBU=&i=0.1&sp=2500&asn=207598&q=n&rq=IiMLUQBZ2w71Ti6Ft6yjzRHyJL53kJxnELyjAmST"
+     },
+     {
+      "name": "سيرفر 2",
+      "url": "https://usercontent-media-cdn-w6d2bxh6u9xm267xdsgo.latencywriter-uplink.com/engine/hls2-c/01/19235/kqyoehbqfiog_,n,.urlset/index-v1.m3u8?t=jbdGwdifqI_f5x544RH4AxueleJ0J2Js9Ni4bZ7jlo4&s=1798734855&e=14400&f=96175372&node=yJCPIyb458N6p1htWBaV8e1XplN4caH/F7DUy6v6bBU=&i=0.1&sp=2500&asn=207598&q=n&rq=IiMLUQBZ2w71Ti6Ft6yjzRHyJL53kJxnELyjAmST"
+     }
+    ],
+    [
+     {
+      "name": "سيرفر 1",
+      "url": "https://usercontent-media-cdn-w6d2wxoegnr3ejk5gd86.latencywriter-uplink.com/engine/hls2-c/01/19235/azt1o2drxdty_,n,.urlset/master.m3u8?t=oU2ra8kCfa5WKikU-h0oG43KePpqtpqUHATaqLqTo90&s=1798735037&e=14400&f=96175986&node=fef6Afd0XXTv8B0DQjgz0KpG+LXlkX8p58IpJ2tB3Ok=&i=0.1&sp=2500&asn=207598&q=n&rq=IiMLUQBZ2w71Ti6Ft6yjzRHyJL53kJxnELyjAmST"
+     },
+     {
+      "name": "سيرفر 2",
+      "url": "https://usercontent-media-cdn-w6d2wxoegnr3ejk5gd86.latencywriter-uplink.com/engine/hls2-c/01/19235/azt1o2drxdty_,n,.urlset/init-v1.mp4?t=oU2ra8kCfa5WKikU-h0oG43KePpqtpqUHATaqLqTo90&s=1798735037&e=14400&f=96175986&node=fef6Afd0XXTv8B0DQjgz0KpG+LXlkX8p58IpJ2tB3Ok=&i=0.1&sp=2500&asn=207598&q=n&rq=IiMLUQBZ2w71Ti6Ft6yjzRHyJL53kJxnELyjAmST"
+     }
+    ],
+    [
+     {
+      "name": "سيرفر 1",
+      "url": "https://usercontent-media-cdn-w6d2yj6xrsgmoqrlykkp.latencywriter-uplink.com/engine/hls2/01/19235/zkfk9vbe63hr_,n,.urlset/master.m3u8?t=yJ3Nhe_siQp7CktnZ1LC-FrexCT0SmRPddAQq2WLBmY&s=1798735094&e=14400&f=96176391&node=lMeMBCL1RDL2lntCvWd+jWioT8R7XaOJ0q2wAN+jPDI=&i=0.1&sp=2500&asn=207598&q=n&rq=IiMLUQBZ2w71Ti6Ft6yjzRHyJL53kJxnELyjAmST"
+     },
+     {
+      "name": "سيرفر 2",
+      "url": "https://usercontent-media-cdn-w6d2yj6xrsgmoqrlykkp.latencywriter-uplink.com/engine/hls2/01/19235/zkfk9vbe63hr_,n,.urlset/init-v1.mp4?t=yJ3Nhe_siQp7CktnZ1LC-FrexCT0SmRPddAQq2WLBmY&s=1798735094&e=14400&f=96176391&node=lMeMBCL1RDL2lntCvWd+jWioT8R7XaOJ0q2wAN+jPDI=&i=0.1&sp=2500&asn=207598&q=n&rq=IiMLUQBZ2w71Ti6Ft6yjzRHyJL53kJxnELyjAmST"
+     }
+    ],
+    [
+     {
+      "name": "سيرفر 1",
+      "url": "https://usercontent-media-cdn-w6d2d9pf6vphkjtcy3k5.latencywriter-uplink.com/engine/hls2-c/01/19235/cghop66pigar_,n,.urlset/master.m3u8?t=A11QueItCnLIXjr0TioyVHAckuoJhhv5tdHyat6tZYs&s=1798735135&e=14400&f=96177198&node=CatogKv06NyslfS3spcIlYvR8c+jX7buY1Hn4Peu8/4=&i=0.1&sp=2500&asn=207598&q=n&rq=IiMLUQBZ2w71Ti6Ft6yjzRHyJL53kJxnELyjAmST"
+     },
+     {
+      "name": "سيرفر 2",
+      "url": "https://usercontent-media-cdn-w6d2d9pf6vphkjtcy3k5.latencywriter-uplink.com/engine/hls2-c/01/19235/cghop66pigar_,n,.urlset/init-v1.mp4?t=A11QueItCnLIXjr0TioyVHAckuoJhhv5tdHyat6tZYs&s=1798735135&e=14400&f=96177198&node=CatogKv06NyslfS3spcIlYvR8c+jX7buY1Hn4Peu8/4=&i=0.1&sp=2500&asn=207598&q=n&rq=IiMLUQBZ2w71Ti6Ft6yjzRHyJL53kJxnELyjAmST"
+     }
+    ],
+    [
+     {
+      "name": "سيرفر 1",
+      "url": "https://usercontent-media-cdn-w6d2nmlnmbv9vyqnpmlh.latencywriter-uplink.com/engine/hls2-c/01/19235/knbvhcckitxg_,n,.urlset/master.m3u8?t=P0UREkuGQtBTgKnNEp8cbWD64w7zDNWdZvYmjwrioQk&s=1798735175&e=14400&f=96177208&node=Dboe2dQdJ65w4E9azG6vnDXzsebIfa7wG0FnNWCve98=&i=0.1&sp=2500&asn=207598&q=n&rq=IiMLUQBZ2w71Ti6Ft6yjzRHyJL53kJxnELyjAmST"
+     },
+     {
+      "name": "سيرفر 2",
+      "url": "https://usercontent-media-cdn-w6d2nmlnmbv9vyqnpmlh.latencywriter-uplink.com/engine/hls2-c/01/19235/knbvhcckitxg_,n,.urlset/init-v1.mp4?t=P0UREkuGQtBTgKnNEp8cbWD64w7zDNWdZvYmjwrioQk&s=1798735175&e=14400&f=96177208&node=Dboe2dQdJ65w4E9azG6vnDXzsebIfa7wG0FnNWCve98=&i=0.1&sp=2500&asn=207598&q=n&rq=IiMLUQBZ2w71Ti6Ft6yjzRHyJL53kJxnELyjAmST"
+     }
+    ],
+    [
+     {
+      "name": "سيرفر 1",
+      "url": "https://usercontent-media-cdn-w6d2f5dn1ztdkilquwfc.latencywriter-uplink.com/engine/hls2/01/19235/n7kxmeujcuom_,n,.urlset/master.m3u8?t=Do2TW1DoKzxq5JoF4G-vy9dU30I59o9e30DEALQj5I4&s=1798735232&e=14400&f=96178449&node=PFCQQhOVwGpVrQtM0IR7ZYQ3OE5UwjuNk8t5SQYTN7g=&i=0.1&sp=2500&asn=207598&q=n&rq=IiMLUQBZ2w71Ti6Ft6yjzRHyJL53kJxnELyjAmST"
+     },
+     {
+      "name": "سيرفر 2",
+      "url": "https://usercontent-media-cdn-w6d2f5dn1ztdkilquwfc.latencywriter-uplink.com/engine/hls2/01/19235/n7kxmeujcuom_,n,.urlset/init-v1.mp4?t=Do2TW1DoKzxq5JoF4G-vy9dU30I59o9e30DEALQj5I4&s=1798735232&e=14400&f=96178449&node=PFCQQhOVwGpVrQtM0IR7ZYQ3OE5UwjuNk8t5SQYTN7g=&i=0.1&sp=2500&asn=207598&q=n&rq=IiMLUQBZ2w71Ti6Ft6yjzRHyJL53kJxnELyjAmST"
+     }
+    ],
+    [
+     {
+      "name": "سيرفر 1",
+      "url": "https://usercontent-media-cdn-w6d2ucluajup8gvirr24.latencywriter-uplink.com/engine/hls2-c/01/19235/ufeigegu53ol_,n,.urlset/master.m3u8?t=j0EYptJIqxxcwBBkUjeabbbyvYVNRCyGZcDxVX9Fi9o&s=1798735296&e=14400&f=96178499&node=yJCPIyb458N6p1htWBaV8e1XplN4caH/F7DUy6v6bBU=&i=0.1&sp=2500&asn=207598&q=n&rq=IiMLUQBZ2w71Ti6Ft6yjzRHyJL53kJxnELyjAmST"
+     },
+     {
+      "name": "سيرفر 2",
+      "url": "https://usercontent-media-cdn-w6d2ucluajup8gvirr24.latencywriter-uplink.com/engine/hls2-c/01/19235/ufeigegu53ol_,n,.urlset/init-v1.mp4?t=j0EYptJIqxxcwBBkUjeabbbyvYVNRCyGZcDxVX9Fi9o&s=1798735296&e=14400&f=96178499&node=yJCPIyb458N6p1htWBaV8e1XplN4caH/F7DUy6v6bBU=&i=0.1&sp=2500&asn=207598&q=n&rq=IiMLUQBZ2w71Ti6Ft6yjzRHyJL53kJxnELyjAmST"
+     }
+    ],
+    [
+     {
+      "name": "سيرفر 1",
+      "url": "https://usercontent-media-cdn-w6d2hagvc9tq1t1gnze7.latencywriter-uplink.com/engine/hls2/01/19235/4mfninrexjtt_,n,.urlset/master.m3u8?t=cVMYVRdnCDaDMzs3k3wSQNff7W8IAp1rSjVmEDDU4QU&s=1798735361&e=14400&f=96178447&node=yPckzYpBfZ7olwgKremUx6EpjPmdERHbWsSs9qq9zjg=&i=0.1&sp=2500&asn=207598&q=n&rq=IiMLUQBZ2w71Ti6Ft6yjzRHyJL53kJxnELyjAmST"
+     },
+     {
+      "name": "سيرفر 2",
+      "url": "https://usercontent-media-cdn-w6d2hagvc9tq1t1gnze7.latencywriter-uplink.com/engine/hls2/01/19235/4mfninrexjtt_,n,.urlset/init-v1.mp4?t=cVMYVRdnCDaDMzs3k3wSQNff7W8IAp1rSjVmEDDU4QU&s=1798735361&e=14400&f=96178447&node=yPckzYpBfZ7olwgKremUx6EpjPmdERHbWsSs9qq9zjg=&i=0.1&sp=2500&asn=207598&q=n&rq=IiMLUQBZ2w71Ti6Ft6yjzRHyJL53kJxnELyjAmST"
+     }
     ]
    ]
   }
