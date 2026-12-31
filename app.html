@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<!--ui:22-->
+<!--ui:23-->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Superbox</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.13/hls.min.js"></script>
@@ -71,7 +71,10 @@ p{line-height:1.8;margin:12px 16px;color:#b9bfce}
 nav i{display:grid;place-items:center;width:46px;height:30px;border-radius:15px;margin:0}nav button.on{color:#fff}nav button.on i{background:#e8101c}
 .top{display:flex;gap:10px}.top button{width:40px;height:40px;padding:0;border-radius:12px;background:#14161d;border:1px solid #262a35;display:grid;place-items:center}
 .stats{display:flex;gap:10px;align-items:center;padding:12px 16px 0;font-size:13px}.stats .views{display:flex;gap:6px;align-items:center;color:#9aa0ae;margin-inline-end:auto}
-.stats button{display:flex;gap:7px;align-items:center;border-radius:20px;padding:8px 14px;background:#14161d;border:1px solid #262a35}.stats button.sel{background:#e8101c;border-color:#e8101c}</style></head>
+.stats button{display:flex;gap:7px;align-items:center;border-radius:20px;padding:8px 14px;background:#14161d;border:1px solid #262a35}.stats button.sel{background:#e8101c;border-color:#e8101c}</style><style>.strip{display:flex;gap:10px;overflow-x:auto;padding:14px 16px 4px;scrollbar-width:none}.strip button{padding:0;background:none}
+.lg{display:flex;align-items:center;justify-content:center;width:86px;height:42px;padding:7px 10px;border-radius:10px;background:#f2f3f5;color:#000;font:bold 12px Arial;flex:none}.lg img{max-width:100%;max-height:100%;object-fit:contain}
+.cohead{display:flex;align-items:center;gap:10px;padding:18px 16px 10px}.cohead h2{margin:0;flex:1}.cohead button{font-size:12px;color:#ff4d57;background:#14161d}.cohead .lg{width:62px;height:34px}
+.cosec .row{overflow-x:auto;scroll-behavior:smooth;min-height:210px}.skel{flex:0 0 118px;height:177px;border-radius:8px;background:#14161d}</style></head>
 <body>
 <div id="splash"><b class="logo big" dir="ltr">SUPER<i>BOX</i></b><div></div></div>
 <header><b class="logo" dir="ltr">SUPER<i>BOX</i></b><div class="top"><button aria-label="بحث" data-a="search">⌕</button><button aria-label="المفضلة" data-a="tab" data-v="fav">♥</button></div></header>
@@ -105,7 +108,9 @@ async function draw(){const n=++seq,m=$('#list');nav();m.innerHTML='<p class="lo
  if(tab=='home'){const today=new Date().toISOString().slice(0,10);
   const[mine,tr,mv,tv]=await Promise.all([ready(),api('trending/all/week'),api('discover/movie',{sort_by:'primary_release_date.desc','primary_release_date.lte':today,'vote_count.gte':20}),api('discover/tv',{sort_by:'first_air_date.desc','first_air_date.lte':today,'vote_count.gte':10})]);
   const t=list(tr),f=(tr.results||[]).find(r=>r.backdrop_path);
-  h=(f?`<div class="slide" style="${bg(img(f.backdrop_path,'w780'))}"><h3>${esc(f.title||f.name)}</h3><button class="main" data-a="open" data-v="${f.media_type}:${+f.id}">التفاصيل</button></div>`:'')+row('متاح للمشاهدة',mine)+row('الرائج هذا الأسبوع',t)+row('أحدث الأفلام',list(mv,'movie'))+row('أحدث المسلسلات',list(tv,'tv'))}
+  h=(f?`<div class="slide" style="${bg(img(f.backdrop_path,'w780'))}"><h3>${esc(f.title||f.name)}</h3><button class="main" data-a="open" data-v="${f.media_type}:${+f.id}">التفاصيل</button></div>`:'')+strip()+row('متاح للمشاهدة',mine)+row('الرائج هذا الأسبوع',t)+sections()+row('أحدث الأفلام',list(mv,'movie'))+row('أحدث المسلسلات',list(tv,'tv'))}
+ else if(tab=='co'){const q={...coQuery(coI,coType),page:1},d=await api('discover/'+coType,q);if(n!=seq)return;more={type:coType,q,pages:Math.min(d.total_pages||1,500)};
+  h=`<div class="cohead">${logo(coI)}<h2>${esc(CO[coI][0])}</h2></div>`+chips([['movie','أفلام'],['tv','مسلسلات']],coType,'cotype')+grid(list(d,coType))+(more.pages>1?'<div class="acts"><button data-a="more">المزيد</button></div>':'')}
  else if(tab=='fav')h='<h2>المفضلة</h2>'+grid(fav)+row('شاهدتها مؤخراً',seen);
  else{const top=tab=='top',type=top?topType:tab,f=F[type],genres=(await api(`genre/${type}/list`)).genres;
   const sort=top?'vote_average.desc':f.sort||'popularity.desc',date=type=='movie'?'primary_release_date':'first_air_date';
@@ -118,7 +123,7 @@ async function draw(){const n=++seq,m=$('#list');nav();m.innerHTML='<p class="lo
    +chips(C,f.c,'country')+chips([['','كل التصنيفات'],...genres.map(g=>[g.id,g.name])],f.g,'genre')
    +(f.c=='TR'&&type=='tv'?'<p>بحث سريع:</p>'+chips(['أشرف تك','تحت الأرض','إسطنبول رأساً على عقب'].map(x=>[x,x]),'','find'):'')
    +grid(list(d,type))+(more.pages>1?'<div class="acts"><button data-a="more">المزيد</button></div>':'')}
- if(n==seq)m.innerHTML=h}catch(e){if(n==seq)m.innerHTML=errBox}}
+ if(n==seq){m.innerHTML=h;if(tab=='home')lazy();if(tab=='co')logos()}}catch(e){if(n==seq)m.innerHTML=errBox}}
 let more=null,timer;
 async function loadMore(b){if(b.disabled)return;b.disabled=true;const n=seq;try{const d=await api('discover/'+more.type,{...more.q,page:more.q.page+1});if(n!=seq)return;more.q.page++;$('#list .grid').insertAdjacentHTML('beforeend',list(d,more.type).map(card).join(''));if(more.q.page>=more.pages)b.remove()}catch(e){}b.disabled=false}
 function search(text=''){seq++;tab='search';nav();$('#list').innerHTML=`<div class="pad"><input id="q" type="search" placeholder="ابحث عن فيلم أو مسلسل" value="${esc(text)}"></div><div id="res"></div>`;$('#q').oninput=()=>{clearTimeout(timer);timer=setTimeout(find,350)};if(text)find();else $('#q').focus()}
@@ -215,8 +220,23 @@ async function vote(t,box){if(voting)return;voting=true;const id=box.dataset.id,
  try{for(const k of['l','d']){const delta=(now==k)-(old==k);if(!delta)continue;const u=await count(delta>0?'hit':'get',k+'u-'+id),x=await count(delta<0?'hit':'get',k+'x-'+id);box.querySelector('#'+k+'c').textContent=short(u-x);if(now==k)all[id]=k;else delete all[id];put('votes',all)}}
  catch(e){paint(get('votes',{})[id]);alert('تعذر تسجيل التقييم، حاول بعد قليل.')}voting=false}
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-vote]');if(b)vote(b.dataset.vote,b.parentNode)});
+const CO=[['Netflix','network',213,'178464','213'],['Prime Video','network',1024,'20580','1024'],['Disney+','network',2739,'2','2739'],['Apple TV+','network',2552,'194232','2552'],['HBO','network',49,'7429','49'],['Warner Bros.','company',174,'174','174|1957'],['Universal','company',33,'33','33|26727'],['A24','company',41077,'41077','41077']];
+let coI=0,coType='movie',watcher=null;
+const coQuery=(i,type)=>{const c=CO[i];return{sort_by:'popularity.desc',include_adult:false,[type=='movie'?'with_companies':c[1]=='network'?'with_networks':'with_companies']:type=='movie'?c[3]:c[4]}};
+const logo=i=>`<span class="lg" data-lg="${i}">${esc(CO[i][0])}</span>`;
+function logos(){CO.forEach(async(c,i)=>{try{const d=await api(c[1]+'/'+c[2]);if(d.logo_path)document.querySelectorAll(`[data-lg="${i}"]`).forEach(e=>e.innerHTML=`<img src="${esc(img(d.logo_path,'w185'))}" alt="${esc(c[0])}">`)}catch(e){}})}
+const strip=()=>`<div class="strip">${CO.map((c,i)=>`<button data-a="co" data-v="${i}" aria-label="${esc(c[0])}">${logo(i)}</button>`).join('')}</div>`;
+const sections=()=>CO.map((c,i)=>`<section class="cosec" data-i="${i}"><div class="cohead">${logo(i)}<h2>${esc(c[0])}</h2><button data-a="co" data-v="${i}">عرض الكل</button></div><div class="row"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div></section>`).join('');
+async function fill(s){const i=+s.dataset.i,box=s.querySelector('.row');
+ const r=await Promise.allSettled(['movie','tv'].map(async t=>list(await api('discover/'+t,coQuery(i,t)),t)));
+ const[m,t]=r.map(x=>x.value||[]),mix=[];for(let j=0;j<12&&mix.length<12;j++){if(m[j])mix.push(m[j]);if(t[j]&&mix.length<12)mix.push(t[j])}
+ box.innerHTML=mix.length?mix.map(card).join(''):r.some(x=>x.status=='rejected')?`<button data-a="refill" data-v="${i}">تعذر التحميل، أعد المحاولة</button>`:'<p>لا توجد أعمال.</p>'}
+function lazy(){if(watcher)watcher.disconnect();logos();const all=document.querySelectorAll('.cosec');if(!window.IntersectionObserver){all.forEach(fill);return}
+ watcher=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){watcher.unobserve(e.target);fill(e.target)}}),{rootMargin:'250px 0px'});all.forEach(s=>watcher.observe(s))}
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,v=b.dataset.v;
+ if(a=='co'){coI=+v;coType='movie';tab='co';scrollTo(0,0);draw()}else if(a=='cotype'){coType=v;draw()}else if(a=='refill')fill(b.closest('.cosec'))});
 const backBtn='<button class="back" aria-label="رجوع" data-a="back">❯</button>';
-function goBack(){if($('#vp')){stopPlayer();return true}if(stack.length){stack.pop();stopPlayer();seq++;const p=stack[stack.length-1];if(p)open_(...p);else{$('#page').style.display='none';$('#page').innerHTML='';if(tab=='search')search($('#q')?$('#q').value:'');else draw()}return true}
+function goBack(){if($('#vp')){stopPlayer();return true}if(stack.length){stack.pop();stopPlayer();seq++;const p=stack[stack.length-1];if(p)open_(...p);else{$('#page').style.display='none';$('#page').innerHTML='';if(tab=='fav')draw()}return true}
  if(tab!='home'){tab='home';draw();return true}return false}
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a,v=b.dataset.v,type=tab=='top'?topType:tab;
  if(a=='tab'){tab=v;scrollTo(0,0);draw()}else if(a=='open'){const[t,i]=v.split(':');stack.push([t,+i]);open_(t,+i)}
