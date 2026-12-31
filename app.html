@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<!--ui:21-->
+<!--ui:22-->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Superbox</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.13/hls.min.js"></script>
@@ -67,7 +67,11 @@ p{line-height:1.8;margin:12px 16px;color:#b9bfce}
 #vp .opts{position:absolute;bottom:14px;left:6%;right:6%;display:flex;justify-content:space-between}#vp .opts button{display:flex;align-items:center;gap:8px;font-size:14px;padding:6px}
 #vp [hidden]{display:none!important}#vp .sub{position:absolute;bottom:12%;left:5%;right:5%;text-align:center;font-size:22px;white-space:pre-line;text-shadow:0 0 4px #000,0 0 4px #000;pointer-events:none}
 #vp .menu{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);max-height:85%;overflow:auto;min-width:230px;background:#15171ef5;border-radius:14px;padding:8px;display:flex;flex-direction:column;text-align:center}
-#vp .menu button,#vp .menu a{padding:12px;color:#fff;font-size:15px}#vp .menu .sel{color:#ff3d47;font-weight:bold}</style></head>
+#vp .menu button,#vp .menu a{padding:12px;color:#fff;font-size:15px}#vp .menu .sel{color:#ff3d47;font-weight:bold}</style><style>.ic{width:23px;height:23px;flex:none}nav{background:#0b0c10f5;border-top:1px solid #1d1f27;padding-bottom:4px}nav button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px}
+nav i{display:grid;place-items:center;width:46px;height:30px;border-radius:15px;margin:0}nav button.on{color:#fff}nav button.on i{background:#e8101c}
+.top{display:flex;gap:10px}.top button{width:40px;height:40px;padding:0;border-radius:12px;background:#14161d;border:1px solid #262a35;display:grid;place-items:center}
+.stats{display:flex;gap:10px;align-items:center;padding:12px 16px 0;font-size:13px}.stats .views{display:flex;gap:6px;align-items:center;color:#9aa0ae;margin-inline-end:auto}
+.stats button{display:flex;gap:7px;align-items:center;border-radius:20px;padding:8px 14px;background:#14161d;border:1px solid #262a35}.stats button.sel{background:#e8101c;border-color:#e8101c}</style></head>
 <body>
 <div id="splash"><b class="logo big" dir="ltr">SUPER<i>BOX</i></b><div></div></div>
 <header><b class="logo" dir="ltr">SUPER<i>BOX</i></b><div class="top"><button aria-label="بحث" data-a="search">⌕</button><button aria-label="المفضلة" data-a="tab" data-v="fav">♥</button></div></header>
@@ -94,7 +98,6 @@ const row=(n,a)=>a.length?`<h2>${n}</h2><div class="row">${a.map(card).join('')}
 const chips=(a,sel,act)=>`<div class="chips">${a.map(([v,n])=>`<button class="${String(v)==String(sel||'')?'main':''}" data-a="${act}" data-v="${esc(v)}">${esc(n)}</button>`).join('')}</div>`;
 const list=(d,type)=>(d.results||[]).filter(r=>(type||r.media_type)!='person').map(r=>item(r,type));
 const errBox='<p>تعذر الاتصال بـ TMDB. تحقق من الإنترنت.</p><div class="acts"><button class="main" data-a="retry">إعادة المحاولة</button></div>';
-function nav(){$('nav').innerHTML=[['home','⌂','الرئيسية'],['movie','▶','أفلام'],['tv','▤','مسلسلات'],['top','★','الأعلى'],['fav','♥','قائمتي']].map(([v,i,n])=>`<button class="${v==tab?'on':''}" data-a="tab" data-v="${v}"><i>${i}</i>${n}</button>`).join('')}
 async function ready(){return(await Promise.all(links.map(async l=>{const type=l.type=='tv'?'tv':'movie';try{return item(await api(type+'/'+ +l.tmdb_id),type)}catch(e){return item({id:l.tmdb_id,t:l.title||'عمل '+l.tmdb_id},type)}}))).reverse()}
 let topType='movie';
 async function draw(){const n=++seq,m=$('#list');nav();m.innerHTML='<p class="load">جارٍ التحميل</p>';
@@ -137,7 +140,7 @@ async function open_(type,id){const n=++seq;stopPlayer();const P=$('#page');P.st
  <p id="ds" class="clamp">${esc(d.overview||'')}</p>${(d.overview||'').length>140?'<button id="more" data-a="text">اقرأ المزيد</button>':''}<div id="eps"></div>`
  +((d.credits&&d.credits.cast||[]).length?`<h2>طاقم العمل</h2><div class="row">${d.credits.cast.slice(0,12).map(c=>`<div class="cast"><div style="${bg(img(c.profile_path,'w185'))}"></div><small>${esc(c.name)}</small><small class="dim">${esc(c.character)}</small></div>`).join('')}</div>`:'')
  +row('قد يعجبك',list(d.recommendations||{},type));
- label();if(type=='tv'&&nums.length)season(nums.find(v=>(seasonsOf(l)[v]||[]).length)||nums[0])}
+ label();stats(x);if(type=='tv'&&nums.length)season(nums.find(v=>(seasonsOf(l)[v]||[]).length)||nums[0])}
 function season(s){cur.s=s;const a=seasonsOf(cur.l)[s]||[],info=(cur.d.seasons||[]).find(v=>v.season_number==s),count=Math.max(a.length,info?info.episode_count:0);
  $('#eps').innerHTML='<h2>الحلقات</h2>'+chips(cur.nums.map(v=>[v,'الموسم '+v]),s,'season')+'<div class="eps">'+Array.from({length:count},(_,i)=>{const ok=servers(a[i]).length;return`<button class="card2" id="e${i+1}" data-a="ep" data-v="${i+1}" ${ok?'':'disabled'}><i>${ok?'▶':'⏳'}</i>الحلقة ${i+1}${ok?'':'<small class="dim">قريباً</small>'}</button>`}).join('')+'</div>'}
 function start(e,srv=0){const{x,l}=cur;cur.e=e;cur.srv=srv;const tv=x.type=='tv',all=servers(tv?(seasonsOf(l)[cur.s]||[])[e-1]:l.servers||l.url);if(!all[srv])return;
@@ -193,6 +196,25 @@ function play(u,k,subs,next){const had=!!$('#vp');stopPlayer(true);const g=gen;
  if(/\.m3u8(\?|$)/i.test(u)&&window.Hls&&Hls.isSupported()){let net=0,med=0;hls=new Hls();hls.on(Hls.Events.MANIFEST_PARSED,()=>{if(g==gen)go()});
   hls.on(Hls.Events.ERROR,(e,d)=>{if(!d.fatal||g!=gen)return;if(d.type==Hls.ErrorTypes.MEDIA_ERROR&&!med++)hls.recoverMediaError();else if(d.type==Hls.ErrorTypes.NETWORK_ERROR&&!net++&&hls.levels&&hls.levels.length)hls.startLoad();else fail()});
   hls.loadSource(u);hls.attachMedia(v)}else{v.addEventListener('error',fail);v.src=u;go()}}
+const CNT='https://abacus.jasoncameron.dev/',NS='abbassuperbox-superbox',viewed=new Set;
+async function count(op,key){const r=await fetch(CNT+op+'/'+NS+'/'+key,{cache:'no-store'});if(r.status==404)return 0;if(!r.ok)throw Error(r.status);return(await r.json()).value}
+const PATHS={home:'<path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/>',movie:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/>',tv:'<rect x="3" y="7" width="18" height="13" rx="3"/><path d="M8 3l4 4 4-4"/>',top:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',fav:'<path d="M6 3h12v18l-6-4-6 4z"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/>',up:'<path d="M7 11v10H4V11zM7 11l5-8c2 0 3 1.500 2 6h5c1.500 0 2.300 1.200 2 2.500l-2 8c-.3 1-1 1.500-2 1.500H7"/>',down:'<path d="M7 13V3H4v10zM7 13l5 8c2 0 3-1.500 2-6h5c1.500 0 2.300-1.200 2-2.500l-2-8c-.3-1-1-1.500-2-1.500H7"/>'};
+const icon=n=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${PATHS[n]}</svg>`;
+function nav(){$('nav').innerHTML=[['home','الرئيسية'],['movie','أفلام'],['tv','مسلسلات'],['top','الأعلى'],['fav','قائمتي']].map(([v,n])=>`<button class="${v==tab?'on':''}" data-a="tab" data-v="${v}"><i>${icon(v)}</i>${n}</button>`).join('')}
+document.querySelectorAll('.top button').forEach(b=>b.innerHTML=icon(b.dataset.a=='search'?'search':'fav'));
+const short=n=>n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e3?(n/1e3).toFixed(1)+'K':String(Math.max(0,n));
+async function stats(x){const id=x.type+'-'+x.id;$('.two').insertAdjacentHTML('afterend',`<div class="stats" data-id="${id}"><span class="views">${icon('eye')}<b id="vc">…</b> مشاهدة</span><button data-vote="l" aria-label="أعجبني">${icon('up')}<b id="lc">…</b></button><button data-vote="d" aria-label="لم يعجبني">${icon('down')}<b id="dc">…</b></button></div>`);
+ const box=$('.stats'),mine=get('votes',{})[id];box.querySelectorAll('[data-vote]').forEach(b=>b.classList.toggle('sel',b.dataset.vote==mine));
+ const set=(s,v)=>{const el=box.querySelector(s);if(el)el.textContent=v};
+ const first=!viewed.has(id);viewed.add(id);
+ try{set('#vc',short(await count(first?'hit':'get','v-'+id)))}catch(e){if(first)viewed.delete(id);set('#vc','—')}
+ for(const t of['l','d'])try{const[a,b]=await Promise.all([count('get',t+'u-'+id),count('get',t+'x-'+id)]);set('#'+t+'c',short(a-b))}catch(e){set('#'+t+'c','—')}}
+let voting=false;
+async function vote(t,box){if(voting)return;voting=true;const id=box.dataset.id,all=get('votes',{}),old=all[id],now=old==t?'':t;
+ const paint=v=>box.querySelectorAll('[data-vote]').forEach(b=>b.classList.toggle('sel',b.dataset.vote==v));paint(now);
+ try{for(const k of['l','d']){const delta=(now==k)-(old==k);if(!delta)continue;const u=await count(delta>0?'hit':'get',k+'u-'+id),x=await count(delta<0?'hit':'get',k+'x-'+id);box.querySelector('#'+k+'c').textContent=short(u-x);if(now==k)all[id]=k;else delete all[id];put('votes',all)}}
+ catch(e){paint(get('votes',{})[id]);alert('تعذر تسجيل التقييم، حاول بعد قليل.')}voting=false}
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-vote]');if(b)vote(b.dataset.vote,b.parentNode)});
 const backBtn='<button class="back" aria-label="رجوع" data-a="back">❯</button>';
 function goBack(){if($('#vp')){stopPlayer();return true}if(stack.length){stack.pop();stopPlayer();seq++;const p=stack[stack.length-1];if(p)open_(...p);else{$('#page').style.display='none';$('#page').innerHTML='';if(tab=='search')search($('#q')?$('#q').value:'');else draw()}return true}
  if(tab!='home'){tab='home';draw();return true}return false}
