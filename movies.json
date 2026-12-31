@@ -185,5 +185,15 @@
     ]
    ]
   }
+ },
+ {
+  "tmdb_id": 1127087,
+  "type": "movie",
+  "servers": [
+   {
+    "name": "سيرفر 1",
+    "url": "https://vsped-eco2-cvr.cdnz.quest/hls2/02/00172/2ep6179clux0_,l,n,.urlset/master.m3u8?t=ZJchaLE7kc3QpFYy23H7ai_5QSscT8erv5TuEmUoktc&s=1798746535&e=43200&v=1183198&i=0.3&sp=0"
+   }
+  ]
  }
 ]
