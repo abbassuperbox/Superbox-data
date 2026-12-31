@@ -4,7 +4,12 @@
   "type": "tv",
   "seasons": {
    "1": [
-    "https://cdn1-cmg.brqz.online/hls2/01/00009/qcwy7g9hue6f_,l,n,h,x,.urlset/master.m3u8?t=wfyIVzlpBMVsOi7S8HqBdDtWSgf3-GMRdCbWux9AwYk&s=1798670170&e=43200&v=11122333&i=0.0&sp=0"
+    [
+     {
+      "name": "سيرفر 1",
+      "url": "https://cdn1-cmg.brqz.online/hls2/01/00009/qcwy7g9hue6f_,l,n,h,x,.urlset/master.m3u8?t=wfyIVzlpBMVsOi7S8HqBdDtWSgf3-GMRdCbWux9AwYk&s=1798670170&e=43200&v=11122333&i=0.0&sp=0"
+     }
+    ]
    ]
   }
  }
