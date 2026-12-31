@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<!--ui:26-->
+<!--ui:27-->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Superbox</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.13/hls.min.js"></script>
@@ -85,7 +85,8 @@ nav i{display:grid;place-items:center;width:46px;height:30px;border-radius:15px;
 .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:6px 16px}.nums div{background:#101218;border:1px solid #1d2029;border-radius:14px;text-align:center;padding:14px 4px;color:#8d93a3;font-size:12px}.nums b{display:block;color:#fff;font-size:24px;margin-bottom:4px}
 .dl{display:flex;align-items:center;gap:10px;margin:0 16px 10px;padding:8px;background:#101218;border-radius:12px}.dl span{flex:0 0 42px;height:62px;border-radius:6px;background:#1a1d27 center/cover}.dl b{flex:1;font-size:13px}.dl button{font-size:12px;padding:8px 10px}.note{font-size:12px;text-align:center}</style><style>.tv body{font-size:18px;padding:0 0 90px}.tv button:focus,.tv a:focus,.tv input:focus,.tv label.av:focus{outline:3px solid #fff;outline-offset:2px}.tv .card:focus{transform:scale(1.07)}
 .tv .row{padding-top:10px;padding-bottom:10px}.tv .row .card{flex:0 0 160px}.tv .grid{grid-template-columns:repeat(auto-fill,minmax(155px,1fr));padding:10px 32px}
-.tv .slide,.tv .dh{height:70vh;background-position:center 25%}.tv #eps .th{flex-basis:220px}.tv .skel{flex-basis:160px;height:240px}.tv nav{justify-content:center}.tv nav button{flex:0 0 140px}.tv header{padding:14px 32px}</style></head>
+.tv .slide,.tv .dh{height:70vh;background-position:center 25%}.tv #eps .th{flex-basis:220px}.tv .skel{flex-basis:160px;height:240px}.tv nav{justify-content:center}.tv nav button{flex:0 0 140px}.tv header{padding:14px 32px}</style><style>.tv body{padding:0 116px 30px 0}.tv nav{top:0;bottom:0;right:0;left:auto;width:116px;flex-direction:column;justify-content:center;gap:14px;border-top:0;border-left:1px solid #1d1f27;padding:0 8px}
+.tv nav button{flex:0 0 auto;width:100%;padding:10px 2px;font-size:14px;border-radius:14px}.tv nav i{width:56px;height:36px;border-radius:18px}</style></head>
 <body>
 <div id="splash"><b class="logo big" dir="ltr">SUPER<i>BOX</i></b><div></div></div>
 <header><b class="logo" dir="ltr">SUPER<i>BOX</i></b><div class="top"><button aria-label="بحث" data-a="search">⌕</button><button aria-label="المفضلة" data-a="tab" data-v="fav">♥</button></div></header>
@@ -277,8 +278,8 @@ if(TV){document.documentElement.classList.add('tv');
  const first=()=>{const a=usable();return a.find(e=>e.matches('#vp .pp,.two .main:not(:disabled),.slide button'))||a[0]};
  const mid=e=>{const r=e.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
  function move(dx,dy){const a=usable(),c=document.activeElement;if(!a.includes(c)){focus(first());return}
-  const[x,y]=mid(c);let best,score=Infinity;for(const e of a){if(e==c)continue;const[p,q]=mid(e),main=(p-x)*dx+(q-y)*dy,side=Math.abs(dx?q-y:p-x);if(main<=4)continue;const s=main+side*(dx?6:2);if(s<score){score=s;best=e}}
-  if(best)focus(best);else if(dy)(scope()==document.body?window:scope()).scrollBy(0,dy*250)}
+  const[x,y]=mid(c),side_=!!c.closest('nav');let best,score=Infinity;for(const e of a){if(e==c||(dy&&!!e.closest('nav')!=side_))continue;const[p,q]=mid(e),main=(p-x)*dx+(q-y)*dy,side=Math.abs(dx?q-y:p-x);if(main<=4)continue;const s=main+side*(dx?6:2);if(s<score){score=s;best=e}}
+  if(best)focus(best);else if(dy&&!side_)(scope()==document.body?window:scope()).scrollBy(0,dy*250)}
  label_();function label_(){document.querySelectorAll('label.av').forEach(l=>l.tabIndex=0)}
  document.addEventListener('keydown',ev=>{const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[ev.key],vp=$('#vp'),v=vp&&vp.querySelector('video'),ui=vp&&vp.querySelector('.ui'),a=document.activeElement;
   if(v){const tap=s=>vp.querySelector(`[data-p=${s}]`).click(),open=!vp.querySelector('.menu').hidden;
