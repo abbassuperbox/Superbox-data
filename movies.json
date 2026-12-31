@@ -160,7 +160,12 @@
   "type": "tv",
   "seasons": {
    "2": [
-    [],
+    [
+     {
+      "name": "سيرفر 1",
+      "url": "https://cloud02.albox.co/episodes/33a4a6b7-4736-4508-9969-4bb30d008b65.mp4"
+     }
+    ],
     [],
     [],
     [],
