@@ -24,5 +24,19 @@
     ]
    ]
   }
+ },
+ {
+  "tmdb_id": 278272,
+  "type": "tv",
+  "seasons": {
+   "2": [
+    [
+     {
+      "name": "سيرفر 1",
+      "url": "https://usercontent-media-cdn-w6d22rewgnxtfac5v517.latencywriter-uplink.com/engine/hls2-c/01/19234/rlcddi96gziw_,n,.urlset/master.m3u8?t=VXhLd0sIXLxmombX4mDf_vXBVfQGkVoDtEHaEh0N-r4&s=1798733742&e=14400&f=96173102&node=lMeMBCL1RDL2lntCvWd+jWioT8R7XaOJ0q2wAN+jPDI=&i=0.1&sp=2500&asn=207598&q=n&rq=IiMLUQBZ2w71Ti6Ft6yjzRHyJL53kJxnELyjAmST"
+     }
+    ]
+   ]
+  }
  }
 ]
