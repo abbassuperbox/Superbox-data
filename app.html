@@ -1,4 +1,11 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><!--ui:11--><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<!--ui:20-->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Superbox</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/plyr/3.7.8/plyr.min.css"><script src="https://cdnjs.cloudflare.com/ajax/libs/plyr/3.7.8/plyr.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.13/hls.min.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;font-family:sans-serif;-webkit-tap-highlight-color:transparent}
 body{background:#000;color:#fff;padding-bottom:84px}
@@ -39,13 +46,10 @@ p{line-height:1.8;margin:12px 16px;color:#b9bfce}
 .clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}#more{background:none;color:#ff4d57;padding:0 16px;font-weight:bold}
 .eps{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px;padding:0 16px}
 .card2{background:#15171e;padding:14px 6px;border:1px solid #262a35}.card2 i{display:grid;place-items:center;width:34px;height:34px;margin:0 auto 8px;border-radius:50%;background:#e8101c;font-style:normal}.card2.now{border-color:#e8101c;background:#2a0d12}</style><style>.logo{font:900 24px Arial,sans-serif;color:#fff;background:#000;letter-spacing:-1px}.logo i{font-style:normal;color:#e8101c}
-.logo.big{font-size:52px;animation:reveal 1.3s .2s both,beat .8s 1.6s ease-in-out}header{background:#000}</style><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/plyr/3.7.8/plyr.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/plyr/3.7.8/plyr.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.13/hls.min.js"></script>
-<style>:root{--plyr-color-main:#e8101c;--plyr-video-background:#000;--plyr-menu-background:#15171e;--plyr-menu-color:#fff}
+.logo.big{font-size:52px;animation:reveal 1.3s .2s both,beat .8s 1.6s ease-in-out}header{background:#000}</style><style>:root{--plyr-color-main:#e8101c;--plyr-video-background:#000;--plyr-menu-background:#15171e;--plyr-menu-color:#fff}
 #player .vp{margin-top:56px;background:#000;min-height:200px}#player video{margin-top:0}#player iframe{margin-top:56px;width:100%;aspect-ratio:16/9;border:0}
 .plyr__menu__container .plyr__control[role=menuitemradio]{color:#fff}.plyr:not(.plyr--fullscreen-active) .plyr__time--duration,.plyr:not(.plyr--fullscreen-active) .plyr__volume{display:none}
-.msg{margin-top:56px;padding:30px 16px;text-align:center}.msg .ext{display:inline-block;padding:11px 18px;border-radius:8px;border:1px solid #e8101c;color:#fff;text-decoration:none}</style></head><body><style>
+.msg{margin-top:56px;padding:30px 16px;text-align:center}.msg .ext{display:inline-block;padding:11px 18px;border-radius:8px;border:1px solid #e8101c;color:#fff;text-decoration:none}</style><style>
 #splash{position:fixed;inset:0;z-index:9;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;animation:out .6s 2.8s forwards}
 #splash img{width:88%;max-width:460px;animation:reveal 1.3s .2s cubic-bezier(.2,.7,.2,1) both,beat .8s 1.6s ease-in-out}
 #splash div{width:150px;height:3px;margin-top:24px;background:#e8101c;box-shadow:0 0 14px #e8101c;animation:line 2.4s .3s ease-in-out both}
@@ -53,103 +57,124 @@ p{line-height:1.8;margin:12px 16px;color:#b9bfce}
 @keyframes beat{50%{transform:scale(1.06);filter:brightness(1.25)}}
 @keyframes line{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes out{to{opacity:0;visibility:hidden}}
-</style><div id="splash"><b class="logo big" dir="ltr">SUPER<i>BOX</i></b><div></div></div>
-
-<header><b class="logo " dir="ltr">SUPER<i>BOX</i></b><div class="top"><button aria-label="بحث" onclick="openSearch()"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button><button aria-label="الملف الشخصي" onclick="profile()"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 15-5 16 0"/></svg></button></div></header>
-<main id="list"></main><section id="page"></section><nav></nav>
+</style><style>.card{background:none;padding:0;text-align:right}.card div{aspect-ratio:2/3;border-radius:8px;background:#171a22 center/cover;position:relative}.card em{position:absolute;top:6px;right:6px;font:bold 10px sans-serif;background:#e8101c;border-radius:4px;padding:2px 6px}.card em.soon{background:#000b}.card small{display:block;margin-top:4px}.dim{display:block;color:#8d93a3}.cast{flex:0 0 84px;text-align:center}.cast div{width:72px;height:72px;margin:0 auto 6px;border-radius:50%;background:#171a22 center/cover}.load{text-align:center;padding:60px 16px}button:disabled{opacity:.45}.sync{display:flex;gap:10px;align-items:center;justify-content:center;padding:8px;font-size:13px}.back{font-size:18px;z-index:20}footer{font-size:11px;color:#666;text-align:center;padding:20px;direction:ltr}</style>
+</head>
+<body>
+<div id="splash"><b class="logo big" dir="ltr">SUPER<i>BOX</i></b><div></div></div>
+<header><b class="logo" dir="ltr">SUPER<i>BOX</i></b><div class="top"><button aria-label="بحث" data-a="search">⌕</button><button aria-label="المفضلة" data-a="tab" data-v="fav">♥</button></div></header>
+<main id="list"></main>
+<footer>This product uses the TMDB API but is not endorsed or certified by TMDB.</footer>
+<section id="page"></section>
+<nav></nav>
 <script>
-const BBB='https://download.blender.org/peach/bigbuckbunny_movies/BigBuckBunny_320x180.mp4';
-const demo=[
-{id:1,g:'رسوم متحركة',t:'Big Buck Bunny',k:'m',y:2008,d:'فيلم رسوم متحركة قصير مفتوح المصدر من Blender.',u:BBB},
-{id:2,g:'مغامرة',t:'رحلة الشمال',k:'m',y:2025,d:'عنوان تجريبي: مغامرة عبر الجبال.'},
-{id:3,g:'غموض',t:'ليلة المرفأ',k:'m',y:2024,d:'عنوان تجريبي: غموض في مدينة ساحلية.'},
-{id:4,g:'كوميديا',t:'بيت الجيران',k:'s',y:2026,d:'عنوان تجريبي: مسلسل كوميدي عائلي.',e:['','','']},
-{id:5,g:'دراما',t:'المحطة الأخيرة',k:'s',y:2025,d:'عنوان تجريبي: دراما تشويق.',e:['','','','']},
-{id:6,g:'مغامرة',t:'وادي الصقور',k:'m',y:2026,d:'عنوان تجريبي: رحلة بحث في الصحراء.'},
-{id:7,g:'دراما',t:'رسائل متأخرة',k:'m',y:2023,d:'عنوان تجريبي: قصة عائلة.'},
-{id:8,g:'غموض',t:'الغرفة السابعة',k:'s',y:2026,d:'عنوان تجريبي: لغز في فندق قديم.',e:['','','']}];
-const get=k=>{try{return JSON.parse(localStorage[k])}catch(e){return[]}};
-const put=(k,v)=>{try{localStorage[k]=JSON.stringify(v)}catch(e){}};
-let cfg=get('cfg').o?get('cfg'):{o:'abbassuperbox',r:'Superbox-data'},cache=get('cache'),base=Array.isArray(cache)&&cfg.o?cache:[],fav=get('fav'),seen=get('seen'),tab=0,cur,genre='';
-const $=s=>document.querySelector(s),all=()=>base,find=id=>all().find(x=>x.id==id);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const colors=['#8e1f3a','#12624f','#3d2f7d','#9a4d0e','#14507a'];
-const art=x=>`background-image:linear-gradient(transparent 45%,#0b0d12f0)${[x.p,x.f].filter(Boolean).map(u=>`,url('${esc(encodeURI(u).replace(/'/g,'%27'))}')`).join('')};background-color:${colors[x.id%5]}`;
-const kind=x=>[x.k=='m'?'فيلم':'مسلسل',x.g,x.y].filter(Boolean).map(esc).join('، ');
-const card=x=>`<article class="card" onclick="openItem(${x.id})"><div class="art" style="${art(x)}">${esc(x.t)}</div><small>${kind(x)}</small></article>`;
+const KEY='721cf8e32028bb156c070449775ffee8',REPO='abbassuperbox/Superbox-data';
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const get=(k,d)=>{try{return JSON.parse(localStorage[k])??d}catch(e){return d}},put=(k,v)=>{try{localStorage[k]=JSON.stringify(v)}catch(e){}};
+['cache','ui','boot','bad'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
+let links=get('links',[]),fav=get('fav2',[]),seen=get('seen2',[]),tab='home',stack=[],cur=null,seq=0,F={movie:{},tv:{}},known={},memo={};
+const C=[['','كل الدول'],['TR','تركي'],['US','أمريكي'],['KR','كوري'],['GB','بريطاني'],['IN','هندي'],['EG|SA|IQ|SY|LB|AE|KW|JO|MA','عربي']];
+async function api(path,q={}){const u='https://api.themoviedb.org/3/'+path+'?'+new URLSearchParams({api_key:KEY,language:'ar-SA',...q});
+ if(memo[u])return memo[u];const r=await fetch(u);if(!r.ok)throw Error(r.status);return memo[u]=await r.json()}
+const img=(p,w)=>!p?'':p.startsWith('http')?p:'https://image.tmdb.org/t/p/'+w+p;
+const bg=(...a)=>{const u=a.filter(Boolean).map(x=>`url('${encodeURI(x).replace(/'/g,'%27')}')`);return u.length?`background-image:${esc(u.join(','))}`:''};
+const link=(type,id)=>links.find(x=>x.tmdb_id==id&&(x.type=='tv'?'tv':'movie')==type);
+const item=(d,type)=>{type=type||d.media_type||d.type;const x={type,id:d.id,t:d.title||d.name||d.t||'',p:d.poster_path??d.p??'',r:d.vote_average?(+d.vote_average).toFixed(1):d.r||'',y:(d.release_date||d.first_air_date||d.y||'').slice(0,4)};known[type+x.id]=x;return x};
+const card=x=>{const l=link(x.type,x.id);return`<button class="card" data-a="open" data-v="${x.type}:${+x.id}"><div style="${bg(img(x.p,'w342'),l&&l.poster)}">${l?'<em>متاح</em>':'<em class="soon">قريباً</em>'}</div><small>${esc(x.t)}</small><small class="dim">${esc(x.y)} ${x.r?'★ '+esc(x.r):''}</small></button>`};
+const grid=a=>a.length?`<div class="grid">${a.map(card).join('')}</div>`:'<p>لا توجد نتائج.</p>';
 const row=(n,a)=>a.length?`<h2>${n}</h2><div class="row">${a.map(card).join('')}</div>`:'';
-const grid=a=>a.length?`<div class="grid">${a.map(card).join('')}</div>`:'<p>لا توجد عناوين هنا بعد.</p>';
-const tabs=[['⌂','الرئيسية'],['▶','أفلام'],['▤','مسلسلات'],['⌕','بحث'],['♥','قائمتي']];
-function draw(){
- $('nav').innerHTML=tabs.map((n,i)=>i==3?'':`<button class="${i==tab?'on':''}" onclick="tab=${i};genre='';draw();scrollTo(0,0)"><i>${n[0]}</i>${n[1]}</button>`).join('');
- const a=all(),m=a.filter(x=>x.k=='m'),s=a.filter(x=>x.k=='s');let h='';
- if(tab==0){h='<div class="hero">'+a.slice().reverse().slice(0,4).map(x=>`<div class="slide" style="${art({...x,p:x.b||x.p})}"><h3>${esc(x.t)}</h3><small>${kind(x)}</small><button class="main" onclick="openItem(${x.id})">▶ شاهد الآن</button></div>`).join('')+'</div>'+
-  row('تابع المشاهدة',seen.map(find).filter(Boolean))+row('أضيف حديثاً',a.slice().reverse())+row('أفلام',m)+row('مسلسلات',s)}
- else if(tab<3){const l=tab==1?m:s,gs=[...new Set(l.map(x=>x.g).filter(Boolean))];
-  h='<div class="chips">'+['',...gs].map(g=>`<button class="${g==genre?'main':''}" data-g="${esc(g)}" onclick="genre=this.dataset.g;draw()">${esc(g)||'الكل'}</button>`).join('')+'</div>'+grid(l.filter(x=>!genre||x.g==genre))}
- else if(tab==3){h='<div class="pad"><input id="q" placeholder="ابحث باسم الفيلم أو المسلسل" oninput="find_()"></div><div id="res">'+grid(a)+'</div>'}
- else h=grid(a.filter(x=>fav.includes(x.id)));
- $('#list').innerHTML=h}
-function openSearch(){tab=3;genre='';draw();scrollTo(0,0);$('#q').focus()}
-function profile(){const n=get('name'),name=typeof n=='string'?n:'';
- show(`<div class="me"><div class="av">${esc(name.charAt(0)||'S')}</div><h2>${esc(name||'ملفي الشخصي')}</h2></div><div class="pad"><input id="nm" placeholder="اسمك" value="${esc(name)}"><button class="main" onclick="put('name',$('#nm').value.trim());profile()">حفظ الاسم</button></div><h2>المكتبة</h2><button class="ep" onclick="goBack();tab=4;draw()">قائمتي</button><button class="ep" onclick="sync(true)">تحديث المكتبة</button><button class="ep" onclick="settings()">ربط المكتبة</button>`+row('شاهدتها مؤخراً',seen.map(find).filter(Boolean))+'<p style="font-size:11px;direction:ltr">This product uses the TMDB API but is not endorsed or certified by TMDB.</p>')}
-function find_(){const q=$('#q').value.trim().toLowerCase();$('#res').innerHTML=grid(all().filter(x=>x.t.toLowerCase().includes(q)))}
-function show(h){stopPlayer();$('#page').innerHTML='<button class="back" aria-label="رجوع" onclick="goBack()"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>'+h;$('#page').style.display='block';$('#page').scrollTop=0}
-function goBack(){if($('#page').style.display!='block')return false;stopPlayer();$('#page').innerHTML='';$('#page').style.display='none';draw();return true}
-function openItem(id){cur=find(id);const x=cur,img=x.b||x.p;
- const meta=[x.k=='m'?'فيلم':'مسلسل',x.g,x.y,x.r?'★ '+x.r:''].filter(Boolean).map(v=>`<span>${esc(v)}</span>`).join('');
- show(`<div id="player"><div class="dh" style="background-color:${colors[x.id%5]};${img||x.f?`background-image:${[img,x.f].filter(Boolean).map(u=>`url('${esc(encodeURI(u).replace(/'/g,'%27'))}')`).join(',')}`:''}"><div><h2>${esc(x.t)}</h2><div class="meta">${meta}</div></div></div></div><h2 id="pt" hidden>${esc(x.t)}</h2>
- <div class="two"><button class="main" onclick="watch()">▶ شاهد الآن</button><button id="f" onclick="toggle()"></button></div>
- <p id="ds" class="clamp">${esc(x.d||'')}</p><button id="more" hidden onclick="more_()">اقرأ المزيد</button><div id="eps"></div>`+row('قد يعجبك',all().filter(i=>i.k==x.k&&i.id!=id)));
- label();const d=$('#ds');$('#more').hidden=!(d.scrollHeight>d.clientHeight+2||(x.d||'').length>140);if(x.k=='s')season(seasonOf(0))}
-const seasonOf=i=>cur.sn?cur.sn[i]:1;
-function season(n){const ids=cur.e.map((u,i)=>i).filter(i=>seasonOf(i)==n),list=[...new Set(cur.e.map((u,i)=>seasonOf(i)))];
- $('#eps').innerHTML='<h2>الحلقات</h2><div class="chips">'+list.map(s=>`<button class="${s==n?'main':''}" onclick="season(${+s})">الموسم ${+s}</button>`).join('')+'</div><div class="eps">'+ids.map((i,j)=>`<button class="card2" id="e${i}" onclick="playEp(${i})"><i>▶</i>الحلقة ${j+1}</button>`).join('')+'</div>'}
-function playEp(i){epi=i;play(cur.e[i]);$('#pt').hidden=false;document.querySelectorAll('.card2').forEach(c=>c.classList.toggle('now',c.id=='e'+i))}
-function watch(){if(cur.k=='s'){season(seasonOf(0));playEp(0)}else{epi=-1;play(cur.u);$('#pt').hidden=false}}
-function more_(){const c=$('#ds').classList.toggle('clamp');$('#more').textContent=c?'اقرأ المزيد':'عرض أقل'}
-function label(){$('#f').textContent=fav.includes(cur.id)?'إزالة من قائمتي':'أضف إلى قائمتي'}
-function toggle(){fav=fav.includes(cur.id)?fav.filter(i=>i!=cur.id):fav.concat(cur.id);put('fav',fav);label()}
-let plyr=null,hls=null,gen=0,epi=-1;
-function stopPlayer(){gen++;try{if(hls)hls.destroy();if(plyr)plyr.destroy();const v=$('#player video');if(v){v.pause();v.removeAttribute('src');v.load()}}catch(e){}hls=plyr=null}
-function play(u){stopPlayer();const box=$('#player'),g=gen;
- if(!u||!String(u).startsWith('https://')){box.innerHTML='<p class="msg">لا يوجد رابط صالح لهذا العمل.</p>';return}
- seen=[cur.id].concat(seen.filter(i=>i!=cur.id)).slice(0,10);put('seen',seen);$('#page').scrollTop=0;
- if(!/\.(mp4|webm|mkv|m3u8)(\?|$)/i.test(u)){box.innerHTML=`<iframe allowfullscreen allow="autoplay" src="${esc(u)}"></iframe>`;return}
- box.innerHTML='<div class="vp" dir="ltr"><video controls playsinline></video></div>';
- const v=box.querySelector('video'),k=cur.id+':'+epi,pos=()=>{const p=get('pos');return Array.isArray(p)?{}:p};
- const keep=t=>{const p=pos();if(t)p[k]=Math.floor(t);else delete p[k];put('pos',p)};let last=0;
- v.addEventListener('loadedmetadata',()=>{const t=pos()[k];if(t>5&&t<v.duration*.95)v.currentTime=t},{once:true});
- v.addEventListener('timeupdate',()=>{if(v.currentTime>5&&Math.abs(v.currentTime-last)>4){last=v.currentTime;keep(last)}});
- v.addEventListener('pause',()=>{if(g==gen&&v.currentTime>5&&!v.ended)keep(v.currentTime)});
- v.addEventListener('ended',()=>keep(0));
- const fail=()=>{if(g!=gen)return;stopPlayer();box.innerHTML=`<div class="msg"><p>تعذر تشغيل الفيديو من الخادم.</p><button class="main" id="rt">إعادة المحاولة</button> <a class="ext" href="${esc(u)}" target="_self">فتح خارجي</a></div>`;$('#rt').onclick=()=>play(u)};
- const o={controls:['play-large','rewind','play','fast-forward','progress','current-time','duration','mute','captions','settings','fullscreen'],settings:['captions','quality','speed'],seekTime:10,captions:{active:true,update:true},
-  i18n:{speed:'السرعة',quality:'الجودة',captions:'الترجمة',normal:'عادي',disabled:'إيقاف'}};
- const start=()=>{if(window.Plyr){plyr=new Plyr(v,o);plyr.on('enterfullscreen',()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}});plyr.on('exitfullscreen',()=>{try{screen.orientation.unlock()}catch(e){}})}const r=v.play();if(r)r.catch(()=>{})};
- const all_=cur.s||[],list=Array.isArray(all_)?all_:all_[epi>=0?(cur.sn?cur.sn[epi]:1)+'x'+(cur.e.slice(0,epi+1).filter((x,i)=>seasonOf(i)==seasonOf(epi)).length):'']||[];
- (Array.isArray(list)?list:[list]).forEach(async(s,i)=>{try{const src=typeof s=='string'?s:s.url,r=await fetch(src);if(!r.ok||g!=gen)return;const t=document.createElement('track');t.kind='subtitles';t.label=s.label||'العربية';t.srclang=s.lang||'ar';t.default=i==0;t.src=URL.createObjectURL(new Blob([await r.text()],{type:'text/vtt'}));v.appendChild(t)}catch(e){}});
+const chips=(a,sel,act)=>`<div class="chips">${a.map(([v,n])=>`<button class="${String(v)==String(sel||'')?'main':''}" data-a="${act}" data-v="${esc(v)}">${esc(n)}</button>`).join('')}</div>`;
+const list=(d,type)=>(d.results||[]).filter(r=>(type||r.media_type)!='person').map(r=>item(r,type));
+const errBox='<p>تعذر الاتصال بـ TMDB. تحقق من الإنترنت.</p><div class="acts"><button class="main" data-a="retry">إعادة المحاولة</button></div>';
+function nav(){$('nav').innerHTML=[['home','⌂','الرئيسية'],['movie','▶','أفلام'],['tv','▤','مسلسلات'],['top','★','الأعلى'],['fav','♥','قائمتي']].map(([v,i,n])=>`<button class="${v==tab?'on':''}" data-a="tab" data-v="${v}"><i>${i}</i>${n}</button>`).join('')}
+async function ready(){return(await Promise.all(links.map(async l=>{const type=l.type=='tv'?'tv':'movie';try{return item(await api(type+'/'+ +l.tmdb_id),type)}catch(e){return item({id:l.tmdb_id,t:l.title||'عمل '+l.tmdb_id},type)}}))).reverse()}
+let topType='movie';
+async function draw(){const n=++seq,m=$('#list');nav();m.innerHTML='<p class="load">جارٍ التحميل</p>';
+ try{let h='';
+ if(tab=='home'){const today=new Date().toISOString().slice(0,10);
+  const[mine,tr,mv,tv]=await Promise.all([ready(),api('trending/all/week'),api('discover/movie',{sort_by:'primary_release_date.desc','primary_release_date.lte':today,'vote_count.gte':20}),api('discover/tv',{sort_by:'first_air_date.desc','first_air_date.lte':today,'vote_count.gte':10})]);
+  const t=list(tr),f=(tr.results||[]).find(r=>r.backdrop_path);
+  h=(f?`<div class="slide" style="${bg(img(f.backdrop_path,'w780'))}"><h3>${esc(f.title||f.name)}</h3><button class="main" data-a="open" data-v="${f.media_type}:${+f.id}">التفاصيل</button></div>`:'')+row('متاح للمشاهدة',mine)+row('الرائج هذا الأسبوع',t)+row('أحدث الأفلام',list(mv,'movie'))+row('أحدث المسلسلات',list(tv,'tv'))}
+ else if(tab=='fav')h='<h2>المفضلة</h2>'+grid(fav)+row('شاهدتها مؤخراً',seen);
+ else{const top=tab=='top',type=top?topType:tab,f=F[type],genres=(await api(`genre/${type}/list`)).genres;
+  const sort=top?'vote_average.desc':f.sort||'popularity.desc',date=type=='movie'?'primary_release_date':'first_air_date';
+  const q={sort_by:sort=='new'?date+'.desc':sort,page:1,include_adult:false};
+  if(f.c)q.with_origin_country=f.c;if(f.g)q.with_genres=f.g;
+  if(sort=='new'){q[date+'.lte']=new Date().toISOString().slice(0,10);q['vote_count.gte']=5}
+  if(sort=='vote_average.desc')q['vote_count.gte']=f.c?50:type=='movie'?500:200;
+  const d=await api('discover/'+type,q);if(n!=seq)return;more={type,q,pages:Math.min(d.total_pages||1,500)};
+  h=(top?chips([['movie','أفلام'],['tv','مسلسلات']],type,'kind'):chips([['popularity.desc','الشائع'],['new','الأحدث'],['vote_average.desc','الأعلى تقييماً']],sort,'sort'))
+   +chips(C,f.c,'country')+chips([['','كل التصنيفات'],...genres.map(g=>[g.id,g.name])],f.g,'genre')
+   +(f.c=='TR'&&type=='tv'?'<p>بحث سريع:</p>'+chips(['أشرف تك','تحت الأرض','إسطنبول رأساً على عقب'].map(x=>[x,x]),'','find'):'')
+   +grid(list(d,type))+(more.pages>1?'<div class="acts"><button data-a="more">المزيد</button></div>':'')}
+ if(n==seq)m.innerHTML=h}catch(e){if(n==seq)m.innerHTML=errBox}}
+let more=null,timer;
+async function loadMore(b){if(b.disabled)return;b.disabled=true;const n=seq;try{const d=await api('discover/'+more.type,{...more.q,page:more.q.page+1});if(n!=seq)return;more.q.page++;$('#list .grid').insertAdjacentHTML('beforeend',list(d,more.type).map(card).join(''));if(more.q.page>=more.pages)b.remove()}catch(e){}b.disabled=false}
+function search(text=''){seq++;tab='search';nav();$('#list').innerHTML=`<div class="pad"><input id="q" type="search" placeholder="ابحث عن فيلم أو مسلسل" value="${esc(text)}"></div><div id="res"></div>`;$('#q').oninput=()=>{clearTimeout(timer);timer=setTimeout(find,350)};if(text)find();else $('#q').focus()}
+async function find(){const q=$('#q')&&$('#q').value.trim(),n=++seq;if(!q){if($('#res'))$('#res').innerHTML='';return}
+ try{const d=await api('search/multi',{query:q,include_adult:false});if(n==seq)$('#res').innerHTML=grid(list(d))}catch(e){if(n==seq)$('#res').innerHTML=errBox}}
+const servers=v=>(Array.isArray(v)?v:v&&v.servers?v.servers:v?[v]:[]).map((s,i)=>({name:s.name||'سيرفر '+(i+1),url:typeof s=='string'?s:s.url})).filter(s=>s.url);
+const seasonsOf=l=>l?l.seasons||(l.episodes?{1:l.episodes}:{}):{};
+async function open_(type,id){const n=++seq;stopPlayer();const P=$('#page');P.style.display='block';P.scrollTop=0;P.innerHTML=backBtn+'<p class="load">جارٍ التحميل</p>';
+ const l=link(type,id);let d;
+ try{d=await api(type+'/'+id,{append_to_response:'credits,recommendations'});if(!d.overview){const en=await api(type+'/'+id,{language:'en-US'});d={...d,overview:en.overview}}}
+ catch(e){if(!l){if(n==seq)P.innerHTML=backBtn+'<p class="load">تعذر تحميل التفاصيل.</p>';return}d={id,title:l.title,poster_path:l.poster}}
+ if(n!=seq||!stack.length)return;
+ const x=item(d,type);cur={x,l,d,s:0,e:0,srv:0};
+ const nums=[...new Set([...(d.seasons||[]).map(s=>s.season_number).filter(v=>v>0),...Object.keys(seasonsOf(l)).map(Number)])].sort((a,b)=>a-b);cur.nums=nums;
+ const has=type=='movie'?servers(l&&(l.servers||l.url)).length:Object.values(seasonsOf(l)).some(a=>a.length);
+ const meta=[type=='tv'?'مسلسل':'فيلم',...(d.genres||[]).map(g=>g.name),x.y,x.r?'★ '+x.r:'',...(d.production_countries||[]).slice(0,1).map(c=>c.iso_3166_1)].filter(Boolean);
+ P.innerHTML=backBtn+`<div id="player"><div class="dh" style="${bg(img(d.backdrop_path||x.p,'w780'),l&&l.poster)}"><div><h2>${esc(x.t)}</h2><div class="meta">${meta.map(v=>`<span>${esc(v)}</span>`).join('')}</div></div></div></div><div id="srv"></div>
+ <div class="two"><button class="main" data-a="watch" ${has?'':'disabled'}>${has?'▶ شاهد الآن':'قريباً'}</button><button id="f" data-a="fav"></button></div>
+ <p id="ds" class="clamp">${esc(d.overview||'')}</p>${(d.overview||'').length>140?'<button id="more" data-a="text">اقرأ المزيد</button>':''}<div id="eps"></div>`
+ +((d.credits&&d.credits.cast||[]).length?`<h2>طاقم العمل</h2><div class="row">${d.credits.cast.slice(0,12).map(c=>`<div class="cast"><div style="${bg(img(c.profile_path,'w185'))}"></div><small>${esc(c.name)}</small><small class="dim">${esc(c.character)}</small></div>`).join('')}</div>`:'')
+ +row('قد يعجبك',list(d.recommendations||{},type));
+ label();if(type=='tv'&&nums.length)season(nums.find(v=>(seasonsOf(l)[v]||[]).length)||nums[0])}
+function season(s){cur.s=s;const a=seasonsOf(cur.l)[s]||[],info=(cur.d.seasons||[]).find(v=>v.season_number==s),count=Math.max(a.length,info?info.episode_count:0);
+ $('#eps').innerHTML='<h2>الحلقات</h2>'+chips(cur.nums.map(v=>[v,'الموسم '+v]),s,'season')+'<div class="eps">'+Array.from({length:count},(_,i)=>{const ok=servers(a[i]).length;return`<button class="card2" id="e${i+1}" data-a="ep" data-v="${i+1}" ${ok?'':'disabled'}><i>${ok?'▶':'⏳'}</i>الحلقة ${i+1}${ok?'':'<small class="dim">قريباً</small>'}</button>`}).join('')+'</div>'}
+function start(e,srv=0){const{x,l}=cur;cur.e=e;cur.srv=srv;const tv=x.type=='tv',all=servers(tv?(seasonsOf(l)[cur.s]||[])[e-1]:l.servers||l.url);if(!all[srv])return;
+ const subs=l.subtitles,s=tv?subs&&subs[cur.s+'x'+e]:subs;
+ seen=[x,...seen.filter(i=>i.type+i.id!=x.type+x.id)].slice(0,12);put('seen2',seen);
+ $('#srv').innerHTML=(tv?`<h2>${esc(x.t)}، الموسم ${cur.s}، الحلقة ${e}</h2>`:`<h2>${esc(x.t)}</h2>`)+(all.length>1?chips(all.map((v,i)=>[i,v.name]),srv,'server'):'');
+ document.querySelectorAll('.card2').forEach(c=>c.classList.toggle('now',c.id=='e'+e));
+ play(all[srv].url,x.type+x.id+(tv?':'+cur.s+':'+e:''),s?[].concat(s):[],all.length>1?()=>start(e,(srv+1)%all.length):null)}
+function label(){$('#f').textContent=fav.some(i=>i.type==cur.x.type&&i.id==cur.x.id)?'إزالة من قائمتي':'أضف إلى قائمتي'}
+let plyr=null,hls=null,gen=0;
+function stopPlayer(){gen++;try{const v=$('#player video');if(hls)hls.destroy();if(v){v.pause();v.removeAttribute('src');v.load()}if(plyr)plyr.destroy()}catch(e){}hls=plyr=null}
+function play(u,k,subs,next){stopPlayer();const box=$('#player'),g=gen;$('#page').scrollTop=0;
+ if(!String(u).startsWith('https://')){box.innerHTML='<p class="msg">رابط غير صالح.</p>';return}
+ if(!/\.(mp4|webm|mkv|m3u8)(\?|$)/i.test(u)){box.innerHTML=`<iframe allowfullscreen allow="autoplay; fullscreen" src="${esc(u)}"></iframe>`;return}
+ box.innerHTML='<div class="vp" dir="ltr"><video controls playsinline></video></div>'+(subs.length?'<div class="sync" dir="rtl">توقيت الترجمة <button>-0.5</button><b>0</b><button>+0.5</button></div>':'');
+ const v=box.querySelector('video'),pos=get('pos',{});let last=0,off=0;
+ const keep=t=>{const p=get('pos',{});if(t)p[k]=Math.floor(t);else delete p[k];put('pos',p)};
+ v.addEventListener('loadedmetadata',()=>{if(pos[k]>5&&pos[k]<v.duration*.95)v.currentTime=pos[k]},{once:true});
+ v.addEventListener('timeupdate',()=>{if(g==gen&&v.currentTime>5&&Math.abs(v.currentTime-last)>4){last=v.currentTime;keep(last)}});
+ v.addEventListener('pause',()=>{if(g==gen&&v.currentTime>5&&!v.ended)keep(v.currentTime)});v.addEventListener('ended',()=>keep(0));
+ const shift=()=>{for(const t of v.textTracks||[]){if(!t.cues)continue;const d=off-(t.off||0);if(d)for(const c of Array.from(t.cues)){c.startTime=Math.max(0,c.startTime+d);c.endTime=Math.max(0,c.endTime+d)}t.off=off}};
+ box.querySelectorAll('.sync button').forEach(b=>b.onclick=()=>{off+=+b.textContent;box.querySelector('.sync b').textContent=off;shift()});
+ if(v.textTracks&&v.textTracks.addEventListener)v.textTracks.addEventListener('change',()=>setTimeout(shift,100));
+ const fail=()=>{if(g!=gen)return;stopPlayer();box.innerHTML=`<div class="msg"><p>تعذر تشغيل الفيديو من هذا السيرفر.</p><button class="main" id="rt">إعادة المحاولة</button> ${next?'<button id="nx">السيرفر التالي</button>':''} <a class="ext" href="${esc(u)}">فتح خارجي</a></div>`;$('#rt').onclick=()=>play(u,k,subs,next);if(next)$('#nx').onclick=next};
+ subs.forEach(async(s,i)=>{try{const r=await fetch(typeof s=='string'?s:s.url);if(!r.ok||g!=gen)return;const t=document.createElement('track');t.kind='subtitles';t.label=s.label||'العربية';t.srclang=s.lang||'ar';t.default=i==0;t.src=URL.createObjectURL(new Blob([await r.text()],{type:'text/vtt'}));t.onload=shift;v.appendChild(t)}catch(e){}});
+ const o={controls:['play-large','rewind','play','fast-forward','progress','current-time','mute','captions','settings','fullscreen'],settings:['captions','quality','speed'],seekTime:10,captions:{active:true,update:true},i18n:{speed:'السرعة',quality:'الجودة',captions:'الترجمة',normal:'عادي',disabled:'إيقاف'}};
+ const go=()=>{if(window.Plyr){plyr=new Plyr(v,o);plyr.on('enterfullscreen',()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}});plyr.on('exitfullscreen',()=>{try{screen.orientation.unlock()}catch(e){}})}const r=v.play();if(r)r.catch(()=>{})};
  if(/\.m3u8(\?|$)/i.test(u)&&window.Hls&&Hls.isSupported()){let net=0,med=0;hls=new Hls();
   hls.on(Hls.Events.MANIFEST_PARSED,()=>{if(g!=gen)return;const q=[...new Set(hls.levels.map(l=>l.height).filter(Boolean))].sort((a,b)=>b-a);
-   if(q.length>1){o.quality={default:0,options:[0,...q],forced:true,onChange:n=>{if(hls)hls.currentLevel=n?hls.levels.findIndex(l=>l.height==n):-1}};o.i18n.qualityLabel={0:'تلقائي'}}start()});
+   if(q.length>1){o.quality={default:0,options:[0,...q],forced:true,onChange:h=>{if(hls)hls.currentLevel=h?hls.levels.findIndex(l=>l.height==h):-1}};o.i18n.qualityLabel={0:'تلقائي'}}go()});
   hls.on(Hls.Events.ERROR,(e,d)=>{if(!d.fatal||g!=gen)return;if(d.type==Hls.ErrorTypes.MEDIA_ERROR&&!med++)hls.recoverMediaError();else if(d.type==Hls.ErrorTypes.NETWORK_ERROR&&!net++&&hls.levels&&hls.levels.length)hls.startLoad();else fail()});
-  hls.loadSource(u);hls.attachMedia(v)}
- else{v.addEventListener('error',fail);v.src=u;start()}}
-function settings(){show(`<h2 style="margin-top:70px">ربط المكتبة</h2><div class="pad"><input id="o" dir="ltr" placeholder="اسم مستخدم GitHub" value="${esc(cfg.o||'')}"><input id="r" dir="ltr" placeholder="اسم المستودع" value="${esc(cfg.r||'superbox-data')}"><button class="main" onclick="link()">ربط وتحديث</button></div>`)}
-function link(){cfg={o:$('#o').value.trim(),r:$('#r').value.trim()};put('cfg',cfg);goBack();sync(true)}
-const raw=f=>`https://raw.githubusercontent.com/${cfg.o}/${cfg.r}/HEAD/${f}?t=${Date.now()}`;
-const json=async u=>{const r=await fetch(u);if(!r.ok)throw Error(r.status);return r.json()};
-async function fromTmdb(x,key){const tv=x.type=='tv',url=l=>`https://api.themoviedb.org/3/${tv?'tv':'movie'}/${+x.tmdb_id}?api_key=${encodeURIComponent(key)}&language=${l}`;
- const d=await json(url('ar-SA'));if(!d.overview)d.overview=(await json(url('en-US'))).overview;
- const e=[],l=[],sn=[];if(tv)Object.entries(x.seasons||{1:x.episodes||[]}).forEach(([s,a])=>a.forEach((u,i)=>{e.push(u);sn.push(+s);l.push(`الموسم ${s}، الحلقة ${i+1}`)}));
- const im=(f,w)=>f?'https://image.tmdb.org/t/p/'+w+f:'';
- return{id:x.tmdb_id*2+(tv?1:0),k:tv?'s':'m',t:d.title||d.name,y:(d.release_date||d.first_air_date||'').slice(0,4),g:d.genres&&d.genres[0]?d.genres[0].name:'',d:d.overview,p:im(d.poster_path,'w342'),b:im(d.backdrop_path,'w780'),r:d.vote_average?d.vote_average.toFixed(1):'',sn,s:x.subtitles,u:x.url,e,l,f:x.poster||''}}
-function fallback(x){const tv=x.type=='tv',e=[],l=[],sn=[];if(tv)Object.entries(x.seasons||{1:x.episodes||[]}).forEach(([s,a])=>a.forEach((u,i)=>{e.push(u);sn.push(+s);l.push(`الموسم ${s}، الحلقة ${i+1}`)}));
- return{id:x.tmdb_id*2+(tv?1:0),k:tv?'s':'m',t:x.title||'عمل '+x.tmdb_id,y:'',g:'',d:'',p:'',b:'',f:x.poster||'',r:'',s:x.subtitles,u:x.url,e,l,sn,no:!x.title&&!x.poster}}
-async function sync(say){if(!cfg.o){if(say)settings();return}
- try{const key=(await json(raw('config.json')).catch(()=>({}))).tmdb,list=await json(raw('movies.json'));
- const d=(await Promise.all(list.map(x=>fromTmdb(x,key).catch(()=>fallback(x))))).filter(Boolean);if(list.length&&d.every(x=>x.no))throw 0;
- base=d;put('cache',d);if($('#page').style.display!='block'&&tab!=3)draw();if(say)alert('تم تحديث المكتبة')}
- catch(e){if(say)alert('تعذر التحديث. تأكد من الإنترنت والربط، وأنك نشرت عملاً من تطبيق الأدمن.')}}
-draw();try{localStorage.boot="0"}catch(e){}sync();
-</script></body></html>
+  hls.loadSource(u);hls.attachMedia(v)}else{v.addEventListener('error',fail);v.src=u;go()}}
+const backBtn='<button class="back" aria-label="رجوع" data-a="back">❯</button>';
+function goBack(){if(stack.length){stack.pop();stopPlayer();seq++;const p=stack[stack.length-1];if(p)open_(...p);else{$('#page').style.display='none';$('#page').innerHTML='';if(tab=='search')search($('#q')?$('#q').value:'');else draw()}return true}
+ if(tab!='home'){tab='home';draw();return true}return false}
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a,v=b.dataset.v,type=tab=='top'?topType:tab;
+ if(a=='tab'){tab=v;scrollTo(0,0);draw()}else if(a=='open'){const[t,i]=v.split(':');stack.push([t,+i]);open_(t,+i)}
+ else if(a=='back')goBack();else if(a=='search')search();else if(a=='find')search(v);else if(a=='retry')stack.length?open_(...stack[stack.length-1]):tab=='search'?find():draw();
+ else if(a=='kind'){topType=v;draw()}else if(a=='sort'||a=='country'||a=='genre'){F[type][{sort:'sort',country:'c',genre:'g'}[a]]=v;if(a=='country')F[type].g=F[type].g||'';draw()}
+ else if(a=='more')loadMore(b);else if(a=='season'){stopPlayer();season(+v)}else if(a=='ep')start(+v);else if(a=='server')start(cur.e,+v);
+ else if(a=='watch'){if(cur.x.type=='movie')start(0);else{const s=cur.nums.find(n=>(seasonsOf(cur.l)[n]||[]).some(e=>servers(e).length));season(s);start(seasonsOf(cur.l)[s].findIndex(e=>servers(e).length)+1)}}
+ else if(a=='fav'){const x=cur.x,on=fav.some(i=>i.type==x.type&&i.id==x.id);fav=on?fav.filter(i=>!(i.type==x.type&&i.id==x.id)):[x,...fav];put('fav2',fav);label()}
+ else if(a=='text'){const c=$('#ds').classList.toggle('clamp');b.textContent=c?'اقرأ المزيد':'عرض أقل'}});
+async function refresh(){for(const u of[`https://raw.githubusercontent.com/${REPO}/main/movies.json`,'movies.json']){try{const r=await fetch(u+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)continue;const d=await r.json();if(!Array.isArray(d))continue;const changed=JSON.stringify(d)!=JSON.stringify(links);links=d;put('links',d);return changed}catch(e){}}return false}
+draw();refresh().then(c=>{if(c&&!stack.length&&tab=='home')draw()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
+</script>
+</body>
+</html>
