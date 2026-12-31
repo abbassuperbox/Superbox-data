@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<!--ui:28-->
+<!--ui:29-->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Superbox</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.13/hls.min.js"></script>
@@ -90,7 +90,14 @@ nav i{display:grid;place-items:center;width:46px;height:30px;border-radius:15px;
 #warn{background:#5a0b10;color:#fff;padding:10px 16px;font-size:14px}#warn[hidden]{display:none}.why{text-align:center;font-size:13px}
 .tv button:focus,.tv a:focus,.tv input:focus,.tv label.av:focus{outline:4px solid #fff!important;box-shadow:0 0 0 8px #e8101c}
 @supports not (aspect-ratio:1){.card>div{height:0;padding-top:150%;position:relative;background-size:cover}#eps .th{height:74px}.tv #eps .th{height:124px}#player iframe{height:56vw}}
-.tv .row>*,.tv .chips>*{margin-left:4px}</style></head>
+.tv .row>*,.tv .chips>*{margin-left:4px}</style><style>.fbar{display:flex;flex-wrap:wrap;padding:0 11px 6px}.fbar button{flex:1;min-width:100px;max-width:260px;margin:5px;display:flex;flex-direction:column;align-items:flex-start;position:relative;background:#14161d;border:1px solid #262a35;border-radius:14px;padding:10px 14px;text-align:right}
+.fbar small{color:#8d93a3;font-size:11px;margin-bottom:4px}.fbar b{font-size:14px;white-space:nowrap}.fbar i{position:absolute;left:12px;top:50%;margin-top:-9px;font-style:normal;color:#e8101c}
+#sheet{position:fixed;top:0;right:0;bottom:0;left:0;z-index:40;background:#000c;display:flex;align-items:center;justify-content:center;padding:20px}#sheet .box{width:100%;max-width:760px;background:#101218;border:1px solid #262a35;border-radius:20px;padding:6px 10px 14px}
+#sheet .opts_{display:flex;flex-wrap:wrap;max-height:65vh;overflow:auto;padding:4px}#sheet .opts_ button{flex:1 0 28%;margin:5px;padding:14px 6px;border-radius:12px;background:#1a1d27}#sheet .opts_ .sel{background:#e8101c}
+.top button,.stats button,.acts>*,.two button{margin-left:5px;margin-right:5px}
+.tv button:focus,.tv a:focus,.tv input:focus,.tv label.av:focus{outline:none!important;box-shadow:0 0 0 3px #fff!important}
+.tv .card:focus{box-shadow:none!important;transform:scale(1.08);position:relative;z-index:2;transition:transform .12s}.tv .card:focus>div{box-shadow:0 0 0 4px #fff,0 10px 24px #000}.tv .fbar button:focus,.tv #sheet button:focus{background:#fff;color:#000}.tv .fbar button:focus small{color:#444}
+.tv nav button:focus{box-shadow:none!important;background:#fff;color:#000}.tv .row{padding-top:14px;padding-bottom:14px}.tv .grid{padding-top:14px}</style></head>
 <body>
 <div id="boot"><b>SUPER<i>BOX</i></b><p id="bmsg">جارٍ التحميل…</p><button id="bretry" style="display:none" onclick="location.reload()">إعادة المحاولة</button></div><div id="warn" hidden></div>
 <script>
@@ -262,7 +269,8 @@ async function draw() {
       const d = await api("discover/" + type, q);
       if (n != seq) return;
       more = { type, q, pages: Math.min(d.total_pages || 1, 500) };
-      h = (top ? chips([["movie", "أفلام"], ["tv", "مسلسلات"]], type, "kind") : chips([["popularity.desc", "الشائع"], ["new", "الأحدث"], ["vote_average.desc", "الأعلى تقييماً"]], sort, "sort")) + chips(C, f.c, "country") + chips([["", "كل التصنيفات"], ...genres.map((g) => [g.id, g.name])], f.g, "genre") + (f.c == "TR" && type == "tv" ? "<p>بحث سريع:</p>" + chips(["أشرف تك", "تحت الأرض", "إسطنبول رأساً على عقب"].map((x) => [x, x]), "", "find") : "") + grid(list(d, type)) + (more.pages > 1 ? '<div class="acts"><button data-a="more">المزيد</button></div>' : "");
+      filters = { sort: ["الترتيب", [["popularity.desc", "الشائع"], ["new", "الأحدث"], ["vote_average.desc", "الأعلى تقييماً"]], sort], country: ["الدولة", C, f.c || ""], genre: ["التصنيف", [["", "كل التصنيفات"], ...genres.map((g) => [g.id, g.name])], f.g || ""] };
+      h = "<h2>".concat(type == "movie" ? "الأفلام" : "المسلسلات", '</h2><div class="fbar">').concat(Object.entries(filters).map(([k, [label2, opts, sel]]) => '<button data-a="sheet" data-v="'.concat(k, '" data-f="').concat(k, '"><small>').concat(label2, "</small><b>").concat(esc((opts.find((o) => String(o[0]) == String(sel)) || opts[0])[1]), "</b><i>▾</i></button>")).join(""), "</div>") + (f.c == "TR" && type == "tv" ? "<p>بحث سريع:</p>" + chips(["أشرف تك", "تحت الأرض", "إسطنبول رأساً على عقب"].map((x) => [x, x]), "", "find") : "") + grid(list(d, type)) + (more.pages > 1 ? '<div class="acts"><button data-a="more">المزيد</button></div>' : "");
     }
     booted();
     if (n == seq) {
@@ -841,26 +849,31 @@ if (TV) {
       focus(first());
       return;
     }
-    const [x, y] = mid(c), side_ = !!c.closest("nav");
-    let best, score = Infinity;
-    for (const e of a) {
-      if (e == c || dy && !!e.closest("nav") != side_) continue;
-      const [p, q] = mid(e), main = (p - x) * dx + (q - y) * dy, side = Math.abs(dx ? q - y : p - x);
-      if (main <= 4) continue;
-      const s = main + side * (dx ? 6 : 2);
-      if (s < score) {
-        score = s;
-        best = e;
+    const r = box(c), [x, y] = mid(c), inNav = !!c.closest("nav");
+    let list2 = a.filter((e) => e != c), best;
+    if (dy) {
+      list2 = list2.filter((e) => !!e.closest("nav") == inNav && (dy > 0 ? box(e).top >= r.bottom - 6 : box(e).bottom <= r.top + 6));
+      if (list2.length) {
+        const near = Math.min(...list2.map((e) => Math.abs(mid(e)[1] - y)));
+        best = list2.filter((e) => Math.abs(mid(e)[1] - y) <= near + 40).sort((p, q) => Math.abs(mid(p)[0] - x) - Math.abs(mid(q)[0] - x))[0];
       }
+    } else {
+      const side = list2.filter((e) => (mid(e)[0] - x) * dx > 4), same = side.filter((e) => !e.closest("nav") && box(e).top < r.bottom - 4 && box(e).bottom > r.top + 4);
+      best = same.sort((p, q) => Math.abs(mid(p)[0] - x) - Math.abs(mid(q)[0] - x))[0] || (dx > 0 && !inNav ? side.filter((e) => e.closest("nav")).sort((p, q) => Math.abs(mid(p)[1] - y) - Math.abs(mid(q)[1] - y))[0] : null) || (inNav ? side.sort((p, q) => Math.abs(mid(p)[1] - y) - Math.abs(mid(q)[1] - y))[0] : null);
     }
     if (best) focus(best);
-    else if (dy && !side_) (scope() == document.body ? window : scope()).scrollBy(0, dy * 250);
+    else if (dy && !inNav) {
+      const s = scope();
+      if (s == document.body) window.scrollBy(0, dy * 220);
+      else s.scrollTop += dy * 220;
+    }
   }, label_2 = function() {
     document.querySelectorAll("label.av").forEach((l) => l.tabIndex = 0);
   };
   var move = move2, label_ = label_2;
   document.documentElement.classList.add("tv");
   const scope = () => {
+    if ($("#sheet")) return $("#sheet");
     const m = $("#vp .menu");
     if (m && !m.hidden) return m;
     return $("#vp") || ($("#page").style.display == "block" ? $("#page") : document.body);
@@ -870,19 +883,43 @@ if (TV) {
     const r = e.getBoundingClientRect();
     return r.width && r.height;
   });
+  const box = (e) => e.getBoundingClientRect();
   const focus = (e) => {
     if (!e) return;
     e.focus({ preventScroll: true });
-    if (e.scrollIntoView) e.scrollIntoView({ block: "center", inline: "nearest" });
+    if (e.closest("nav")) return;
+    const row2 = e.closest(".row,.strip,.chips");
+    if (row2) {
+      const r2 = box(e), w = box(row2);
+      if (r2.left < w.left + 40) row2.scrollLeft -= w.left + 40 - r2.left;
+      else if (r2.right > w.right - 40) row2.scrollLeft += r2.right - w.right + 40;
+    }
+    const pane = e.closest(".opts_") || e.closest("#page"), r = box(e), d = r.top + r.height / 2 - innerHeight / 2;
+    if (Math.abs(d) > innerHeight * 0.12 && !e.closest("#vp")) {
+      if (pane) pane.scrollTop += d;
+      else window.scrollBy(0, d);
+    }
   };
   const first = () => {
     const a = usable();
-    return a.find((e) => e.matches("#vp .pp,.two .main:not(:disabled),.slide button")) || a[0];
+    return a.find((e) => lastFilter && e.dataset.f == lastFilter) || a.find((e) => e.matches("#sheet .sel,#vp .pp,.two .main:not(:disabled),.slide button")) || a.find((e) => !e.closest("nav,header")) || a[0];
   };
   const mid = (e) => {
-    const r = e.getBoundingClientRect();
+    const r = box(e);
     return [r.left + r.width / 2, r.top + r.height / 2];
   };
+  let stamp = 0;
+  document.addEventListener("keydown", (ev) => {
+    if (ev.repeat) {
+      const t2 = Date.now();
+      if (t2 - stamp < 120) {
+        ev.preventDefault();
+        ev.stopImmediatePropagation();
+        return;
+      }
+      stamp = t2;
+    }
+  }, true);
   label_2();
   document.addEventListener("keydown", (ev) => {
     const key = ev.key || { 13: "Enter", 37: "ArrowLeft", 38: "ArrowUp", 39: "ArrowRight", 40: "ArrowDown" }[ev.keyCode] || "";
@@ -932,8 +969,37 @@ if (TV) {
     }, 120);
   }).observe(document.body, { childList: true, subtree: true });
 }
+let filters = {}, lastFilter = "";
+function closeSheet() {
+  const s = $("#sheet");
+  if (!s) return false;
+  s.remove();
+  return true;
+}
+function openSheet(k) {
+  closeSheet();
+  lastFilter = k;
+  const [label2, opts, sel] = filters[k], s = document.createElement("div");
+  s.id = "sheet";
+  s.innerHTML = '<div class="box"><h2>'.concat(label2, '</h2><div class="opts_">').concat(opts.map(([v, n]) => '<button class="'.concat(String(v) == String(sel) ? "sel" : "", '" data-a="').concat(k, '" data-v="').concat(esc(v), '">').concat(esc(n), "</button>")).join(""), "</div></div>");
+  s.onclick = (e) => {
+    if (e.target == s) closeSheet();
+  };
+  document.body.appendChild(s);
+}
+document.addEventListener("click", (ev) => {
+  const b = ev.target.closest("[data-a]");
+  if (!b) return;
+  if (b.dataset.a == "sheet") openSheet(b.dataset.v);
+  else if (b.closest("#sheet")) closeSheet();
+  else if (b.dataset.a == "tab") {
+    lastFilter = "";
+    closeSheet();
+  }
+});
 const backBtn = '<button class="back" aria-label="رجوع" data-a="back">❯</button>';
 function goBack() {
+  if (closeSheet()) return true;
   const vm = $("#vp .menu");
   if (TV && vm && !vm.hidden && !vm.querySelector("p")) {
     vm.hidden = true;
