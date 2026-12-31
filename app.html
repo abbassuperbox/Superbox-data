@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<!--ui:27-->
+<!--ui:28-->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Superbox</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.13/hls.min.js"></script>
@@ -29,7 +29,7 @@ nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#11131a;borde
 nav button{flex:1;background:none;padding:10px 2px;color:#8d93a3;font-size:12px}
 nav i{display:block;font-style:normal;font-size:21px;margin-bottom:3px}
 nav button.on{color:#ff3d57}
-#page{position:fixed;inset:0;background:#0b0d12;overflow:auto;display:none;z-index:2;padding-bottom:30px}
+#page{position:fixed;top:0;right:0;bottom:0;left:0;background:#0b0d12;overflow:auto;display:none;z-index:2;padding-bottom:30px}
 .back{position:absolute;top:12px;right:12px;z-index:3;background:#0009}
 .acts{display:flex;gap:8px;padding:0 16px;flex-wrap:wrap}
 .ep{display:block;width:calc(100% - 32px);margin:0 16px 8px;text-align:right;padding:16px}
@@ -50,7 +50,7 @@ p{line-height:1.8;margin:12px 16px;color:#b9bfce}
 #player .vp{margin-top:56px;background:#000;min-height:200px}#player video{margin-top:0}#player iframe{margin-top:56px;width:100%;aspect-ratio:16/9;border:0}
 .plyr__menu__container .plyr__control[role=menuitemradio]{color:#fff}.plyr:not(.plyr--fullscreen-active) .plyr__time--duration,.plyr:not(.plyr--fullscreen-active) .plyr__volume{display:none}
 .msg{margin-top:56px;padding:30px 16px;text-align:center}.msg .ext{display:inline-block;padding:11px 18px;border-radius:8px;border:1px solid #e8101c;color:#fff;text-decoration:none}</style><style>
-#splash{position:fixed;inset:0;z-index:9;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;animation:out .6s 2.8s forwards}
+#splash{position:fixed;top:0;right:0;bottom:0;left:0;z-index:9;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;animation:out .6s 2.8s forwards}
 #splash img{width:88%;max-width:460px;animation:reveal 1.3s .2s cubic-bezier(.2,.7,.2,1) both,beat .8s 1.6s ease-in-out}
 #splash div{width:150px;height:3px;margin-top:24px;background:#e8101c;box-shadow:0 0 14px #e8101c;animation:line 2.4s .3s ease-in-out both}
 @keyframes reveal{from{opacity:0;transform:scale(.82);clip-path:inset(0 50% 0 50%)}to{opacity:1;transform:scale(1);clip-path:inset(0 0 0 0)}}
@@ -58,8 +58,8 @@ p{line-height:1.8;margin:12px 16px;color:#b9bfce}
 @keyframes line{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes out{to{opacity:0;visibility:hidden}}
 </style><style>.card{background:none;padding:0;text-align:right}.card div{aspect-ratio:2/3;border-radius:8px;background:#171a22 center/cover;position:relative}.card em{position:absolute;top:6px;right:6px;font:bold 10px sans-serif;background:#e8101c;border-radius:4px;padding:2px 6px}.card em.soon{background:#000b}.card small{display:block;margin-top:4px}.dim{display:block;color:#8d93a3}.cast{flex:0 0 84px;text-align:center}.cast div{width:72px;height:72px;margin:0 auto 6px;border-radius:50%;background:#171a22 center/cover}.load{text-align:center;padding:60px 16px}button:disabled{opacity:.45}.sync{display:flex;gap:10px;align-items:center;justify-content:center;padding:8px;font-size:13px}.back{font-size:18px;z-index:20}footer{font-size:11px;color:#666;text-align:center;padding:20px;direction:ltr}</style>
-<style>#vp{position:fixed;inset:0;z-index:50;background:#000;color:#fff;overflow:hidden}#vp video,#vp iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:contain}
-#vp button{background:none;color:#fff;border-radius:0}#vp svg{width:28px;height:28px;flex:none}#vp .ui{position:absolute;inset:0;background:#0007;transition:opacity .25s}#vp .ui.off{opacity:0;visibility:hidden}
+<style>#vp{position:fixed;top:0;right:0;bottom:0;left:0;z-index:50;background:#000;color:#fff;overflow:hidden}#vp video,#vp iframe{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;border:0;object-fit:contain}
+#vp button{background:none;color:#fff;border-radius:0}#vp svg{width:28px;height:28px;flex:none}#vp .ui{position:absolute;top:0;right:0;bottom:0;left:0;background:#0007;transition:opacity .25s}#vp .ui.off{opacity:0;visibility:hidden}
 #vp .ui.embed{background:none;pointer-events:none}.embed .mid,.embed .bar,.embed .opts{display:none!important}.embed .top_{pointer-events:auto}
 #vp .top_{position:absolute;top:10px;right:14px;display:flex;align-items:center;gap:12px;font-size:19px}
 #vp .mid{position:absolute;top:50%;left:0;right:0;transform:translateY(-50%);display:flex;justify-content:center;align-items:center;gap:17vw}#vp .mid svg{width:48px;height:48px}#vp .pp{font-size:40px;width:70px}
@@ -78,7 +78,7 @@ nav i{display:grid;place-items:center;width:46px;height:30px;border-radius:15px;
 #eps .card2{display:flex;align-items:center;gap:12px;width:100%;padding:8px;text-align:right;background:#101218;border:1px solid #1d2029;border-radius:14px}#eps .card2.now{border-color:#e8101c;background:#22090d}#eps .card2:disabled{opacity:1}
 #eps .th{position:relative;flex:0 0 132px;aspect-ratio:16/9;border-radius:10px;background:#1a1d27 center/cover;display:grid;place-items:center;overflow:hidden}
 #eps .th i{width:32px;height:32px;margin:0;border-radius:50%;background:#000a;border:1.5px solid #fff;display:grid;place-items:center;font:11px sans-serif}
-#eps .th em{position:absolute;inset:0;display:grid;place-items:center;background:#000b;font:bold 12px sans-serif;color:#ddd}
+#eps .th em{position:absolute;top:0;right:0;bottom:0;left:0;display:grid;place-items:center;background:#000b;font:bold 12px sans-serif;color:#ddd}
 #eps .inf{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}#eps .inf b{font-size:15px}#eps .inf span{font-size:13px;color:#b9bfce;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#eps .inf small{color:#777f90;font-size:12px}
 #eps .card2:disabled .inf{opacity:.55}</style><style>.phead{text-align:center;padding-top:14px}.phead h2{margin:10px 0}.pbox{display:flex;flex-direction:column;gap:12px;align-items:center;padding:0 24px}.pbox input{margin:0;text-align:center}.pbox .main{width:100%;padding:14px}
 .av{position:relative;display:grid;place-items:center;width:104px;height:104px;margin:0 auto;border-radius:50%;background:#171a22 center/cover;border:3px solid #e8101c}.av svg{width:48px;height:48px;color:#777f90}.av em{position:absolute;bottom:0;left:0;width:30px;height:30px;border-radius:50%;background:#e8101c;display:grid;place-items:center;font-style:normal}
@@ -86,8 +86,51 @@ nav i{display:grid;place-items:center;width:46px;height:30px;border-radius:15px;
 .dl{display:flex;align-items:center;gap:10px;margin:0 16px 10px;padding:8px;background:#101218;border-radius:12px}.dl span{flex:0 0 42px;height:62px;border-radius:6px;background:#1a1d27 center/cover}.dl b{flex:1;font-size:13px}.dl button{font-size:12px;padding:8px 10px}.note{font-size:12px;text-align:center}</style><style>.tv body{font-size:18px;padding:0 0 90px}.tv button:focus,.tv a:focus,.tv input:focus,.tv label.av:focus{outline:3px solid #fff;outline-offset:2px}.tv .card:focus{transform:scale(1.07)}
 .tv .row{padding-top:10px;padding-bottom:10px}.tv .row .card{flex:0 0 160px}.tv .grid{grid-template-columns:repeat(auto-fill,minmax(155px,1fr));padding:10px 32px}
 .tv .slide,.tv .dh{height:70vh;background-position:center 25%}.tv #eps .th{flex-basis:220px}.tv .skel{flex-basis:160px;height:240px}.tv nav{justify-content:center}.tv nav button{flex:0 0 140px}.tv header{padding:14px 32px}</style><style>.tv body{padding:0 116px 30px 0}.tv nav{top:0;bottom:0;right:0;left:auto;width:116px;flex-direction:column;justify-content:center;gap:14px;border-top:0;border-left:1px solid #1d1f27;padding:0 8px}
-.tv nav button{flex:0 0 auto;width:100%;padding:10px 2px;font-size:14px;border-radius:14px}.tv nav i{width:56px;height:36px;border-radius:18px}</style></head>
+.tv nav button{flex:0 0 auto;width:100%;padding:10px 2px;font-size:14px;border-radius:14px}.tv nav i{width:56px;height:36px;border-radius:18px}</style><style>#boot{position:fixed;top:0;right:0;bottom:0;left:0;z-index:99;background:#000;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px}#boot b{font:900 44px Arial;direction:ltr}#boot i{font-style:normal;color:#e8101c}#boot p{margin:20px}#boot button{padding:14px 30px;background:#e8101c;color:#fff;border:3px solid #fff}
+#warn{background:#5a0b10;color:#fff;padding:10px 16px;font-size:14px}#warn[hidden]{display:none}.why{text-align:center;font-size:13px}
+.tv button:focus,.tv a:focus,.tv input:focus,.tv label.av:focus{outline:4px solid #fff!important;box-shadow:0 0 0 8px #e8101c}
+@supports not (aspect-ratio:1){.card>div{height:0;padding-top:150%;position:relative;background-size:cover}#eps .th{height:74px}.tv #eps .th{height:124px}#player iframe{height:56vw}}
+.tv .row>*,.tv .chips>*{margin-left:4px}</style></head>
 <body>
+<div id="boot"><b>SUPER<i>BOX</i></b><p id="bmsg">جارٍ التحميل…</p><button id="bretry" style="display:none" onclick="location.reload()">إعادة المحاولة</button></div><div id="warn" hidden></div>
+<script>
+var bootDone = false;
+function bootFail(t) {
+  if (bootDone) return;
+  var v = (navigator.userAgent.match(/Chrome\/(\d+)/) || [])[1] || "?";
+  document.getElementById("bmsg").textContent = t + " (WebView " + v + ")";
+  var b = document.getElementById("bretry");
+  b.style.display = "inline-block";
+  b.focus();
+}
+function booted() {
+  bootDone = true;
+  var b = document.getElementById("boot");
+  if (b) b.parentNode.removeChild(b);
+}
+window.onerror = function(m) {
+  bootFail("خطأ في التطبيق: " + m);
+};
+setTimeout(function() {
+  bootFail("التحميل لم يكتمل. تأكد من الإنترنت وتاريخ الجهاز، أو حدّث Android System WebView.");
+}, 2e4);
+if (!Promise.allSettled) Promise.allSettled = function(a) {
+  return Promise.all(a.map(function(p) {
+    return Promise.resolve(p).then(function(v) {
+      return { status: "fulfilled", value: v };
+    }, function(e) {
+      return { status: "rejected", reason: e };
+    });
+  }));
+};
+if (!Object.fromEntries) Object.fromEntries = function(a) {
+  var o = {};
+  Array.from(a).forEach(function(e) {
+    o[e[0]] = e[1];
+  });
+  return o;
+};
+</script>
 <div id="splash"><b class="logo big" dir="ltr">SUPER<i>BOX</i></b><div></div></div>
 <header><b class="logo" dir="ltr">SUPER<i>BOX</i></b><div class="top"><button aria-label="بحث" data-a="search">⌕</button><button aria-label="المفضلة" data-a="tab" data-v="fav">♥</button></div></header>
 <main id="list"></main>
@@ -95,213 +138,909 @@ nav i{display:grid;place-items:center;width:46px;height:30px;border-radius:15px;
 <section id="page"></section>
 <nav></nav>
 <script>
-const KEY='721cf8e32028bb156c070449775ffee8',REPO='abbassuperbox/Superbox-data';
-const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const get=(k,d)=>{try{return JSON.parse(localStorage[k])??d}catch(e){return d}},put=(k,v)=>{try{localStorage[k]=JSON.stringify(v)}catch(e){}};
-['cache','ui','boot','bad'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
-let links=get('links',[]),fav=get('fav2',[]),seen=get('seen2',[]),tab='home',stack=[],cur=null,seq=0,F={movie:{},tv:{}},known={},memo={};
-const C=[['','كل الدول'],['TR','تركي'],['US','أمريكي'],['KR','كوري'],['GB','بريطاني'],['IN','هندي'],['EG|SA|IQ|SY|LB|AE|KW|JO|MA','عربي']];
-async function api(path,q={}){const u='https://api.themoviedb.org/3/'+path+'?'+new URLSearchParams({api_key:KEY,language:'ar-SA',...q});
- if(memo[u])return memo[u];const r=await fetch(u);if(!r.ok)throw Error(r.status);return memo[u]=await r.json()}
-const img=(p,w)=>!p?'':p.startsWith('http')?p:'https://image.tmdb.org/t/p/'+w+p;
-const bg=(...a)=>{const u=a.filter(Boolean).map(x=>`url('${encodeURI(x).replace(/'/g,'%27')}')`);return u.length?`background-image:${esc(u.join(','))}`:''};
-const link=(type,id)=>links.find(x=>x.tmdb_id==id&&(x.type=='tv'?'tv':'movie')==type);
-const item=(d,type)=>{type=type||d.media_type||d.type;const x={type,id:d.id,t:d.title||d.name||d.t||'',p:d.poster_path??d.p??'',r:d.vote_average?(+d.vote_average).toFixed(1):d.r||'',y:(d.release_date||d.first_air_date||d.y||'').slice(0,4)};known[type+x.id]=x;return x};
-const card=x=>{const l=link(x.type,x.id);return`<button class="card" data-a="open" data-v="${x.type}:${+x.id}"><div style="${bg(img(x.p,'w342'),l&&l.poster)}">${l?'<em>متاح</em>':'<em class="soon">قريباً</em>'}</div><small>${esc(x.t)}</small><small class="dim">${esc(x.y)} ${x.r?'★ '+esc(x.r):''}</small></button>`};
-const grid=a=>a.length?`<div class="grid">${a.map(card).join('')}</div>`:'<p>لا توجد نتائج.</p>';
-const row=(n,a)=>a.length?`<h2>${n}</h2><div class="row">${a.map(card).join('')}</div>`:'';
-const chips=(a,sel,act)=>`<div class="chips">${a.map(([v,n])=>`<button class="${String(v)==String(sel||'')?'main':''}" data-a="${act}" data-v="${esc(v)}">${esc(n)}</button>`).join('')}</div>`;
-const list=(d,type)=>(d.results||[]).filter(r=>(type||r.media_type)!='person').map(r=>item(r,type));
-const errBox='<p>تعذر الاتصال بـ TMDB. تحقق من الإنترنت.</p><div class="acts"><button class="main" data-a="retry">إعادة المحاولة</button></div>';
-async function ready(){return(await Promise.all(links.map(async l=>{const type=l.type=='tv'?'tv':'movie';try{return item(await api(type+'/'+ +l.tmdb_id),type)}catch(e){return item({id:l.tmdb_id,t:l.title||'عمل '+l.tmdb_id},type)}}))).reverse()}
-let topType='movie';
-async function draw(){const n=++seq,m=$('#list');nav();m.innerHTML='<p class="load">جارٍ التحميل</p>';
- try{let h='';
- if(tab=='home'){const today=new Date().toISOString().slice(0,10);
-  const[mine,tr,mv,tv]=await Promise.all([ready(),api('trending/all/week'),api('discover/movie',{sort_by:'primary_release_date.desc','primary_release_date.lte':today,'vote_count.gte':20}),api('discover/tv',{sort_by:'first_air_date.desc','first_air_date.lte':today,'vote_count.gte':10})]);
-  const t=list(tr),f=(tr.results||[]).find(r=>r.backdrop_path);
-  h=(f?`<div class="slide" style="${bg(img(f.backdrop_path,'w780'))}"><h3>${esc(f.title||f.name)}</h3><button class="main" data-a="open" data-v="${f.media_type}:${+f.id}">التفاصيل</button></div>`:'')+strip()+row('متاح للمشاهدة',mine)+row('الرائج هذا الأسبوع',t)+sections()+row('أحدث الأفلام',list(mv,'movie'))+row('أحدث المسلسلات',list(tv,'tv'))}
- else if(tab=='co'){const q={...coQuery(coI,coType),page:1},d=await api('discover/'+coType,q);if(n!=seq)return;more={type:coType,q,pages:Math.min(d.total_pages||1,500)};
-  h=`<div class="cohead">${logo(coI)}<h2>${esc(CO[coI][0])}</h2></div>`+chips([['movie','أفلام'],['tv','مسلسلات']],coType,'cotype')+grid(list(d,coType))+(more.pages>1?'<div class="acts"><button data-a="more">المزيد</button></div>':'')}
- else if(tab=='me')h=account();
- else if(tab=='fav')h='<h2>المفضلة</h2>'+grid(fav)+row('شاهدتها مؤخراً',seen);
- else{const top=tab=='top',type=top?topType:tab,f=F[type],genres=(await api(`genre/${type}/list`)).genres;
-  const sort=top?'vote_average.desc':f.sort||'popularity.desc',date=type=='movie'?'primary_release_date':'first_air_date';
-  const q={sort_by:sort=='new'?date+'.desc':sort,page:1,include_adult:false};
-  if(f.c)q.with_origin_country=f.c;if(f.g)q.with_genres=f.g;
-  if(sort=='new'){q[date+'.lte']=new Date().toISOString().slice(0,10);q['vote_count.gte']=5}
-  if(sort=='vote_average.desc')q['vote_count.gte']=f.c?50:type=='movie'?500:200;
-  const d=await api('discover/'+type,q);if(n!=seq)return;more={type,q,pages:Math.min(d.total_pages||1,500)};
-  h=(top?chips([['movie','أفلام'],['tv','مسلسلات']],type,'kind'):chips([['popularity.desc','الشائع'],['new','الأحدث'],['vote_average.desc','الأعلى تقييماً']],sort,'sort'))
-   +chips(C,f.c,'country')+chips([['','كل التصنيفات'],...genres.map(g=>[g.id,g.name])],f.g,'genre')
-   +(f.c=='TR'&&type=='tv'?'<p>بحث سريع:</p>'+chips(['أشرف تك','تحت الأرض','إسطنبول رأساً على عقب'].map(x=>[x,x]),'','find'):'')
-   +grid(list(d,type))+(more.pages>1?'<div class="acts"><button data-a="more">المزيد</button></div>':'')}
- if(n==seq){m.innerHTML=h;if(tab=='home')lazy();if(tab=='co')logos()}}catch(e){if(n==seq)m.innerHTML=errBox}}
-let more=null,timer;
-async function loadMore(b){if(b.disabled)return;b.disabled=true;const n=seq;try{const d=await api('discover/'+more.type,{...more.q,page:more.q.page+1});if(n!=seq)return;more.q.page++;$('#list .grid').insertAdjacentHTML('beforeend',list(d,more.type).map(card).join(''));if(more.q.page>=more.pages)b.remove()}catch(e){}b.disabled=false}
-function search(text=''){seq++;tab='search';nav();$('#list').innerHTML=`<div class="pad"><input id="q" type="search" placeholder="ابحث عن فيلم أو مسلسل" value="${esc(text)}"></div><div id="res"></div>`;$('#q').oninput=()=>{clearTimeout(timer);timer=setTimeout(find,350)};if(text)find();else $('#q').focus()}
-async function find(){const q=$('#q')&&$('#q').value.trim(),n=++seq;if(!q){if($('#res'))$('#res').innerHTML='';return}
- try{const d=await api('search/multi',{query:q,include_adult:false});if(n==seq)$('#res').innerHTML=grid(list(d))}catch(e){if(n==seq)$('#res').innerHTML=errBox}}
-const servers=v=>(Array.isArray(v)?v:v&&v.servers?v.servers:v?[v]:[]).map((s,i)=>({name:s.name||'سيرفر '+(i+1),url:typeof s=='string'?s:s.url})).filter(s=>s.url);
-const seasonsOf=l=>l?l.seasons||(l.episodes?{1:l.episodes}:{}):{};
-async function open_(type,id){const n=++seq;stopPlayer();const P=$('#page');P.style.display='block';P.scrollTop=0;P.innerHTML=backBtn+'<p class="load">جارٍ التحميل</p>';
- const l=link(type,id);let d;
- try{d=await api(type+'/'+id,{append_to_response:'credits,recommendations'});if(!d.overview){const en=await api(type+'/'+id,{language:'en-US'});d={...d,overview:en.overview}}}
- catch(e){if(!l){if(n==seq)P.innerHTML=backBtn+'<p class="load">تعذر تحميل التفاصيل.</p>';return}d={id,title:l.title,poster_path:l.poster}}
- if(n!=seq||!stack.length)return;
- const x=item(d,type);cur={x,l,d,s:0,e:0,srv:0};
- const nums=[...new Set([...(d.seasons||[]).map(s=>s.season_number).filter(v=>v>0),...Object.keys(seasonsOf(l)).map(Number)])].sort((a,b)=>a-b);cur.nums=nums;
- const has=type=='movie'?servers(l&&(l.servers||l.url)).length:Object.values(seasonsOf(l)).some(a=>a.length);
- const meta=[type=='tv'?'مسلسل':'فيلم',...(d.genres||[]).map(g=>g.name),x.y,x.r?'★ '+x.r:'',...(d.production_countries||[]).slice(0,1).map(c=>c.iso_3166_1)].filter(Boolean);
- P.innerHTML=backBtn+`<div id="player"><div class="dh" style="${bg(img(d.backdrop_path||x.p,'w780'),l&&l.poster)}"><div><h2>${esc(x.t)}</h2><div class="meta">${meta.map(v=>`<span>${esc(v)}</span>`).join('')}</div></div></div></div><div id="srv"></div>
- <div class="two"><button class="main" data-a="watch" ${has?'':'disabled'}>${has?'▶ شاهد الآن':'قريباً'}</button><button id="f" data-a="fav"></button></div>
- <p id="ds" class="clamp">${esc(d.overview||'')}</p>${(d.overview||'').length>140?'<button id="more" data-a="text">اقرأ المزيد</button>':''}<div id="eps"></div>`
- +((d.credits&&d.credits.cast||[]).length?`<h2>طاقم العمل</h2><div class="row">${d.credits.cast.slice(0,12).map(c=>`<div class="cast"><div style="${bg(img(c.profile_path,'w185'))}"></div><small>${esc(c.name)}</small><small class="dim">${esc(c.character)}</small></div>`).join('')}</div>`:'')
- +row('قد يعجبك',list(d.recommendations||{},type));
- label();stats(x);if(type=='tv'&&nums.length)season(nums.find(v=>(seasonsOf(l)[v]||[]).length)||nums[0])}
-function season(s){cur.s=s;const me=cur,a=seasonsOf(cur.l)[s]||[],info=(cur.d.seasons||[]).find(v=>v.season_number==s),count=Math.max(a.length,info?info.episode_count:0);
- const paint=(meta=[])=>{const playing=(document.querySelector('.card2.now')||{}).id;
-  $('#eps').innerHTML=`<h2>الحلقات <small class="cnt">${count}</small></h2>`+chips(cur.nums.map(v=>[v,'الموسم '+v]),s,'season')+'<div class="eps">'+Array.from({length:count},(_,i)=>{const n=i+1,ok=servers(a[i]).length,m=meta.find(e=>e.episode_number==n)||{};
-   const pic=bg(img(m.still_path||cur.d.backdrop_path||cur.x.p,'w300'),cur.l&&cur.l.poster),name=m.name&&!/^(الحلقة|Episode)\s*\d+$/.test(m.name)?m.name:'';
-   return`<button class="card2${playing=='e'+n?' now':''}" id="e${n}" data-a="ep" data-v="${n}" ${ok?'':'disabled'}><span class="th" style="${pic}">${ok?'<i>▶</i>':'<em>قريباً</em>'}</span><span class="inf"><b>الحلقة ${n}</b>${name?`<span>${esc(name)}</span>`:''}${m.runtime?`<small>${+m.runtime} دقيقة</small>`:''}</span></button>`}).join('')+'</div>'};
- paint();api(`tv/${cur.x.id}/season/${s}`).then(d=>{if(cur===me&&cur.s==s&&$('#eps'))paint(d.episodes||[])}).catch(()=>{})}
-function start(e,srv=0){const{x,l}=cur;cur.e=e;cur.srv=srv;const tv=x.type=='tv',all=servers(tv?(seasonsOf(l)[cur.s]||[])[e-1]:l.servers||l.url);if(!all[srv])return;
- const subs=l.subtitles,s=tv?subs&&subs[cur.s+'x'+e]:subs;
- markWatched(x,tv?cur.s+'x'+e:0);seen=[x,...seen.filter(i=>i.type+i.id!=x.type+x.id)].slice(0,12);put('seen2',seen);
- $('#srv').innerHTML=(tv?`<h2>${esc(x.t)}، الموسم ${cur.s}، الحلقة ${e}</h2>`:`<h2>${esc(x.t)}</h2>`)+(all.length>1?chips(all.map((v,i)=>[i,v.name]),srv,'server'):'');
- document.querySelectorAll('.card2').forEach(c=>c.classList.toggle('now',c.id=='e'+e));
- play(all[srv].url,x.type+x.id+(tv?':'+cur.s+':'+e:''),s?[].concat(s):[],all.length>1?()=>start(e,(srv+1)%all.length):null)}
-function label(){$('#f').textContent=fav.some(i=>i.type==cur.x.type&&i.id==cur.x.id)?'إزالة من قائمتي':'أضف إلى قائمتي'}
-let hls=null,gen=0,saveNow=null,hideT;
-function rotate(on){if(window.Superbox){Superbox.player(on);return}try{if(on){const r=document.documentElement.requestFullscreen();if(r)r.then(()=>screen.orientation.lock('landscape')).catch(()=>{})}else if(document.fullscreenElement){screen.orientation.unlock();document.exitFullscreen()}}catch(e){}}
-function stopPlayer(keepScreen){gen++;clearTimeout(hideT);if(saveNow)saveNow();saveNow=null;const o=$('#vp');try{if(hls)hls.destroy();const v=o&&o.querySelector('video');if(v){v.pause();v.removeAttribute('src');v.load()}}catch(e){}hls=null;if(o){o.remove();if(!keepScreen)rotate(false)}}
-const IC={back:'<path d="M9 5l7 7-7 7"/>',rw:'<path d="M5 9a8 8 0 1 0 4-4M10 2L7 5l3 3"/>',ff:'<path d="M19 9a8 8 0 1 1-4-4M14 2l3 3-3 3"/>',cc:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 10h10M7 14h7"/>',sp:'<path d="M4 18a9 9 0 1 1 16 0zM12 15l5-6"/>',q:'<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M6 6l2 2M16 16l2 2M18 6l-2 2M8 16l-2 2"/>',fit:'<path d="M4 9V5h4M16 5h4v4M20 15v4h-4M8 19H4v-4"/>',srv:'<rect x="4" y="4" width="16" height="6" rx="2"/><rect x="4" y="14" width="16" height="6" rx="2"/>'};
-const svg=(n,t)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${IC[n]}${t?`<text x="12" y="15.5" font-size="7" font-weight="bold" text-anchor="middle" fill="currentColor" stroke="none">${t}</text>`:''}</svg>`;
-const clock=s=>{s=Math.floor(s)||0;return[s/3600,s/60%60,s%60].map(n=>String(Math.floor(n)).padStart(2,'0')).join(':')};
-const cues=text=>text.replace(/\r/g,'').split('\n\n').map(b=>{const l=b.split('\n'),i=l.findIndex(x=>x.includes('-->'));if(i<0)return null;const[a,z]=l[i].split('-->').map(t=>t.trim().split(' ')[0].replace(',','.').split(':').reduce((s,n)=>s*60+ +n,0));return{a,z,t:l.slice(i+1).join('\n').replace(/<[^>]*>/g,'')}}).filter(Boolean);
-function play(u,k,subs,next){const had=!!$('#vp');stopPlayer(true);const g=gen;
- if(!String(u).startsWith('https://')){if(had)rotate(false);alert('رابط غير صالح');return}
- const title=cur.x.t+(cur.x.type=='tv'?`، م${cur.s} ح${cur.e}`:''),direct=/\.(mp4|webm|mkv|m3u8)(\?|$)/i.test(u);
- const o=document.createElement('div');o.id='vp';o.innerHTML=(direct?'<video playsinline></video>':`<iframe allowfullscreen allow="autoplay; fullscreen" src="${esc(u)}"></iframe>`)+
- `<div class="sub" dir="auto"></div><div class="ui${direct?'':' embed'}"><button class="top_" data-p="close"><span>${esc(title)}</span>${svg('back')}</button>
- <div class="mid" dir="ltr"><button data-p="rw">${svg('rw','10')}</button><button data-p="pp" class="pp">❚❚</button><button data-p="ff">${svg('ff','10')}</button></div>
- <div class="bar"><b class="now">00:00:00</b><input type="range" dir="rtl" min="0" max="1000" value="0"><b class="dur">00:00:00</b></div>
- <div class="opts"><button data-p="cc">${svg('cc')}<span>الترجمة</span></button><button data-p="sp">${svg('sp')}<span id="spl">1X</span></button><button data-p="q">${svg('q')}<span id="ql">تلقائي</span></button><button data-p="fit">${svg('fit')}<span id="fl">طبيعي</span></button>${canDl(u)?'<button data-p="dl"><span>⭳ تنزيل</span></button>':''}${next?`<button data-p="next">${svg('srv')}<span>السيرفر التالي</span></button>`:''}</div></div><div class="menu" hidden></div>`;
- document.body.appendChild(o);if(!had)rotate(true);
- const q=s=>o.querySelector(s),ui=q('.ui'),menu=q('.menu'),v=q('video');
- const close=()=>{stopPlayer()};
- if(!direct){o.onclick=e=>{if(e.target.closest('[data-p=close]'))close()};return}
- const save=t=>{const p=get('pos',{});if(t)p[k]=Math.floor(t);else delete p[k];put('pos',p)};
- saveNow=()=>{if(v.currentTime>5&&!v.ended)save(v.currentTime)};
- const wake=()=>{clearTimeout(hideT);ui.classList.remove('off');hideT=setTimeout(()=>{if(!v.paused&&menu.hidden)ui.classList.add('off')},3500)};
- let tracks=[],on=0,off=0,last=0,seeking=false;
- const caption=()=>{const t=tracks[on],n=v.currentTime-off,c=t&&t.list.find(c=>n>=c.a&&n<=c.z);q('.sub').textContent=c?c.t:''};
- v.addEventListener('loadedmetadata',()=>{const p=get('pos',{})[k];if(p>5&&p<v.duration*.95)v.currentTime=p;q('.dur').textContent=clock(v.duration)},{once:true});
- v.addEventListener('timeupdate',()=>{if(g!=gen)return;q('.now').textContent=clock(v.currentTime);if(!seeking&&v.duration)q('input').value=v.currentTime/v.duration*1000;caption();if(v.currentTime>5&&Math.abs(v.currentTime-last)>4){last=v.currentTime;save(last)}});
- v.addEventListener('play',()=>{q('.pp').textContent='❚❚';wake()});v.addEventListener('pause',()=>{q('.pp').textContent='▶';ui.classList.remove('off')});v.addEventListener('ended',()=>save(0));
- q('input').oninput=e=>{seeking=true;wake();q('.now').textContent=clock(e.target.value/1000*v.duration||0)};
- q('input').onchange=e=>{seeking=false;if(v.duration)v.currentTime=e.target.value/1000*v.duration};
- const sheet=items=>{menu.innerHTML='';items.forEach(([label,act,sel])=>{const b=document.createElement('button');b.textContent=label;if(sel)b.className='sel';b.onclick=()=>{menu.hidden=true;act();wake()};menu.appendChild(b)});menu.hidden=false};
- const fits=[['contain','طبيعي'],['cover','ملء'],['fill','تمديد']];let fit=0;
- o.onclick=e=>{const b=e.target.closest('[data-p]');if(!b){if(e.target.closest('.menu,.bar'))return;if(!menu.hidden){menu.hidden=true;return}if(ui.classList.contains('off'))wake();else ui.classList.add('off');return}
-  const a=b.dataset.p;wake();
-  if(a=='close')close();else if(a=='pp'){if(v.paused){const r=v.play();if(r)r.catch(()=>{})}else v.pause()}
-  else if(a=='rw')v.currentTime-=10;else if(a=='ff')v.currentTime+=10;else if(a=='next')next();else if(a=='dl')download(u);
-  else if(a=='fit'){fit=(fit+1)%3;v.style.objectFit=fits[fit][0];q('#fl').textContent=fits[fit][1]}
-  else if(a=='sp')sheet([.5,.75,1,1.25,1.5,2].map(n=>[n+'X',()=>{v.playbackRate=n;q('#spl').textContent=n+'X'},v.playbackRate==n]));
-  else if(a=='cc')sheet(tracks.filter(Boolean).length?[['إيقاف',()=>{on=-1;caption()},on<0],...tracks.map((t,i)=>t&&[t.label,()=>{on=i;caption()},on==i]).filter(Boolean),['تأخير الترجمة +0.5',()=>{off+=.5;caption()}],['تقديم الترجمة -0.5',()=>{off-=.5;caption()}]]:[['لا توجد ترجمة لهذا العمل',()=>{}]]);
-  else if(a=='q'){const L=hls&&hls.levels||[];sheet([['تلقائي',()=>{if(hls)hls.currentLevel=-1;q('#ql').textContent='تلقائي'},!hls||hls.autoLevelEnabled],...L.map((l,i)=>l.height&&[l.height+'p',()=>{hls.currentLevel=i;q('#ql').textContent=l.height+'p'},!hls.autoLevelEnabled&&hls.currentLevel==i]).filter(Boolean)])}};
- subs.forEach(async(s,i)=>{try{const r=await fetch(typeof s=='string'?s:s.url);if(!r.ok||g!=gen)return;tracks[i]={label:s.label||'العربية',list:cues(await r.text())}}catch(e){}});
- const fail=()=>{if(g!=gen)return;saveNow=null;clearTimeout(hideT);if(hls)hls.destroy();hls=null;ui.classList.remove('off');q('.mid').hidden=q('.bar').hidden=q('.opts').hidden=true;
-  menu.innerHTML=`<p>تعذر تشغيل الفيديو من هذا السيرفر.</p><button id="rt">إعادة المحاولة</button>${next?'<button id="nx">السيرفر التالي</button>':''}<a href="${esc(u)}">فتح خارجي</a>`;menu.hidden=false;q('#rt').onclick=()=>play(u,k,subs,next);if(next)q('#nx').onclick=next};
- const go=()=>{const r=v.play();if(r)r.catch(()=>{});wake()};
- if(/\.m3u8(\?|$)/i.test(u)&&window.Hls&&Hls.isSupported()){let net=0,med=0;hls=new Hls();hls.on(Hls.Events.MANIFEST_PARSED,()=>{if(g==gen)go()});
-  hls.on(Hls.Events.ERROR,(e,d)=>{if(!d.fatal||g!=gen)return;if(d.type==Hls.ErrorTypes.MEDIA_ERROR&&!med++)hls.recoverMediaError();else if(d.type==Hls.ErrorTypes.NETWORK_ERROR&&!net++&&hls.levels&&hls.levels.length)hls.startLoad();else fail()});
-  hls.loadSource(u);hls.attachMedia(v)}else{v.addEventListener('error',fail);v.src=u;go()}}
-const CNT='https://abacus.jasoncameron.dev/',NS='abbassuperbox-superbox',viewed=new Set;
-async function count(op,key){const r=await fetch(CNT+op+'/'+NS+'/'+key,{cache:'no-store'});if(r.status==404)return 0;if(!r.ok)throw Error(r.status);return(await r.json()).value}
-const PATHS={me:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-6 15-6 16 0"/>',home:'<path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/>',movie:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/>',tv:'<rect x="3" y="7" width="18" height="13" rx="3"/><path d="M8 3l4 4 4-4"/>',top:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',fav:'<path d="M6 3h12v18l-6-4-6 4z"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/>',up:'<path d="M7 11v10H4V11zM7 11l5-8c2 0 3 1.500 2 6h5c1.500 0 2.300 1.200 2 2.500l-2 8c-.3 1-1 1.500-2 1.500H7"/>',down:'<path d="M7 13V3H4v10zM7 13l5 8c2 0 3-1.500 2-6h5c1.500 0 2.300-1.200 2-2.500l-2-8c-.3-1-1-1.500-2-1.500H7"/>'};
-const icon=n=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${PATHS[n]}</svg>`;
-function nav(){$('nav').innerHTML=[['home','الرئيسية'],['movie','أفلام'],['tv','مسلسلات'],['fav','قائمتي'],['me','حسابي']].map(([v,n])=>`<button class="${v==tab?'on':''}" data-a="tab" data-v="${v}"><i>${icon(v)}</i>${n}</button>`).join('')}
-document.querySelectorAll('.top button').forEach(b=>b.innerHTML=icon(b.dataset.a=='search'?'search':'fav'));
-const short=n=>n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e3?(n/1e3).toFixed(1)+'K':String(Math.max(0,n));
-async function stats(x){const id=x.type+'-'+x.id;$('.two').insertAdjacentHTML('afterend',`<div class="stats" data-id="${id}"><span class="views">${icon('eye')}<b id="vc">…</b> مشاهدة</span><button data-vote="l" aria-label="أعجبني">${icon('up')}<b id="lc">…</b></button><button data-vote="d" aria-label="لم يعجبني">${icon('down')}<b id="dc">…</b></button></div>`);
- const box=$('.stats'),mine=get('votes',{})[id];box.querySelectorAll('[data-vote]').forEach(b=>b.classList.toggle('sel',b.dataset.vote==mine));
- const set=(s,v)=>{const el=box.querySelector(s);if(el)el.textContent=v};
- const first=!viewed.has(id);viewed.add(id);
- try{set('#vc',short(await count(first?'hit':'get','v-'+id)))}catch(e){if(first)viewed.delete(id);set('#vc','—')}
- for(const t of['l','d'])try{const[a,b]=await Promise.all([count('get',t+'u-'+id),count('get',t+'x-'+id)]);set('#'+t+'c',short(a-b))}catch(e){set('#'+t+'c','—')}}
-let voting=false;
-async function vote(t,box){if(voting)return;voting=true;const id=box.dataset.id,all=get('votes',{}),old=all[id],now=old==t?'':t;
- const paint=v=>box.querySelectorAll('[data-vote]').forEach(b=>b.classList.toggle('sel',b.dataset.vote==v));paint(now);
- try{for(const k of['l','d']){const delta=(now==k)-(old==k);if(!delta)continue;const u=await count(delta>0?'hit':'get',k+'u-'+id),x=await count(delta<0?'hit':'get',k+'x-'+id);box.querySelector('#'+k+'c').textContent=short(u-x);if(now==k)all[id]=k;else delete all[id];put('votes',all)}}
- catch(e){paint(get('votes',{})[id]);alert('تعذر تسجيل التقييم، حاول بعد قليل.')}voting=false}
-document.addEventListener('click',ev=>{const b=ev.target.closest('[data-vote]');if(b)vote(b.dataset.vote,b.parentNode)});
-const CO=[['Netflix','network',213,'178464','213'],['Prime Video','network',1024,'20580','1024'],['Disney+','network',2739,'2','2739'],['Apple TV+','network',2552,'194232','2552'],['HBO','network',49,'7429','49'],['Warner Bros.','company',174,'174','174|1957'],['Universal','company',33,'33','33|26727'],['A24','company',41077,'41077','41077']];
-let coI=0,coType='movie',watcher=null;
-const coQuery=(i,type)=>{const c=CO[i];return{sort_by:'popularity.desc',include_adult:false,[type=='movie'?'with_companies':c[1]=='network'?'with_networks':'with_companies']:type=='movie'?c[3]:c[4]}};
-const logo=i=>`<span class="lg" data-lg="${i}">${esc(CO[i][0])}</span>`;
-function logos(){CO.forEach(async(c,i)=>{try{const d=await api(c[1]+'/'+c[2]);if(d.logo_path)document.querySelectorAll(`[data-lg="${i}"]`).forEach(e=>e.innerHTML=`<img src="${esc(img(d.logo_path,'w185'))}" alt="${esc(c[0])}">`)}catch(e){}})}
-const strip=()=>`<div class="strip">${CO.map((c,i)=>`<button data-a="co" data-v="${i}" aria-label="${esc(c[0])}">${logo(i)}</button>`).join('')}</div>`;
-const sections=()=>CO.map((c,i)=>`<section class="cosec" data-i="${i}"><div class="cohead">${logo(i)}<h2>${esc(c[0])}</h2><button data-a="co" data-v="${i}">عرض الكل</button></div><div class="row"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div></section>`).join('');
-async function fill(s){const i=+s.dataset.i,box=s.querySelector('.row');
- const r=await Promise.allSettled(['movie','tv'].map(async t=>list(await api('discover/'+t,coQuery(i,t)),t)));
- const[m,t]=r.map(x=>x.value||[]),mix=[];for(let j=0;j<12&&mix.length<12;j++){if(m[j])mix.push(m[j]);if(t[j]&&mix.length<12)mix.push(t[j])}
- box.innerHTML=mix.length?mix.map(card).join(''):r.some(x=>x.status=='rejected')?`<button data-a="refill" data-v="${i}">تعذر التحميل، أعد المحاولة</button>`:'<p>لا توجد أعمال.</p>'}
-function lazy(){if(watcher)watcher.disconnect();logos();const all=document.querySelectorAll('.cosec');if(!window.IntersectionObserver){all.forEach(fill);return}
- watcher=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){watcher.unobserve(e.target);fill(e.target)}}),{rootMargin:'250px 0px'});all.forEach(s=>watcher.observe(s))}
-document.addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,v=b.dataset.v;
- if(a=='co'){coI=+v;coType='movie';tab='co';scrollTo(0,0);draw()}else if(a=='cotype'){coType=v;draw()}else if(a=='refill')fill(b.closest('.cosec'))});
-let newPhoto='';
-const canDl=u=>!!(window.Superbox&&Superbox.download)&&/\.(mp4|mkv|webm)(\?|$)/i.test(u);
-function markWatched(x,ep){const w=get('watched',{});w[x.type+x.id]={type:x.type,eps:[...new Set([...((w[x.type+x.id]||{}).eps||[]),ep])]};put('watched',w)}
-function account(){const p=get('me',null),w=Object.values(get('watched',{})),dl=get('dl',[]),n=t=>w.filter(i=>i.type==t).length;
- const photo=newPhoto||(p&&p.photo)||'',av=`<label class="av" style="${photo?`background-image:url('${esc(photo)}')`:''}">${photo?'':icon('me')}<em>＋</em><input type="file" id="ph" accept="image/*" hidden></label>`;
- const form=`<div class="pbox">${av}<input id="nm" maxlength="30" placeholder="اسمك" value="${esc(p?p.name:'')}"><button class="main" data-a="reg">${p?'حفظ التعديلات':'إنشاء الحساب'}</button></div>`;
- if(!p)return'<h2>إنشاء حساب</h2>'+form+'<p class="note">الحساب يُحفظ على هذا الهاتف فقط.</p>';
- return`<div class="phead">${av}<h2>${esc(p.name)}</h2></div><div class="nums"><div><b>${n('movie')}</b>أفلام</div><div><b>${n('tv')}</b>مسلسلات</div><div><b>${dl.length}</b>تنزيلات</div></div>
- <h2>التنزيلات</h2>${dl.length?dl.map(d=>`<div class="dl"><span style="${bg(img(d.p,'w185'))}"></span><b>${esc(d.name)}</b><button data-a="dlopen" data-v="${esc(d.id)}">تشغيل</button><button data-a="dldel" data-v="${esc(d.id)}">حذف</button></div>`).join(''):'<p>لا توجد تنزيلات. زر «تنزيل» يظهر في المشغل لملفات MP4.</p>'}
- ${row('شاهدتها مؤخراً',seen)}<h2>تعديل الملف الشخصي</h2>${form}<div class="acts"><button data-a="logout">تسجيل الخروج</button></div>`}
-function download(u){const x=cur.x,name=x.t+(x.type=='tv'?` م${cur.s} ح${cur.e}`:''),id=Superbox.download(u,name);if(id)put('dl',[{id,name,p:x.p},...get('dl',[])])}
-document.addEventListener('change',ev=>{if(ev.target.id!='ph'||!ev.target.files[0])return;const f=ev.target.files[0],im=new Image;
- im.onload=()=>{const c=document.createElement('canvas'),s=Math.min(im.width,im.height);c.width=c.height=256;c.getContext('2d').drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,256,256);newPhoto=c.toDataURL('image/jpeg',.85);URL.revokeObjectURL(im.src);const t=$('.av');t.style.backgroundImage=`url('${newPhoto}')`;t.querySelectorAll('svg').forEach(e=>e.remove())};im.src=URL.createObjectURL(f)});
-document.addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,v=b.dataset.v;
- if(a=='reg'){const name=$('#nm').value.trim();if(!name){alert('اكتب اسمك');return}const p=get('me',null);put('me',{name,photo:newPhoto||(p&&p.photo)||''});newPhoto='';draw()}
- else if(a=='logout'){try{localStorage.removeItem('me')}catch(e){}newPhoto='';draw()}
- else if(a=='dlopen'){if(!window.Superbox||!Superbox.openDownload(v))alert('الملف لم يكتمل تنزيله أو غير موجود.')}
- else if(a=='dldel'){if(window.Superbox&&Superbox.removeDownload)Superbox.removeDownload(v);put('dl',get('dl',[]).filter(d=>d.id!=v));draw()}});
-const TV=/[?&]tv=1/.test(location.search);
-if(TV){document.documentElement.classList.add('tv');
- const scope=()=>{const m=$('#vp .menu');if(m&&!m.hidden)return m;return $('#vp')||($('#page').style.display=='block'?$('#page'):document.body)};
- const usable=()=>[...scope().querySelectorAll('button,a[href],input:not([type=file]),label.av,iframe')].filter(e=>{if(e.disabled||(scope()==document.body&&e.closest('#page')))return false;const r=e.getBoundingClientRect();return r.width&&r.height});
- const focus=e=>{if(!e)return;e.focus({preventScroll:true});if(e.scrollIntoView)e.scrollIntoView({block:'center',inline:'nearest'})};
- const first=()=>{const a=usable();return a.find(e=>e.matches('#vp .pp,.two .main:not(:disabled),.slide button'))||a[0]};
- const mid=e=>{const r=e.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
- function move(dx,dy){const a=usable(),c=document.activeElement;if(!a.includes(c)){focus(first());return}
-  const[x,y]=mid(c),side_=!!c.closest('nav');let best,score=Infinity;for(const e of a){if(e==c||(dy&&!!e.closest('nav')!=side_))continue;const[p,q]=mid(e),main=(p-x)*dx+(q-y)*dy,side=Math.abs(dx?q-y:p-x);if(main<=4)continue;const s=main+side*(dx?6:2);if(s<score){score=s;best=e}}
-  if(best)focus(best);else if(dy&&!side_)(scope()==document.body?window:scope()).scrollBy(0,dy*250)}
- label_();function label_(){document.querySelectorAll('label.av').forEach(l=>l.tabIndex=0)}
- document.addEventListener('keydown',ev=>{const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[ev.key],vp=$('#vp'),v=vp&&vp.querySelector('video'),ui=vp&&vp.querySelector('.ui'),a=document.activeElement;
-  if(v){const tap=s=>vp.querySelector(`[data-p=${s}]`).click(),open=!vp.querySelector('.menu').hidden;
-   if(/Media(PlayPause|Play|Pause)/.test(ev.key)){ev.preventDefault();tap('pp');return}if(ev.key=='MediaFastForward'){tap('ff');return}if(ev.key=='MediaRewind'){tap('rw');return}
-   if(!open&&ui.classList.contains('off')&&(d||ev.key=='Enter')){ev.preventDefault();if(d&&d[0])tap(d[0]>0?'ff':'rw');else{if(ev.key=='Enter')tap('pp');else vp.querySelector('.top_ span').click();focus(vp.querySelector('.pp'))}return}}
-  if(ev.key=='Enter'&&a&&a.matches('label.av')){a.click();return}
-  if(!d)return;if(a&&a.tagName=='INPUT'&&d[0])return;ev.preventDefault();if(ui)ui.classList.remove('off');move(...d)});
- let t;new MutationObserver(()=>{clearTimeout(t);t=setTimeout(()=>{label_();if(!usable().includes(document.activeElement))focus(first())},120)}).observe(document.body,{childList:true,subtree:true})}
-const backBtn='<button class="back" aria-label="رجوع" data-a="back">❯</button>';
-function goBack(){const vm=$('#vp .menu');if(TV&&vm&&!vm.hidden&&!vm.querySelector('p')){vm.hidden=true;return true}if($('#vp')){stopPlayer();return true}if(stack.length){stack.pop();stopPlayer();seq++;const p=stack[stack.length-1];if(p)open_(...p);else{$('#page').style.display='none';$('#page').innerHTML='';if(tab=='fav'||tab=='me')draw()}return true}
- if(tab!='home'){tab='home';draw();return true}return false}
-document.addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a,v=b.dataset.v,type=tab=='top'?topType:tab;
- if(a=='tab'){tab=v;scrollTo(0,0);draw()}else if(a=='open'){const[t,i]=v.split(':');stack.push([t,+i]);open_(t,+i)}
- else if(a=='back')goBack();else if(a=='search')search();else if(a=='find')search(v);else if(a=='retry')stack.length?open_(...stack[stack.length-1]):tab=='search'?find():draw();
- else if(a=='kind'){topType=v;draw()}else if(a=='sort'||a=='country'||a=='genre'){F[type][{sort:'sort',country:'c',genre:'g'}[a]]=v;if(a=='country')F[type].g=F[type].g||'';draw()}
- else if(a=='more')loadMore(b);else if(a=='season'){stopPlayer();season(+v)}else if(a=='ep')start(+v);else if(a=='server')start(cur.e,+v);
- else if(a=='watch'){if(cur.x.type=='movie')start(0);else{const s=cur.nums.find(n=>(seasonsOf(cur.l)[n]||[]).some(e=>servers(e).length));season(s);start(seasonsOf(cur.l)[s].findIndex(e=>servers(e).length)+1)}}
- else if(a=='fav'){const x=cur.x,on=fav.some(i=>i.type==x.type&&i.id==x.id);fav=on?fav.filter(i=>!(i.type==x.type&&i.id==x.id)):[x,...fav];put('fav2',fav);label()}
- else if(a=='text'){const c=$('#ds').classList.toggle('clamp');b.textContent=c?'اقرأ المزيد':'عرض أقل'}});
-async function refresh(){for(const u of[`https://raw.githubusercontent.com/${REPO}/main/movies.json`,'movies.json']){try{const r=await fetch(u+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)continue;const d=await r.json();if(!Array.isArray(d))continue;const changed=JSON.stringify(d)!=JSON.stringify(links);links=d;put('links',d);return changed}catch(e){}}return false}
-draw();refresh().then(c=>{if(c&&!stack.length&&tab=='home')draw()});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
+var __defProp = Object.defineProperty;
+var __defProps = Object.defineProperties;
+var __getOwnPropDescs = Object.getOwnPropertyDescriptors;
+var __getOwnPropSymbols = Object.getOwnPropertySymbols;
+var __hasOwnProp = Object.prototype.hasOwnProperty;
+var __propIsEnum = Object.prototype.propertyIsEnumerable;
+var __defNormalProp = (obj, key, value) => key in obj ? __defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+var __spreadValues = (a, b) => {
+  for (var prop in b || (b = {}))
+    if (__hasOwnProp.call(b, prop))
+      __defNormalProp(a, prop, b[prop]);
+  if (__getOwnPropSymbols)
+    for (var prop of __getOwnPropSymbols(b)) {
+      if (__propIsEnum.call(b, prop))
+        __defNormalProp(a, prop, b[prop]);
+    }
+  return a;
+};
+var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
+const KEY = "721cf8e32028bb156c070449775ffee8", REPO = "abbassuperbox/Superbox-data";
+const $ = (s) => document.querySelector(s), esc = (s) => String(s != null ? s : "").replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
+const get = (k, d) => {
+  var _a;
+  try {
+    return (_a = JSON.parse(localStorage[k])) != null ? _a : d;
+  } catch (e) {
+    return d;
+  }
+}, put = (k, v) => {
+  try {
+    localStorage[k] = JSON.stringify(v);
+  } catch (e) {
+  }
+};
+["cache", "ui", "boot", "bad"].forEach((k) => {
+  try {
+    localStorage.removeItem(k);
+  } catch (e) {
+  }
+});
+let links = get("links", []), fav = get("fav2", []), seen = get("seen2", []), tab = "home", stack = [], cur = null, seq = 0, F = { movie: {}, tv: {} }, known = {}, memo = {};
+const C = [["", "كل الدول"], ["TR", "تركي"], ["US", "أمريكي"], ["KR", "كوري"], ["GB", "بريطاني"], ["IN", "هندي"], ["EG|SA|IQ|SY|LB|AE|KW|JO|MA", "عربي"]];
+const timed = (p) => new Promise((ok, no) => {
+  const t = setTimeout(() => no(Error("انتهت المهلة")), 15e3);
+  p.then((v) => {
+    clearTimeout(t);
+    ok(v);
+  }, (e) => {
+    clearTimeout(t);
+    no(e);
+  });
+});
+async function api(path, q = {}) {
+  const u = "https://api.themoviedb.org/3/" + path + "?" + new URLSearchParams(__spreadValues({ api_key: KEY, language: "ar-SA" }, q));
+  if (memo[u]) return memo[u];
+  const r = await timed(fetch(u));
+  if (!r.ok) throw Error("HTTP " + r.status);
+  return memo[u] = await r.json();
+}
+const img = (p, w) => !p ? "" : p.startsWith("http") ? p : "https://image.tmdb.org/t/p/" + w + p;
+const bg = (...a) => {
+  const u = a.filter(Boolean).map((x) => "url('".concat(encodeURI(x).replace(/'/g, "%27"), "')"));
+  return u.length ? "background-image:".concat(esc(u.join(","))) : "";
+};
+const link = (type, id) => links.find((x) => x.tmdb_id == id && (x.type == "tv" ? "tv" : "movie") == type);
+const item = (d, type) => {
+  var _a, _b;
+  type = type || d.media_type || d.type;
+  const x = { type, id: d.id, t: d.title || d.name || d.t || "", p: (_b = (_a = d.poster_path) != null ? _a : d.p) != null ? _b : "", r: d.vote_average ? (+d.vote_average).toFixed(1) : d.r || "", y: (d.release_date || d.first_air_date || d.y || "").slice(0, 4) };
+  known[type + x.id] = x;
+  return x;
+};
+const card = (x) => {
+  const l = link(x.type, x.id);
+  return '<button class="card" data-a="open" data-v="'.concat(x.type, ":").concat(+x.id, '"><div style="').concat(bg(img(x.p, "w342"), l && l.poster), '">').concat(l ? "<em>متاح</em>" : '<em class="soon">قريباً</em>', "</div><small>").concat(esc(x.t), '</small><small class="dim">').concat(esc(x.y), " ").concat(x.r ? "★ " + esc(x.r) : "", "</small></button>");
+};
+const grid = (a) => a.length ? '<div class="grid">'.concat(a.map(card).join(""), "</div>") : "<p>لا توجد نتائج.</p>";
+const row = (n, a) => a.length ? "<h2>".concat(n, '</h2><div class="row">').concat(a.map(card).join(""), "</div>") : "";
+const chips = (a, sel, act) => '<div class="chips">'.concat(a.map(([v, n]) => '<button class="'.concat(String(v) == String(sel || "") ? "main" : "", '" data-a="').concat(act, '" data-v="').concat(esc(v), '">').concat(esc(n), "</button>")).join(""), "</div>");
+const list = (d, type) => (d.results || []).filter((r) => (type || r.media_type) != "person").map((r) => item(r, type));
+const errBox = '<p>تعذر الاتصال بـ TMDB. تحقق من الإنترنت.</p><div class="acts"><button class="main" data-a="retry">إعادة المحاولة</button></div>';
+async function ready() {
+  return (await Promise.all(links.map(async (l) => {
+    const type = l.type == "tv" ? "tv" : "movie";
+    try {
+      return item(await api(type + "/" + +l.tmdb_id), type);
+    } catch (e) {
+      return item({ id: l.tmdb_id, t: l.title || "عمل " + l.tmdb_id }, type);
+    }
+  }))).reverse();
+}
+let topType = "movie";
+async function draw() {
+  const n = ++seq, m = $("#list");
+  nav();
+  m.innerHTML = '<p class="load">جارٍ التحميل</p>';
+  try {
+    let h = "";
+    if (tab == "home") {
+      const today = (/* @__PURE__ */ new Date()).toISOString().slice(0, 10);
+      const [mine, tr, mv, tv] = await Promise.all([ready(), api("trending/all/week"), api("discover/movie", { sort_by: "primary_release_date.desc", "primary_release_date.lte": today, "vote_count.gte": 20 }), api("discover/tv", { sort_by: "first_air_date.desc", "first_air_date.lte": today, "vote_count.gte": 10 })]);
+      const t = list(tr), f = (tr.results || []).find((r) => r.backdrop_path);
+      h = (f ? '<div class="slide" style="'.concat(bg(img(f.backdrop_path, "w780")), '"><h3>').concat(esc(f.title || f.name), '</h3><button class="main" data-a="open" data-v="').concat(f.media_type, ":").concat(+f.id, '">التفاصيل</button></div>') : "") + strip() + row("متاح للمشاهدة", mine) + row("الرائج هذا الأسبوع", t) + sections() + row("أحدث الأفلام", list(mv, "movie")) + row("أحدث المسلسلات", list(tv, "tv"));
+    } else if (tab == "co") {
+      const q = __spreadProps(__spreadValues({}, coQuery(coI, coType)), { page: 1 }), d = await api("discover/" + coType, q);
+      if (n != seq) return;
+      more = { type: coType, q, pages: Math.min(d.total_pages || 1, 500) };
+      h = '<div class="cohead">'.concat(logo(coI), "<h2>").concat(esc(CO[coI][0]), "</h2></div>") + chips([["movie", "أفلام"], ["tv", "مسلسلات"]], coType, "cotype") + grid(list(d, coType)) + (more.pages > 1 ? '<div class="acts"><button data-a="more">المزيد</button></div>' : "");
+    } else if (tab == "me") h = account();
+    else if (tab == "fav") h = "<h2>المفضلة</h2>" + grid(fav) + row("شاهدتها مؤخراً", seen);
+    else {
+      const top = tab == "top", type = top ? topType : tab, f = F[type], genres = (await api("genre/".concat(type, "/list"))).genres;
+      const sort = top ? "vote_average.desc" : f.sort || "popularity.desc", date = type == "movie" ? "primary_release_date" : "first_air_date";
+      const q = { sort_by: sort == "new" ? date + ".desc" : sort, page: 1, include_adult: false };
+      if (f.c) q.with_origin_country = f.c;
+      if (f.g) q.with_genres = f.g;
+      if (sort == "new") {
+        q[date + ".lte"] = (/* @__PURE__ */ new Date()).toISOString().slice(0, 10);
+        q["vote_count.gte"] = 5;
+      }
+      if (sort == "vote_average.desc") q["vote_count.gte"] = f.c ? 50 : type == "movie" ? 500 : 200;
+      const d = await api("discover/" + type, q);
+      if (n != seq) return;
+      more = { type, q, pages: Math.min(d.total_pages || 1, 500) };
+      h = (top ? chips([["movie", "أفلام"], ["tv", "مسلسلات"]], type, "kind") : chips([["popularity.desc", "الشائع"], ["new", "الأحدث"], ["vote_average.desc", "الأعلى تقييماً"]], sort, "sort")) + chips(C, f.c, "country") + chips([["", "كل التصنيفات"], ...genres.map((g) => [g.id, g.name])], f.g, "genre") + (f.c == "TR" && type == "tv" ? "<p>بحث سريع:</p>" + chips(["أشرف تك", "تحت الأرض", "إسطنبول رأساً على عقب"].map((x) => [x, x]), "", "find") : "") + grid(list(d, type)) + (more.pages > 1 ? '<div class="acts"><button data-a="more">المزيد</button></div>' : "");
+    }
+    booted();
+    if (n == seq) {
+      m.innerHTML = h;
+      if (tab == "home") lazy();
+      if (tab == "co") logos();
+    }
+  } catch (e) {
+    if (n == seq) m.innerHTML = errBox + '<p class="why">السبب: TMDB، '.concat(esc(e.message), "</p>");
+    booted();
+  }
+}
+let more = null, timer;
+async function loadMore(b) {
+  if (b.disabled) return;
+  b.disabled = true;
+  const n = seq;
+  try {
+    const d = await api("discover/" + more.type, __spreadProps(__spreadValues({}, more.q), { page: more.q.page + 1 }));
+    if (n != seq) return;
+    more.q.page++;
+    $("#list .grid").insertAdjacentHTML("beforeend", list(d, more.type).map(card).join(""));
+    if (more.q.page >= more.pages) b.remove();
+  } catch (e) {
+  }
+  b.disabled = false;
+}
+function search(text = "") {
+  seq++;
+  tab = "search";
+  nav();
+  $("#list").innerHTML = '<div class="pad"><input id="q" type="search" placeholder="ابحث عن فيلم أو مسلسل" value="'.concat(esc(text), '"></div><div id="res"></div>');
+  $("#q").oninput = () => {
+    clearTimeout(timer);
+    timer = setTimeout(find, 350);
+  };
+  if (text) find();
+  else $("#q").focus();
+}
+async function find() {
+  const q = $("#q") && $("#q").value.trim(), n = ++seq;
+  if (!q) {
+    if ($("#res")) $("#res").innerHTML = "";
+    return;
+  }
+  try {
+    const d = await api("search/multi", { query: q, include_adult: false });
+    if (n == seq) $("#res").innerHTML = grid(list(d));
+  } catch (e) {
+    if (n == seq) $("#res").innerHTML = errBox;
+  }
+}
+const servers = (v) => (Array.isArray(v) ? v : v && v.servers ? v.servers : v ? [v] : []).map((s, i) => ({ name: s.name || "سيرفر " + (i + 1), url: typeof s == "string" ? s : s.url })).filter((s) => s.url);
+const seasonsOf = (l) => l ? l.seasons || (l.episodes ? { 1: l.episodes } : {}) : {};
+async function open_(type, id) {
+  const n = ++seq;
+  stopPlayer();
+  const P = $("#page");
+  P.style.display = "block";
+  P.scrollTop = 0;
+  P.innerHTML = backBtn + '<p class="load">جارٍ التحميل</p>';
+  const l = link(type, id);
+  let d;
+  try {
+    d = await api(type + "/" + id, { append_to_response: "credits,recommendations" });
+    if (!d.overview) {
+      const en = await api(type + "/" + id, { language: "en-US" });
+      d = __spreadProps(__spreadValues({}, d), { overview: en.overview });
+    }
+  } catch (e) {
+    if (!l) {
+      if (n == seq) P.innerHTML = backBtn + '<p class="load">تعذر تحميل التفاصيل.</p>';
+      return;
+    }
+    d = { id, title: l.title, poster_path: l.poster };
+  }
+  if (n != seq || !stack.length) return;
+  const x = item(d, type);
+  cur = { x, l, d, s: 0, e: 0, srv: 0 };
+  const nums = [.../* @__PURE__ */ new Set([...(d.seasons || []).map((s) => s.season_number).filter((v) => v > 0), ...Object.keys(seasonsOf(l)).map(Number)])].sort((a, b) => a - b);
+  cur.nums = nums;
+  const has = type == "movie" ? servers(l && (l.servers || l.url)).length : Object.values(seasonsOf(l)).some((a) => a.length);
+  const meta = [type == "tv" ? "مسلسل" : "فيلم", ...(d.genres || []).map((g) => g.name), x.y, x.r ? "★ " + x.r : "", ...(d.production_countries || []).slice(0, 1).map((c) => c.iso_3166_1)].filter(Boolean);
+  P.innerHTML = backBtn + '<div id="player"><div class="dh" style="'.concat(bg(img(d.backdrop_path || x.p, "w780"), l && l.poster), '"><div><h2>').concat(esc(x.t), '</h2><div class="meta">').concat(meta.map((v) => "<span>".concat(esc(v), "</span>")).join(""), '</div></div></div></div><div id="srv"></div>\n <div class="two"><button class="main" data-a="watch" ').concat(has ? "" : "disabled", ">").concat(has ? "▶ شاهد الآن" : "قريباً", '</button><button id="f" data-a="fav"></button></div>\n <p id="ds" class="clamp">').concat(esc(d.overview || ""), "</p>").concat((d.overview || "").length > 140 ? '<button id="more" data-a="text">اقرأ المزيد</button>' : "", '<div id="eps"></div>') + ((d.credits && d.credits.cast || []).length ? '<h2>طاقم العمل</h2><div class="row">'.concat(d.credits.cast.slice(0, 12).map((c) => '<div class="cast"><div style="'.concat(bg(img(c.profile_path, "w185")), '"></div><small>').concat(esc(c.name), '</small><small class="dim">').concat(esc(c.character), "</small></div>")).join(""), "</div>") : "") + row("قد يعجبك", list(d.recommendations || {}, type));
+  label();
+  stats(x);
+  if (type == "tv" && nums.length) season(nums.find((v) => (seasonsOf(l)[v] || []).length) || nums[0]);
+}
+function season(s) {
+  cur.s = s;
+  const me = cur, a = seasonsOf(cur.l)[s] || [], info = (cur.d.seasons || []).find((v) => v.season_number == s), count2 = Math.max(a.length, info ? info.episode_count : 0);
+  const paint = (meta = []) => {
+    const playing = (document.querySelector(".card2.now") || {}).id;
+    $("#eps").innerHTML = '<h2>الحلقات <small class="cnt">'.concat(count2, "</small></h2>") + chips(cur.nums.map((v) => [v, "الموسم " + v]), s, "season") + '<div class="eps">' + Array.from({ length: count2 }, (_, i) => {
+      const n = i + 1, ok = servers(a[i]).length, m = meta.find((e) => e.episode_number == n) || {};
+      const pic = bg(img(m.still_path || cur.d.backdrop_path || cur.x.p, "w300"), cur.l && cur.l.poster), name = m.name && !/^(الحلقة|Episode)\s*\d+$/.test(m.name) ? m.name : "";
+      return '<button class="card2'.concat(playing == "e" + n ? " now" : "", '" id="e').concat(n, '" data-a="ep" data-v="').concat(n, '" ').concat(ok ? "" : "disabled", '><span class="th" style="').concat(pic, '">').concat(ok ? "<i>▶</i>" : "<em>قريباً</em>", '</span><span class="inf"><b>الحلقة ').concat(n, "</b>").concat(name ? "<span>".concat(esc(name), "</span>") : "").concat(m.runtime ? "<small>".concat(+m.runtime, " دقيقة</small>") : "", "</span></button>");
+    }).join("") + "</div>";
+  };
+  paint();
+  api("tv/".concat(cur.x.id, "/season/").concat(s)).then((d) => {
+    if (cur === me && cur.s == s && $("#eps")) paint(d.episodes || []);
+  }).catch(() => {
+  });
+}
+function start(e, srv = 0) {
+  const { x, l } = cur;
+  cur.e = e;
+  cur.srv = srv;
+  const tv = x.type == "tv", all = servers(tv ? (seasonsOf(l)[cur.s] || [])[e - 1] : l.servers || l.url);
+  if (!all[srv]) return;
+  const subs = l.subtitles, s = tv ? subs && subs[cur.s + "x" + e] : subs;
+  markWatched(x, tv ? cur.s + "x" + e : 0);
+  seen = [x, ...seen.filter((i) => i.type + i.id != x.type + x.id)].slice(0, 12);
+  put("seen2", seen);
+  $("#srv").innerHTML = (tv ? "<h2>".concat(esc(x.t), "، الموسم ").concat(cur.s, "، الحلقة ").concat(e, "</h2>") : "<h2>".concat(esc(x.t), "</h2>")) + (all.length > 1 ? chips(all.map((v, i) => [i, v.name]), srv, "server") : "");
+  document.querySelectorAll(".card2").forEach((c) => c.classList.toggle("now", c.id == "e" + e));
+  play(all[srv].url, x.type + x.id + (tv ? ":" + cur.s + ":" + e : ""), s ? [].concat(s) : [], all.length > 1 ? () => start(e, (srv + 1) % all.length) : null);
+}
+function label() {
+  $("#f").textContent = fav.some((i) => i.type == cur.x.type && i.id == cur.x.id) ? "إزالة من قائمتي" : "أضف إلى قائمتي";
+}
+let hls = null, gen = 0, saveNow = null, hideT;
+function rotate(on) {
+  if (window.Superbox) {
+    Superbox.player(on);
+    return;
+  }
+  try {
+    if (on) {
+      const r = document.documentElement.requestFullscreen();
+      if (r) r.then(() => screen.orientation.lock("landscape")).catch(() => {
+      });
+    } else if (document.fullscreenElement) {
+      screen.orientation.unlock();
+      document.exitFullscreen();
+    }
+  } catch (e) {
+  }
+}
+function stopPlayer(keepScreen) {
+  gen++;
+  clearTimeout(hideT);
+  if (saveNow) saveNow();
+  saveNow = null;
+  const o = $("#vp");
+  try {
+    if (hls) hls.destroy();
+    const v = o && o.querySelector("video");
+    if (v) {
+      v.pause();
+      v.removeAttribute("src");
+      v.load();
+    }
+  } catch (e) {
+  }
+  hls = null;
+  if (o) {
+    o.remove();
+    if (!keepScreen) rotate(false);
+  }
+}
+const IC = { back: '<path d="M9 5l7 7-7 7"/>', rw: '<path d="M5 9a8 8 0 1 0 4-4M10 2L7 5l3 3"/>', ff: '<path d="M19 9a8 8 0 1 1-4-4M14 2l3 3-3 3"/>', cc: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 10h10M7 14h7"/>', sp: '<path d="M4 18a9 9 0 1 1 16 0zM12 15l5-6"/>', q: '<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M6 6l2 2M16 16l2 2M18 6l-2 2M8 16l-2 2"/>', fit: '<path d="M4 9V5h4M16 5h4v4M20 15v4h-4M8 19H4v-4"/>', srv: '<rect x="4" y="4" width="16" height="6" rx="2"/><rect x="4" y="14" width="16" height="6" rx="2"/>' };
+const svg = (n, t) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'.concat(IC[n]).concat(t ? '<text x="12" y="15.5" font-size="7" font-weight="bold" text-anchor="middle" fill="currentColor" stroke="none">'.concat(t, "</text>") : "", "</svg>");
+const clock = (s) => {
+  s = Math.floor(s) || 0;
+  return [s / 3600, s / 60 % 60, s % 60].map((n) => String(Math.floor(n)).padStart(2, "0")).join(":");
+};
+const cues = (text) => text.replace(/\r/g, "").split("\n\n").map((b) => {
+  const l = b.split("\n"), i = l.findIndex((x) => x.includes("-->"));
+  if (i < 0) return null;
+  const [a, z] = l[i].split("-->").map((t) => t.trim().split(" ")[0].replace(",", ".").split(":").reduce((s, n) => s * 60 + +n, 0));
+  return { a, z, t: l.slice(i + 1).join("\n").replace(/<[^>]*>/g, "") };
+}).filter(Boolean);
+function play(u, k, subs, next) {
+  const had = !!$("#vp");
+  stopPlayer(true);
+  const g = gen;
+  if (!String(u).startsWith("https://")) {
+    if (had) rotate(false);
+    alert("رابط غير صالح");
+    return;
+  }
+  const title = cur.x.t + (cur.x.type == "tv" ? "، م".concat(cur.s, " ح").concat(cur.e) : ""), direct = /\.(mp4|webm|mkv|m3u8)(\?|$)/i.test(u);
+  const o = document.createElement("div");
+  o.id = "vp";
+  o.innerHTML = (direct ? "<video playsinline></video>" : '<iframe allowfullscreen allow="autoplay; fullscreen" src="'.concat(esc(u), '"></iframe>')) + '<div class="sub" dir="auto"></div><div class="ui'.concat(direct ? "" : " embed", '"><button class="top_" data-p="close"><span>').concat(esc(title), "</span>").concat(svg("back"), '</button>\n <div class="mid" dir="ltr"><button data-p="rw">').concat(svg("rw", "10"), '</button><button data-p="pp" class="pp">❚❚</button><button data-p="ff">').concat(svg("ff", "10"), '</button></div>\n <div class="bar"><b class="now">00:00:00</b><input type="range" dir="rtl" min="0" max="1000" value="0"><b class="dur">00:00:00</b></div>\n <div class="opts"><button data-p="cc">').concat(svg("cc"), '<span>الترجمة</span></button><button data-p="sp">').concat(svg("sp"), '<span id="spl">1X</span></button><button data-p="q">').concat(svg("q"), '<span id="ql">تلقائي</span></button><button data-p="fit">').concat(svg("fit"), '<span id="fl">طبيعي</span></button>').concat(canDl(u) ? '<button data-p="dl"><span>⭳ تنزيل</span></button>' : "").concat(next ? '<button data-p="next">'.concat(svg("srv"), "<span>السيرفر التالي</span></button>") : "", '</div></div><div class="menu" hidden></div>');
+  document.body.appendChild(o);
+  if (!had) rotate(true);
+  const q = (s) => o.querySelector(s), ui = q(".ui"), menu = q(".menu"), v = q("video");
+  const close = () => {
+    stopPlayer();
+  };
+  if (!direct) {
+    o.onclick = (e) => {
+      if (e.target.closest("[data-p=close]")) close();
+    };
+    return;
+  }
+  const save = (t) => {
+    const p = get("pos", {});
+    if (t) p[k] = Math.floor(t);
+    else delete p[k];
+    put("pos", p);
+  };
+  saveNow = () => {
+    if (v.currentTime > 5 && !v.ended) save(v.currentTime);
+  };
+  const wake = () => {
+    clearTimeout(hideT);
+    ui.classList.remove("off");
+    hideT = setTimeout(() => {
+      if (!v.paused && menu.hidden) ui.classList.add("off");
+    }, 3500);
+  };
+  let tracks = [], on = 0, off = 0, last = 0, seeking = false;
+  const caption = () => {
+    const t = tracks[on], n = v.currentTime - off, c = t && t.list.find((c2) => n >= c2.a && n <= c2.z);
+    q(".sub").textContent = c ? c.t : "";
+  };
+  v.addEventListener("loadedmetadata", () => {
+    const p = get("pos", {})[k];
+    if (p > 5 && p < v.duration * 0.95) v.currentTime = p;
+    q(".dur").textContent = clock(v.duration);
+  }, { once: true });
+  v.addEventListener("timeupdate", () => {
+    if (g != gen) return;
+    q(".now").textContent = clock(v.currentTime);
+    if (!seeking && v.duration) q("input").value = v.currentTime / v.duration * 1e3;
+    caption();
+    if (v.currentTime > 5 && Math.abs(v.currentTime - last) > 4) {
+      last = v.currentTime;
+      save(last);
+    }
+  });
+  v.addEventListener("play", () => {
+    q(".pp").textContent = "❚❚";
+    wake();
+  });
+  v.addEventListener("pause", () => {
+    q(".pp").textContent = "▶";
+    ui.classList.remove("off");
+  });
+  v.addEventListener("ended", () => save(0));
+  q("input").oninput = (e) => {
+    seeking = true;
+    wake();
+    q(".now").textContent = clock(e.target.value / 1e3 * v.duration || 0);
+  };
+  q("input").onchange = (e) => {
+    seeking = false;
+    if (v.duration) v.currentTime = e.target.value / 1e3 * v.duration;
+  };
+  const sheet = (items) => {
+    menu.innerHTML = "";
+    items.forEach(([label2, act, sel]) => {
+      const b = document.createElement("button");
+      b.textContent = label2;
+      if (sel) b.className = "sel";
+      b.onclick = () => {
+        menu.hidden = true;
+        act();
+        wake();
+      };
+      menu.appendChild(b);
+    });
+    menu.hidden = false;
+  };
+  const fits = [["contain", "طبيعي"], ["cover", "ملء"], ["fill", "تمديد"]];
+  let fit = 0;
+  o.onclick = (e) => {
+    const b = e.target.closest("[data-p]");
+    if (!b) {
+      if (e.target.closest(".menu,.bar")) return;
+      if (!menu.hidden) {
+        menu.hidden = true;
+        return;
+      }
+      if (ui.classList.contains("off")) wake();
+      else ui.classList.add("off");
+      return;
+    }
+    const a = b.dataset.p;
+    wake();
+    if (a == "close") close();
+    else if (a == "pp") {
+      if (v.paused) {
+        const r = v.play();
+        if (r) r.catch(() => {
+        });
+      } else v.pause();
+    } else if (a == "rw") v.currentTime -= 10;
+    else if (a == "ff") v.currentTime += 10;
+    else if (a == "next") next();
+    else if (a == "dl") download(u);
+    else if (a == "fit") {
+      fit = (fit + 1) % 3;
+      v.style.objectFit = fits[fit][0];
+      q("#fl").textContent = fits[fit][1];
+    } else if (a == "sp") sheet([0.5, 0.75, 1, 1.25, 1.5, 2].map((n) => [n + "X", () => {
+      v.playbackRate = n;
+      q("#spl").textContent = n + "X";
+    }, v.playbackRate == n]));
+    else if (a == "cc") sheet(tracks.filter(Boolean).length ? [["إيقاف", () => {
+      on = -1;
+      caption();
+    }, on < 0], ...tracks.map((t, i) => t && [t.label, () => {
+      on = i;
+      caption();
+    }, on == i]).filter(Boolean), ["تأخير الترجمة +0.5", () => {
+      off += 0.5;
+      caption();
+    }], ["تقديم الترجمة -0.5", () => {
+      off -= 0.5;
+      caption();
+    }]] : [["لا توجد ترجمة لهذا العمل", () => {
+    }]]);
+    else if (a == "q") {
+      const L = hls && hls.levels || [];
+      sheet([["تلقائي", () => {
+        if (hls) hls.currentLevel = -1;
+        q("#ql").textContent = "تلقائي";
+      }, !hls || hls.autoLevelEnabled], ...L.map((l, i) => l.height && [l.height + "p", () => {
+        hls.currentLevel = i;
+        q("#ql").textContent = l.height + "p";
+      }, !hls.autoLevelEnabled && hls.currentLevel == i]).filter(Boolean)]);
+    }
+  };
+  subs.forEach(async (s, i) => {
+    try {
+      const r = await fetch(typeof s == "string" ? s : s.url);
+      if (!r.ok || g != gen) return;
+      tracks[i] = { label: s.label || "العربية", list: cues(await r.text()) };
+    } catch (e) {
+    }
+  });
+  const fail = () => {
+    if (g != gen) return;
+    saveNow = null;
+    clearTimeout(hideT);
+    if (hls) hls.destroy();
+    hls = null;
+    ui.classList.remove("off");
+    q(".mid").hidden = q(".bar").hidden = q(".opts").hidden = true;
+    menu.innerHTML = '<p>تعذر تشغيل الفيديو من هذا السيرفر.</p><button id="rt">إعادة المحاولة</button>'.concat(next ? '<button id="nx">السيرفر التالي</button>' : "", '<a href="').concat(esc(u), '">فتح خارجي</a>');
+    menu.hidden = false;
+    q("#rt").onclick = () => play(u, k, subs, next);
+    if (next) q("#nx").onclick = next;
+  };
+  const go = () => {
+    const r = v.play();
+    if (r) r.catch(() => {
+    });
+    wake();
+  };
+  if (/\.m3u8(\?|$)/i.test(u) && window.Hls && Hls.isSupported()) {
+    let net = 0, med = 0;
+    hls = new Hls();
+    hls.on(Hls.Events.MANIFEST_PARSED, () => {
+      if (g == gen) go();
+    });
+    hls.on(Hls.Events.ERROR, (e, d) => {
+      if (!d.fatal || g != gen) return;
+      if (d.type == Hls.ErrorTypes.MEDIA_ERROR && !med++) hls.recoverMediaError();
+      else if (d.type == Hls.ErrorTypes.NETWORK_ERROR && !net++ && hls.levels && hls.levels.length) hls.startLoad();
+      else fail();
+    });
+    hls.loadSource(u);
+    hls.attachMedia(v);
+  } else {
+    v.addEventListener("error", fail);
+    v.src = u;
+    go();
+  }
+}
+const CNT = "https://abacus.jasoncameron.dev/", NS = "abbassuperbox-superbox", viewed = /* @__PURE__ */ new Set();
+async function count(op, key) {
+  const r = await fetch(CNT + op + "/" + NS + "/" + key, { cache: "no-store" });
+  if (r.status == 404) return 0;
+  if (!r.ok) throw Error(r.status);
+  return (await r.json()).value;
+}
+const PATHS = { me: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-6 15-6 16 0"/>', home: '<path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/>', movie: '<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/>', tv: '<rect x="3" y="7" width="18" height="13" rx="3"/><path d="M8 3l4 4 4-4"/>', top: '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>', fav: '<path d="M6 3h12v18l-6-4-6 4z"/>', search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>', eye: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/>', up: '<path d="M7 11v10H4V11zM7 11l5-8c2 0 3 1.500 2 6h5c1.500 0 2.300 1.200 2 2.500l-2 8c-.3 1-1 1.500-2 1.500H7"/>', down: '<path d="M7 13V3H4v10zM7 13l5 8c2 0 3-1.500 2-6h5c1.500 0 2.300-1.200 2-2.500l-2-8c-.3-1-1-1.500-2-1.500H7"/>' };
+const icon = (n) => '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'.concat(PATHS[n], "</svg>");
+function nav() {
+  $("nav").innerHTML = [["home", "الرئيسية"], ["movie", "أفلام"], ["tv", "مسلسلات"], ["fav", "قائمتي"], ["me", "حسابي"]].map(([v, n]) => '<button class="'.concat(v == tab ? "on" : "", '" data-a="tab" data-v="').concat(v, '"><i>').concat(icon(v), "</i>").concat(n, "</button>")).join("");
+}
+document.querySelectorAll(".top button").forEach((b) => b.innerHTML = icon(b.dataset.a == "search" ? "search" : "fav"));
+const short = (n) => n >= 1e6 ? (n / 1e6).toFixed(1) + "M" : n >= 1e3 ? (n / 1e3).toFixed(1) + "K" : String(Math.max(0, n));
+async function stats(x) {
+  const id = x.type + "-" + x.id;
+  $(".two").insertAdjacentHTML("afterend", '<div class="stats" data-id="'.concat(id, '"><span class="views">').concat(icon("eye"), '<b id="vc">…</b> مشاهدة</span><button data-vote="l" aria-label="أعجبني">').concat(icon("up"), '<b id="lc">…</b></button><button data-vote="d" aria-label="لم يعجبني">').concat(icon("down"), '<b id="dc">…</b></button></div>'));
+  const box = $(".stats"), mine = get("votes", {})[id];
+  box.querySelectorAll("[data-vote]").forEach((b) => b.classList.toggle("sel", b.dataset.vote == mine));
+  const set = (s, v) => {
+    const el = box.querySelector(s);
+    if (el) el.textContent = v;
+  };
+  const first = !viewed.has(id);
+  viewed.add(id);
+  try {
+    set("#vc", short(await count(first ? "hit" : "get", "v-" + id)));
+  } catch (e) {
+    if (first) viewed.delete(id);
+    set("#vc", "—");
+  }
+  for (const t of ["l", "d"]) try {
+    const [a, b] = await Promise.all([count("get", t + "u-" + id), count("get", t + "x-" + id)]);
+    set("#" + t + "c", short(a - b));
+  } catch (e) {
+    set("#" + t + "c", "—");
+  }
+}
+let voting = false;
+async function vote(t, box) {
+  if (voting) return;
+  voting = true;
+  const id = box.dataset.id, all = get("votes", {}), old = all[id], now = old == t ? "" : t;
+  const paint = (v) => box.querySelectorAll("[data-vote]").forEach((b) => b.classList.toggle("sel", b.dataset.vote == v));
+  paint(now);
+  try {
+    for (const k of ["l", "d"]) {
+      const delta = (now == k) - (old == k);
+      if (!delta) continue;
+      const u = await count(delta > 0 ? "hit" : "get", k + "u-" + id), x = await count(delta < 0 ? "hit" : "get", k + "x-" + id);
+      box.querySelector("#" + k + "c").textContent = short(u - x);
+      if (now == k) all[id] = k;
+      else delete all[id];
+      put("votes", all);
+    }
+  } catch (e) {
+    paint(get("votes", {})[id]);
+    alert("تعذر تسجيل التقييم، حاول بعد قليل.");
+  }
+  voting = false;
+}
+document.addEventListener("click", (ev) => {
+  const b = ev.target.closest("[data-vote]");
+  if (b) vote(b.dataset.vote, b.parentNode);
+});
+const CO = [["Netflix", "network", 213, "178464", "213"], ["Prime Video", "network", 1024, "20580", "1024"], ["Disney+", "network", 2739, "2", "2739"], ["Apple TV+", "network", 2552, "194232", "2552"], ["HBO", "network", 49, "7429", "49"], ["Warner Bros.", "company", 174, "174", "174|1957"], ["Universal", "company", 33, "33", "33|26727"], ["A24", "company", 41077, "41077", "41077"]];
+let coI = 0, coType = "movie", watcher = null;
+const coQuery = (i, type) => {
+  const c = CO[i];
+  return { sort_by: "popularity.desc", include_adult: false, [type == "movie" ? "with_companies" : c[1] == "network" ? "with_networks" : "with_companies"]: type == "movie" ? c[3] : c[4] };
+};
+const logo = (i) => '<span class="lg" data-lg="'.concat(i, '">').concat(esc(CO[i][0]), "</span>");
+function logos() {
+  CO.forEach(async (c, i) => {
+    try {
+      const d = await api(c[1] + "/" + c[2]);
+      if (d.logo_path) document.querySelectorAll('[data-lg="'.concat(i, '"]')).forEach((e) => e.innerHTML = '<img src="'.concat(esc(img(d.logo_path, "w185")), '" alt="').concat(esc(c[0]), '">'));
+    } catch (e) {
+    }
+  });
+}
+const strip = () => '<div class="strip">'.concat(CO.map((c, i) => '<button data-a="co" data-v="'.concat(i, '" aria-label="').concat(esc(c[0]), '">').concat(logo(i), "</button>")).join(""), "</div>");
+const sections = () => CO.map((c, i) => '<section class="cosec" data-i="'.concat(i, '"><div class="cohead">').concat(logo(i), "<h2>").concat(esc(c[0]), '</h2><button data-a="co" data-v="').concat(i, '">عرض الكل</button></div><div class="row"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div></section>')).join("");
+async function fill(s) {
+  if (s.dataset.done) return;
+  s.dataset.done = 1;
+  const i = +s.dataset.i, box = s.querySelector(".row");
+  const r = await Promise.allSettled(["movie", "tv"].map(async (t2) => list(await api("discover/" + t2, coQuery(i, t2)), t2)));
+  const [m, t] = r.map((x) => x.value || []), mix = [];
+  for (let j = 0; j < 12 && mix.length < 12; j++) {
+    if (m[j]) mix.push(m[j]);
+    if (t[j] && mix.length < 12) mix.push(t[j]);
+  }
+  box.innerHTML = mix.length ? mix.map(card).join("") : r.some((x) => x.status == "rejected") ? '<button data-a="refill" data-v="'.concat(i, '">تعذر التحميل، أعد المحاولة</button>') : "<p>لا توجد أعمال.</p>";
+}
+function lazy() {
+  setTimeout(() => document.querySelectorAll(".cosec:not([data-done])").forEach((s) => {
+    if (s.getBoundingClientRect().top < innerHeight * 2 || TV) fill(s);
+  }), 2500);
+  if (watcher) watcher.disconnect();
+  logos();
+  const all = document.querySelectorAll(".cosec");
+  if (TV || !window.IntersectionObserver) {
+    all.forEach(fill);
+    return;
+  }
+  watcher = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) {
+      watcher.unobserve(e.target);
+      fill(e.target);
+    }
+  }), { rootMargin: "250px 0px" });
+  all.forEach((s) => watcher.observe(s));
+}
+document.addEventListener("click", (ev) => {
+  const b = ev.target.closest("[data-a]");
+  if (!b) return;
+  const a = b.dataset.a, v = b.dataset.v;
+  if (a == "co") {
+    coI = +v;
+    coType = "movie";
+    tab = "co";
+    scrollTo(0, 0);
+    draw();
+  } else if (a == "cotype") {
+    coType = v;
+    draw();
+  } else if (a == "refill") {
+    const s = b.closest(".cosec");
+    delete s.dataset.done;
+    fill(s);
+  }
+});
+let newPhoto = "";
+const canDl = (u) => !!(window.Superbox && Superbox.download) && /\.(mp4|mkv|webm)(\?|$)/i.test(u);
+function markWatched(x, ep) {
+  const w = get("watched", {});
+  w[x.type + x.id] = { type: x.type, eps: [.../* @__PURE__ */ new Set([...(w[x.type + x.id] || {}).eps || [], ep])] };
+  put("watched", w);
+}
+function account() {
+  const p = get("me", null), w = Object.values(get("watched", {})), dl = get("dl", []), n = (t) => w.filter((i) => i.type == t).length;
+  const photo = newPhoto || p && p.photo || "", av = '<label class="av" style="'.concat(photo ? "background-image:url('".concat(esc(photo), "')") : "", '">').concat(photo ? "" : icon("me"), '<em>＋</em><input type="file" id="ph" accept="image/*" hidden></label>');
+  const form = '<div class="pbox">'.concat(av, '<input id="nm" maxlength="30" placeholder="اسمك" value="').concat(esc(p ? p.name : ""), '"><button class="main" data-a="reg">').concat(p ? "حفظ التعديلات" : "إنشاء الحساب", "</button></div>");
+  if (!p) return "<h2>إنشاء حساب</h2>" + form + '<p class="note">الحساب يُحفظ على هذا الهاتف فقط.</p>';
+  return '<div class="phead">'.concat(av, "<h2>").concat(esc(p.name), '</h2></div><div class="nums"><div><b>').concat(n("movie"), "</b>أفلام</div><div><b>").concat(n("tv"), "</b>مسلسلات</div><div><b>").concat(dl.length, "</b>تنزيلات</div></div>\n <h2>التنزيلات</h2>").concat(dl.length ? dl.map((d) => '<div class="dl"><span style="'.concat(bg(img(d.p, "w185")), '"></span><b>').concat(esc(d.name), '</b><button data-a="dlopen" data-v="').concat(esc(d.id), '">تشغيل</button><button data-a="dldel" data-v="').concat(esc(d.id), '">حذف</button></div>')).join("") : "<p>لا توجد تنزيلات. زر «تنزيل» يظهر في المشغل لملفات MP4.</p>", "\n ").concat(row("شاهدتها مؤخراً", seen), "<h2>تعديل الملف الشخصي</h2>").concat(form, '<div class="acts"><button data-a="logout">تسجيل الخروج</button></div>');
+}
+function download(u) {
+  const x = cur.x, name = x.t + (x.type == "tv" ? " م".concat(cur.s, " ح").concat(cur.e) : ""), id = Superbox.download(u, name);
+  if (id) put("dl", [{ id, name, p: x.p }, ...get("dl", [])]);
+}
+document.addEventListener("change", (ev) => {
+  if (ev.target.id != "ph" || !ev.target.files[0]) return;
+  const f = ev.target.files[0], im = new Image();
+  im.onload = () => {
+    const c = document.createElement("canvas"), s = Math.min(im.width, im.height);
+    c.width = c.height = 256;
+    c.getContext("2d").drawImage(im, (im.width - s) / 2, (im.height - s) / 2, s, s, 0, 0, 256, 256);
+    newPhoto = c.toDataURL("image/jpeg", 0.85);
+    URL.revokeObjectURL(im.src);
+    const t = $(".av");
+    t.style.backgroundImage = "url('".concat(newPhoto, "')");
+    t.querySelectorAll("svg").forEach((e) => e.remove());
+  };
+  im.src = URL.createObjectURL(f);
+});
+document.addEventListener("click", (ev) => {
+  const b = ev.target.closest("[data-a]");
+  if (!b) return;
+  const a = b.dataset.a, v = b.dataset.v;
+  if (a == "reg") {
+    const name = $("#nm").value.trim();
+    if (!name) {
+      alert("اكتب اسمك");
+      return;
+    }
+    const p = get("me", null);
+    put("me", { name, photo: newPhoto || p && p.photo || "" });
+    newPhoto = "";
+    draw();
+  } else if (a == "logout") {
+    try {
+      localStorage.removeItem("me");
+    } catch (e) {
+    }
+    newPhoto = "";
+    draw();
+  } else if (a == "dlopen") {
+    if (!window.Superbox || !Superbox.openDownload(v)) alert("الملف لم يكتمل تنزيله أو غير موجود.");
+  } else if (a == "dldel") {
+    if (window.Superbox && Superbox.removeDownload) Superbox.removeDownload(v);
+    put("dl", get("dl", []).filter((d) => d.id != v));
+    draw();
+  }
+});
+const TV = /[?&]tv=1/.test(location.search);
+if (TV) {
+  let move2 = function(dx, dy) {
+    const a = usable(), c = document.activeElement;
+    if (!a.includes(c)) {
+      focus(first());
+      return;
+    }
+    const [x, y] = mid(c), side_ = !!c.closest("nav");
+    let best, score = Infinity;
+    for (const e of a) {
+      if (e == c || dy && !!e.closest("nav") != side_) continue;
+      const [p, q] = mid(e), main = (p - x) * dx + (q - y) * dy, side = Math.abs(dx ? q - y : p - x);
+      if (main <= 4) continue;
+      const s = main + side * (dx ? 6 : 2);
+      if (s < score) {
+        score = s;
+        best = e;
+      }
+    }
+    if (best) focus(best);
+    else if (dy && !side_) (scope() == document.body ? window : scope()).scrollBy(0, dy * 250);
+  }, label_2 = function() {
+    document.querySelectorAll("label.av").forEach((l) => l.tabIndex = 0);
+  };
+  var move = move2, label_ = label_2;
+  document.documentElement.classList.add("tv");
+  const scope = () => {
+    const m = $("#vp .menu");
+    if (m && !m.hidden) return m;
+    return $("#vp") || ($("#page").style.display == "block" ? $("#page") : document.body);
+  };
+  const usable = () => [...scope().querySelectorAll("button,a[href],input:not([type=file]),label.av,iframe")].filter((e) => {
+    if (e.disabled || scope() == document.body && e.closest("#page")) return false;
+    const r = e.getBoundingClientRect();
+    return r.width && r.height;
+  });
+  const focus = (e) => {
+    if (!e) return;
+    e.focus({ preventScroll: true });
+    if (e.scrollIntoView) e.scrollIntoView({ block: "center", inline: "nearest" });
+  };
+  const first = () => {
+    const a = usable();
+    return a.find((e) => e.matches("#vp .pp,.two .main:not(:disabled),.slide button")) || a[0];
+  };
+  const mid = (e) => {
+    const r = e.getBoundingClientRect();
+    return [r.left + r.width / 2, r.top + r.height / 2];
+  };
+  label_2();
+  document.addEventListener("keydown", (ev) => {
+    const key = ev.key || { 13: "Enter", 37: "ArrowLeft", 38: "ArrowUp", 39: "ArrowRight", 40: "ArrowDown" }[ev.keyCode] || "";
+    const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[key], vp = $("#vp"), v = vp && vp.querySelector("video"), ui = vp && vp.querySelector(".ui"), a = document.activeElement;
+    if (v) {
+      const tap = (s) => vp.querySelector("[data-p=".concat(s, "]")).click(), open = !vp.querySelector(".menu").hidden;
+      if (/Media(PlayPause|Play|Pause)/.test(key)) {
+        ev.preventDefault();
+        tap("pp");
+        return;
+      }
+      if (key == "MediaFastForward") {
+        tap("ff");
+        return;
+      }
+      if (key == "MediaRewind") {
+        tap("rw");
+        return;
+      }
+      if (!open && ui.classList.contains("off") && (d || key == "Enter")) {
+        ev.preventDefault();
+        if (d && d[0]) tap(d[0] > 0 ? "ff" : "rw");
+        else {
+          if (key == "Enter") tap("pp");
+          else vp.querySelector(".top_ span").click();
+          focus(vp.querySelector(".pp"));
+        }
+        return;
+      }
+    }
+    if (key == "Enter" && a && a.matches("label.av")) {
+      a.click();
+      return;
+    }
+    if (!d) return;
+    if (a && a.tagName == "INPUT" && d[0]) return;
+    ev.preventDefault();
+    if (ui) ui.classList.remove("off");
+    move2(...d);
+  });
+  let t;
+  new MutationObserver(() => {
+    clearTimeout(t);
+    t = setTimeout(() => {
+      label_2();
+      if (!usable().includes(document.activeElement)) focus(first());
+    }, 120);
+  }).observe(document.body, { childList: true, subtree: true });
+}
+const backBtn = '<button class="back" aria-label="رجوع" data-a="back">❯</button>';
+function goBack() {
+  const vm = $("#vp .menu");
+  if (TV && vm && !vm.hidden && !vm.querySelector("p")) {
+    vm.hidden = true;
+    return true;
+  }
+  if ($("#vp")) {
+    stopPlayer();
+    return true;
+  }
+  if (stack.length) {
+    stack.pop();
+    stopPlayer();
+    seq++;
+    const p = stack[stack.length - 1];
+    if (p) open_(...p);
+    else {
+      $("#page").style.display = "none";
+      $("#page").innerHTML = "";
+      if (tab == "fav" || tab == "me") draw();
+    }
+    return true;
+  }
+  if (tab != "home") {
+    tab = "home";
+    draw();
+    return true;
+  }
+  return false;
+}
+document.addEventListener("click", (ev) => {
+  const b = ev.target.closest("[data-a]");
+  if (!b || b.disabled) return;
+  const a = b.dataset.a, v = b.dataset.v, type = tab == "top" ? topType : tab;
+  if (a == "tab") {
+    tab = v;
+    scrollTo(0, 0);
+    draw();
+  } else if (a == "open") {
+    const [t, i] = v.split(":");
+    stack.push([t, +i]);
+    open_(t, +i);
+  } else if (a == "back") goBack();
+  else if (a == "search") search();
+  else if (a == "find") search(v);
+  else if (a == "retry") stack.length ? open_(...stack[stack.length - 1]) : tab == "search" ? find() : draw();
+  else if (a == "kind") {
+    topType = v;
+    draw();
+  } else if (a == "sort" || a == "country" || a == "genre") {
+    F[type][{ sort: "sort", country: "c", genre: "g" }[a]] = v;
+    if (a == "country") F[type].g = F[type].g || "";
+    draw();
+  } else if (a == "more") loadMore(b);
+  else if (a == "season") {
+    stopPlayer();
+    season(+v);
+  } else if (a == "ep") start(+v);
+  else if (a == "server") start(cur.e, +v);
+  else if (a == "watch") {
+    if (cur.x.type == "movie") start(0);
+    else {
+      const s = cur.nums.find((n) => (seasonsOf(cur.l)[n] || []).some((e) => servers(e).length));
+      season(s);
+      start(seasonsOf(cur.l)[s].findIndex((e) => servers(e).length) + 1);
+    }
+  } else if (a == "fav") {
+    const x = cur.x, on = fav.some((i) => i.type == x.type && i.id == x.id);
+    fav = on ? fav.filter((i) => !(i.type == x.type && i.id == x.id)) : [x, ...fav];
+    put("fav2", fav);
+    label();
+  } else if (a == "text") {
+    const c = $("#ds").classList.toggle("clamp");
+    b.textContent = c ? "اقرأ المزيد" : "عرض أقل";
+  }
+});
+let listError = "";
+function warn(t) {
+  const o = $("#warn");
+  o.textContent = t;
+  o.hidden = !t;
+}
+async function refresh() {
+  listError = "";
+  for (const u of ["https://raw.githubusercontent.com/".concat(REPO, "/main/movies.json"), "movies.json"]) {
+    try {
+      const r = await fetch(u + "?t=" + Date.now(), { cache: "no-store" });
+      if (!r.ok) continue;
+      const d = await r.json();
+      if (!Array.isArray(d)) continue;
+      const changed = JSON.stringify(d) != JSON.stringify(links);
+      links = d;
+      put("links", d);
+      return changed;
+    } catch (e) {
+    }
+  }
+  listError = "تعذر تحميل movies.json، الأعمال المتاحة قد لا تظهر.";
+  return false;
+}
+draw();
+refresh().then((c) => {
+  warn(listError);
+  if (c && !stack.length && tab == "home") draw();
+});
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) refresh();
+});
 </script>
 </body>
 </html>
