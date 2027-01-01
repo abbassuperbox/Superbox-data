@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<!--ui:41-->
+<!--ui:42-->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Superbox</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.13/hls.min.js"></script>
@@ -1345,5 +1345,71 @@ window.addEventListener('keydown',function(ev){var o=$('#ap');if(!o)return;
 #ap .sub{position:absolute;bottom:16%;left:5%;right:5%;text-align:center;font-size:21px;white-space:pre-line;text-shadow:0 0 4px #000,0 0 4px #000;pointer-events:none}
 #ap.wait:after{content:"";position:absolute;top:50%;left:50%;width:84px;height:84px;margin:-42px;border:3px solid #ffffff22;border-top-color:#e8101c;border-radius:50%;animation:spin .8s linear infinite;pointer-events:none}
 #apm{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:290px;max-width:90%;max-height:85%;overflow:auto;background:#101218f7;border-radius:16px;padding:10px;text-align:center}#apm p{margin:6px}#apm button{display:block;width:100%;margin:4px 0;padding:11px}#apm .sel{background:#e8101c}#ap #apm button:focus{background:#fff;color:#000}</style>
+<script>
+/* حسابي: محلي بلا تسجيل، نقل بكود، ومزامنة Google اختيارية */
+// ضع هنا بيانات مشروع Firebase (اتركها فارغة لإخفاء مزامنة Google والكود القصير)
+var FIREBASE={apiKey:'',authDomain:'',projectId:'',appId:''};
+(function(){
+var SDK='https://www.gstatic.com/firebasejs/13.5.1/firebase-',KEYS=['pos','watched','last'],user=null,db=null,loading=null,busy=false,status='';
+var embedded=!!window.Superbox||TV||/; wv\)/.test(navigator.userAgent);
+function cfg(){return !!(FIREBASE.apiKey&&FIREBASE.projectId)}
+function obj(k){var v=get(k,{});return v&&!Array.isArray(v)?v:{}}
+function slim(x){return[x.type,x.id,x.t,x.p,x.r,x.y]}
+function fat(a){return{type:a[0]=='tv'?'tv':'movie',id:+a[1],t:String(a[2]||''),p:String(a[3]||''),r:String(a[4]||''),y:String(a[5]||'')}}
+function snap(){return JSON.stringify({v:1,fav:fav.map(slim),seen:seen.map(slim),pos:obj('pos'),watched:obj('watched'),last:obj('last')})}
+function apply(d,merge){
+ if(!d||d.v!=1||!Array.isArray(d.fav)||!Array.isArray(d.seen))throw Error('bad');
+ function join(a,b){var s={};return a.concat(b).filter(function(x){var k=x.type+x.id;if(s[k]||!x.id)return false;return s[k]=true})}
+ var f=d.fav.map(fat),s=d.seen.map(fat);fav=merge?join(fav,f):f;seen=(merge?join(s,seen):s).slice(0,12);put('fav2',fav);put('seen2',seen);
+ KEYS.forEach(function(k){var out=merge?obj(k):{},inc=d[k]||{};Object.keys(inc).forEach(function(i){
+  if(k=='pos')out[i]=Math.max(+out[i]||0,+inc[i]||0);else if(k=='watched'&&out[i])out[i]={type:out[i].type,eps:Array.from(new Set(out[i].eps.concat(inc[i].eps||[])))};else out[i]=inc[i]});put(k,out)})}
+var enc=function(s){return btoa(unescape(encodeURIComponent(s)))},dec=function(s){return decodeURIComponent(escape(atob(s)))};
+function rest(code){return'https://firestore.googleapis.com/v1/projects/'+FIREBASE.projectId+'/databases/(default)/documents/transfers'+(code?'/'+code:'')}
+async function makeCode(){
+ if(!cfg())return'SB1.'+enc(snap());
+ var abc='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',r=new Uint8Array(8);crypto.getRandomValues(r);var code=Array.from(r,function(n){return abc[n%32]}).join('');
+ var res=await fetch(rest()+'?documentId='+code+'&key='+FIREBASE.apiKey,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{data:{stringValue:snap()},at:{integerValue:String(Date.now())}}})});
+ if(!res.ok)throw Error('HTTP '+res.status);return code}
+async function useCode(text){
+ text=text.replace(/\s/g,'');var data;
+ if(text.indexOf('SB1.')==0)data=dec(text.slice(4));
+ else{if(!cfg()||!/^[A-Za-z2-9]{8}$/.test(text))throw Error('bad');var res=await fetch(rest(text.toUpperCase())+'?key='+FIREBASE.apiKey);if(!res.ok)throw Error('HTTP '+res.status);var j=await res.json();
+  if(Date.now()-+j.fields.at.integerValue>864e5)throw Error('old');data=j.fields.data.stringValue}
+ apply(JSON.parse(data),true)}
+/* Google */
+function script(n){return new Promise(function(ok,no){var s=document.createElement('script');s.src=SDK+n+'-compat.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+function firebaseReady(){if(!loading)loading=script('app').then(function(){return Promise.all([script('auth'),script('firestore')])}).then(function(){
+  firebase.initializeApp(FIREBASE);db=firebase.firestore();firebase.auth().onAuthStateChanged(function(u){user=u;if(u)sync();else redraw()})}).catch(function(e){loading=null;throw e});return loading}
+async function sync(){
+ if(!user||busy)return;busy=true;
+ try{var ref=db.collection('users').doc(user.uid),got=await ref.get(),cloud=got.exists?got.data().data:'',base=get('syncBase',null),local=snap(),mine=base&&base.uid==user.uid?base.data:null;
+  if(cloud&&cloud!=local){if(mine===local)apply(JSON.parse(cloud),false);else if(mine!==cloud)apply(JSON.parse(cloud),true)}
+  var now=snap();if(now!=cloud)await ref.set({data:now,at:Date.now()});put('syncBase',{uid:user.uid,data:now});status='تمت المزامنة'}
+ catch(e){status='تعذرت المزامنة'}busy=false;redraw()}
+function redraw(){if(tab=='me'&&$('#page').style.display!='block')draw()}
+/* الصفحة */
+account=function(){
+ var p=get('me',null),w=Object.values(obj('watched')),last=obj('last'),n=function(t){return w.filter(function(i){return i.type==t}).length},dl=get('dl',[]);
+ var cont=seen.map(function(x){var l=last[x.type+x.id];return card(x).replace('</button>',(l?'<small class="dim">الموسم '+(+l.s)+' • الحلقة '+(+l.e)+'</small>':'')+'</button>')}).join('');
+ var google='';
+ if(cfg()&&!embedded)google='<h2>المزامنة السحابية (اختيارية)</h2><div class="pbox">'+(user?'<p>'+esc(user.email||user.displayName)+'<br>'+esc(status)+'</p><button class="main" data-acc="sync">مزامنة الآن</button><button data-acc="out">تسجيل الخروج من Google</button>':'<button class="gbtn" data-acc="google"><b>G</b> Continue with Google</button>')+'</div>';
+ return'<div class="phead"><div class="av">'+(p&&p.photo?'<img src="'+esc(p.photo)+'">':icon('me'))+'</div><h2>'+esc(p&&p.name||'ضيف')+'</h2></div>'+
+ '<div class="nums"><div><b>'+n('movie')+'</b>أفلام</div><div><b>'+n('tv')+'</b>مسلسلات</div><div><b>'+fav.length+'</b>مفضلة</div></div>'+
+ (cont?'<h2>تابع المشاهدة</h2><div class="row">'+cont+'</div>':'')+'<h2>المفضلة</h2>'+grid(fav)+
+ '<h2>نقل الحساب إلى جهاز آخر</h2><div class="pbox"><button class="main" data-acc="export">إنشاء كود النقل</button><input id="xout" dir="ltr" readonly placeholder="يظهر الكود هنا"><input id="xin" dir="ltr" placeholder="الصق كود الجهاز الآخر"><button data-acc="import">استيراد</button></div>'+google+
+ (dl.length?'<h2>التنزيلات</h2>'+dl.map(function(d){return'<div class="dl"><b>'+esc(d.name)+'</b><button data-a="dlopen" data-v="'+esc(d.id)+'">تشغيل</button><button data-a="dldel" data-v="'+esc(d.id)+'">حذف</button></div>'}).join(''):'')+
+ '<h2>الاسم (اختياري)</h2><div class="pbox"><input id="nm" maxlength="30" value="'+esc(p&&p.name||'')+'" placeholder="اسمك"><button data-a="reg">حفظ</button></div>'};
+document.addEventListener('click',async function(ev){var b=ev.target.closest('[data-acc]');if(!b)return;var a=b.getAttribute('data-acc');
+ try{if(a=='export'){var c=await makeCode(),o=$('#xout');o.value=c;o.select();var copied=document.execCommand&&document.execCommand('copy');alert((c.length==8?'الكود: '+c+' (صالح 24 ساعة)':'تم إنشاء الكود')+(copied?' ونُسخ':''))}
+  else if(a=='import'){var t=$('#xin').value.trim();if(!t)return alert('الصق الكود أولاً');await useCode(t);alert('تم استيراد الحساب');draw();sync()}
+  else if(a=='google'){if(!window.firebase||!firebase.apps.length){await firebaseReady();alert('جاهز، اضغط الزر مرة أخرى');return}await firebase.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider())}
+  else if(a=='sync')sync();else if(a=='out'){await firebase.auth().signOut();user=null;redraw()}}
+ catch(e){alert(a=='import'?'الكود غير صالح أو منتهي.':'تعذرت العملية، حاول مرة أخرى.')}});
+var base=start;start=function(e,srv){if(cur.x.type=='tv'){var l=obj('last');l['tv'+cur.x.id]={s:cur.s,e:e};put('last',l)}return base(e,srv)};
+if(cfg()&&!embedded)firebaseReady().catch(function(){});
+document.addEventListener('visibilitychange',function(){if(document.hidden)sync()});
+})();
+</script>
+<style>.phead .av img{width:100%;height:100%;border-radius:50%;object-fit:cover}.pbox input{width:100%}.pbox button{width:100%;padding:13px}.pbox p{text-align:center;margin:0}.pbox>*+*{margin-top:8px}.gbtn{background:#fff!important;color:#222!important;font-weight:bold;direction:ltr}.gbtn b{color:#4285f4;font-size:18px;margin-right:8px}</style>
 </body>
 </html>
