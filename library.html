@@ -1,0 +1,23 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>جرد Superbox</title>
+<style>body{background:#000;color:#fff;font-family:Arial;padding:16px}button{background:#e8101c;color:#fff;border:0;border-radius:10px;padding:14px;width:100%;font-size:16px;margin:6px 0}button:disabled{opacity:.4}table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px solid #222;padding:8px;text-align:right}.y{color:#3ddc84}.n{color:#999}</style></head><body>
+<h2>جرد أعمال Superbox</h2><p id="s">اضغط «اجمع القائمة».</p>
+<button id="go">اجمع القائمة</button><button id="dl" disabled>تنزيل الملف (Excel / CSV)</button><table id="t"></table>
+<script>
+const RAW='https://raw.githubusercontent.com/abbassuperbox/Superbox-data/main/',$=i=>document.getElementById(i);let rows=[];
+const json=async u=>{const r=await fetch(u);if(!r.ok)throw Error(r.status);return r.json()};
+$('go').onclick=async()=>{$('go').disabled=true;$('dl').disabled=true;try{
+ const key=(await json(RAW+'config.json?t='+Date.now())).tmdb,list=await json(RAW+'movies.json?t='+Date.now());
+ const api=(p,q='')=>json(`https://api.themoviedb.org/3/${p}?api_key=${key}&language=ar-SA${q}`),all=new Map,added=new Set(list.map(x=>(x.type=='tv'?'tv':'movie')+x.tmdb_id));
+ const add=(d,type)=>{const k=type+d.id;if(!all.has(k))all.set(k,{type,id:d.id,name:d.title||d.name||'',year:(d.release_date||d.first_air_date||'').slice(0,4),added:added.has(k)})};
+ for(const x of list){const type=x.type=='tv'?'tv':'movie';try{add(await api(type+'/'+x.tmdb_id),type)}catch(e){add({id:x.tmdb_id,title:x.title||'رقم '+x.tmdb_id},type)}}
+ const jobs=[['trending/movie/week','movie'],['trending/tv/week','tv'],['movie/popular','movie'],['tv/popular','tv'],['movie/top_rated','movie'],['tv/top_rated','tv'],['movie/now_playing','movie'],['tv/on_the_air','tv']];
+ let failed=0;for(const[p,type]of jobs)for(let page=1;page<=5;page++){$('s').textContent=`جارٍ الجمع: ${all.size} عملاً`;try{(await api(p,'&page='+page)).results.forEach(d=>add(d,type))}catch(e){failed++}}
+ rows=[...all.values()].sort((a,b)=>b.added-a.added||a.type.localeCompare(b.type));
+ const n=rows.filter(r=>r.added).length;$('s').textContent=`المجموع ${rows.length}: مضاف ${n}، غير مضاف ${rows.length-n}`+(failed?`، وتعذر تحميل ${failed} صفحة`:'');
+ $('t').innerHTML='<tr><th>#</th><th>الاسم</th><th>النوع</th><th>السنة</th><th>الحالة</th></tr>';
+ rows.forEach((r,i)=>{const tr=$('t').insertRow();[i+1,r.name,r.type=='tv'?'مسلسل':'فيلم',r.year,r.added?'مضاف':'غير مضاف'].forEach(v=>tr.insertCell().textContent=v);tr.cells[4].className=r.added?'y':'n'});
+ $('dl').disabled=false}catch(e){$('s').textContent='تعذر الجمع. تأكد من الإنترنت ومن ملف config.json.'}$('go').disabled=false};
+const cell=v=>'"'+String(v).replace(/^[=+\-@]/,"'$&").replace(/"/g,'""')+'"';
+$('dl').onclick=()=>{const csv='\ufeff'+[['#','الاسم','النوع','السنة','الحالة','رقم TMDB'],...rows.map((r,i)=>[i+1,r.name,r.type=='tv'?'مسلسل':'فيلم',r.year,r.added?'مضاف':'غير مضاف',r.id])].map(r=>r.map(cell).join(',')).join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='superbox-library.csv';document.body.appendChild(a);a.click();a.remove()};
+</script></body></html>
