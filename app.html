@@ -2,10 +2,10 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<!--ui:46-->
+<!--ui:47-->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Superbox</title>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.13/hls.min.js"></script>
+
 <style>
 *{box-sizing:border-box;margin:0;font-family:sans-serif;-webkit-tap-highlight-color:transparent}
 body{background:#000;color:#fff;padding-bottom:84px}
@@ -232,12 +232,33 @@ const timed = (p) => new Promise((ok, no) => {
     no(e);
   });
 });
+function apiStore() {
+  const s = get("apiCache", {});
+  return Array.isArray(s) ? {} : s;
+}
+function apiKeep(key, data) {
+  const s = apiStore();
+  delete s[key];
+  s[key] = data;
+  const keys = Object.keys(s);
+  while (keys.length && (keys.length > 50 || JSON.stringify(s).length > 12e5)) delete s[keys.shift()];
+  put("apiCache", s);
+}
 async function api(path, q = {}) {
-  const u = "https://api.themoviedb.org/3/" + path + "?" + new URLSearchParams(__spreadValues({ api_key: KEY, language: "ar-SA" }, q));
+  const u = "https://api.themoviedb.org/3/" + path + "?" + new URLSearchParams(Object.assign({ api_key: KEY, language: "ar-SA" }, q));
   if (memo[u]) return memo[u];
-  const r = await timed(fetch(u));
-  if (!r.ok) throw Error("HTTP " + r.status);
-  return memo[u] = await r.json();
+  const search = path.indexOf("search") === 0;
+  const key = path + JSON.stringify(q).replace(/\d{4}-\d{2}-\d{2}/g, "d");
+  const old = search ? null : apiStore()[key];
+  const fresh = timed(fetch(u)).then(async (r) => {
+    if (!r.ok) throw Error("HTTP " + r.status);
+    const d = await r.json();
+    memo[u] = d;
+    if (!search) apiKeep(key, d);
+    return d;
+  });
+  if (!old) return fresh;
+  return Promise.race([fresh, new Promise((ok) => setTimeout(() => ok(old), 4000))]).catch(() => old);
 }
 const img = (p, w) => !p ? "" : p.startsWith("http") ? p : "https://image.tmdb.org/t/p/" + w + p;
 const bg = (...a) => {
@@ -1364,9 +1385,10 @@ function apply(text,merge){var d=JSON.parse(text||'{}'),join=function(a,b){var s
   if(k=='pos')out[i]=Math.max(out[i]||0,inc[i]);else if(k=='watched'&&out[i])out[i]={type:out[i].type,eps:Array.from(new Set(out[i].eps.concat(inc[i].eps)))};else out[i]=inc[i]});put(k,out)})}
 function wipe(){apply('{}',false);put('syncBase',null)}
 function digits(){var r=new Uint8Array(12);crypto.getRandomValues(r);return Array.from(r,function(n,i){return i?n%10:1+n%9}).join('')}
+async function uidId(u){var x=await hash('superbox:'+u),s='';for(var i=0;i<12;i++){var n=parseInt(x.substr(i*2,2),16);s+=i?n%10:1+n%9}return s}
 async function hash(t){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return Array.from(new Uint8Array(b),function(n){return('0'+n.toString(16)).slice(-2)}).join('')}
 /* Firebase REST: يعمل داخل التطبيق وعلى التلفاز */
-async function call(url,opt){var r=await fetch(url,opt),j=await r.json().catch(function(){return{}});if(!r.ok){var e=Error(j.error&&j.error.message||'HTTP '+r.status);e.status=r.status;throw e}return j}
+async function call(url,opt){var r=await Promise.race([fetch(url,opt),new Promise(function(_,no){setTimeout(function(){no(Error('timeout'))},12000)})]),j=await r.json().catch(function(){return{}});if(!r.ok){var e=Error(j.error&&j.error.message||'HTTP '+r.status);e.status=r.status;throw e}return j}
 function auth(action,email,password){return call('https://identitytoolkit.googleapis.com/v1/accounts:'+action+'?key='+FIREBASE.apiKey,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email,password:password,returnSecureToken:true})})}
 async function token(){var s=get('session',null);if(Date.now()<s.exp)return s.token;
  var j=await call('https://securetoken.googleapis.com/v1/token?key='+FIREBASE.apiKey,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(s.refresh)});
@@ -1380,10 +1402,10 @@ async function sync(){var s=get('session',null);if(!cloud()||!s||!s.uid)return t
   var now=snap();await doc({name:r.name||s.name,userId:r.userId||s.id,data:now});s.name=r.name||s.name;s.id=r.userId||s.id;put('session',s);put('syncBase',now);note='';busy=false;return true}
  catch(e){note='تعذرت المزامنة، ستُعاد لاحقاً';busy=false;return false}}
 async function register(name,email,pass){
- if(cloud()){var a=await auth('signUp',email,pass);put('session',{uid:a.localId,email:email,name:name,id:digits(),token:a.idToken,refresh:a.refreshToken,exp:Date.now()+33e5});await sync();return}
+ if(cloud()){var a=await auth('signUp',email,pass);put('session',{uid:a.localId,email:email,name:name,id:await uidId(a.localId),token:a.idToken,refresh:a.refreshToken,exp:Date.now()+33e5});await sync();return}
  var all=obj('accounts');if(all[email])throw Error('EMAIL_EXISTS');var salt=digits();all[email]={name:name,id:digits(),salt:salt,hash:await hash(salt+pass),data:''};put('accounts',all);put('session',{email:email,name:name,id:all[email].id})}
 async function login(email,pass){
- if(cloud()){var a=await auth('signInWithPassword',email,pass);put('session',{uid:a.localId,email:email,name:email.split('@')[0],id:digits(),token:a.idToken,refresh:a.refreshToken,exp:Date.now()+33e5});put('syncBase',null);await sync();return}
+ if(cloud()){var a=await auth('signInWithPassword',email,pass);put('session',{uid:a.localId,email:email,name:email.split('@')[0],id:await uidId(a.localId),token:a.idToken,refresh:a.refreshToken,exp:Date.now()+33e5});put('syncBase',null);await sync();return}
  var u=obj('accounts')[email];if(!u||u.hash!=await hash(u.salt+pass))throw Error('INVALID_LOGIN_CREDENTIALS');apply(u.data,true);put('session',{email:email,name:u.name,id:u.id})}
 async function logout(){var s=get('session',null);
  if(cloud()&&s.uid){if(!await sync()&&!confirm('لم تكتمل المزامنة، وقد تضيع آخر التغييرات. تسجيل الخروج؟'))return}
@@ -1407,7 +1429,7 @@ document.addEventListener('click',async function(ev){var b=ev.target.closest('[d
    if(mode=='new')await register(name,email,pass);else await login(email,pass)}
   draw()}catch(e){alert(message(e));b.disabled=false}});
 var base=start;start=function(e,srv){if(cur.x.type=='tv'){var l=obj('last');l['tv'+cur.x.id]={s:cur.s,e:e};put('last',l)}return base(e,srv)};
-document.addEventListener('visibilitychange',function(){if(document.hidden)sync()});sync();
+document.addEventListener('visibilitychange',function(){if(document.hidden)sync()});addEventListener('online',function(){sync()});setTimeout(sync,1500);
 })();
 </script>
 <style>.form>*+*{margin-top:10px}.form .save{margin-top:10px}.ucard{text-align:center}.ucard h3{margin:8px 0 2px}.ucard small{display:block;color:#8d93a3;margin:6px 0}.ucard .av{width:72px;height:72px}.ucard .nums{padding:6px 0}
@@ -1421,11 +1443,28 @@ var open=false,base=account;
 function item(k,v){return '<div class="arow"><span>'+k+'</span><b>'+v+'</b></div>'}
 account=function(){return base()+'<div class="xfer about"><button class="abtn" data-about="1" aria-expanded="'+open+'"><span>حول التطبيق</span><i>'+(open?'▴':'▾')+'</i></button><div class="abody"'+(open?'':' hidden')+'>'+
  '<div class="alogo" dir="ltr">SUPER<i>BOX</i></div><p>تطبيق لتصفح الأفلام والمسلسلات ومتابعة مشاهدتك.</p>'+
- item('الإصدار','<span dir="ltr">46</span>')+item('الأجهزة','هاتف وشاشة أندرويد، والمتصفح')+item('المشغل','MP4 وHLS، واختيار الجودة والترجمة')+item('المزايا','بحث، تصنيفات، مفضلة، تابع المشاهدة')+item('التحميلات','ملفات الفيديو المباشرة داخل تطبيق الأندرويد')+item('معلومات الأعمال','TMDB')+
+ item('الإصدار','<span dir="ltr">47</span>')+item('الأجهزة','هاتف وشاشة أندرويد، والمتصفح')+item('المشغل','MP4 وHLS، واختيار الجودة والترجمة')+item('المزايا','بحث، تصنيفات، مفضلة، تابع المشاهدة')+item('التحميلات','ملفات الفيديو المباشرة داخل تطبيق الأندرويد')+item('معلومات الأعمال','TMDB')+
  '<p class="attr" dir="ltr">This product uses the TMDB API but is not endorsed or certified by TMDB.</p></div></div>'};
 document.addEventListener('click',function(ev){var b=ev.target.closest('[data-about]');if(!b)return;open=!open;var d=b.parentNode.querySelector('.abody');d.hidden=!open;b.setAttribute('aria-expanded',open);b.querySelector('i').textContent=open?'▴':'▾'});
 })();
 </script>
 <style>.about{margin-top:22px;padding:4px 12px}.abtn{display:flex;width:100%;align-items:center;justify-content:space-between;background:none;padding:12px 2px;font-size:14px}.abtn i{font-style:normal;color:#e8101c}.abody{padding-bottom:8px}.abody[hidden]{display:none}
-.alogo{text-align:center;font:900 24px Arial;margin:4px 0}.alogo i{font-style:normal;color:#e8101c}.abody p{text-align:center;margin:6px 0 10px;font-size:12px}.arow{display:flex;justify-content:space-between;padding:9px 2px;border-top:1px solid #1d2029;font-size:12px}.arow span{color:#8d93a3;flex:none;margin-left:12px}.arow b{font-weight:normal;text-align:left}.abody .attr{font-size:10px;color:#6f7585;margin-top:12px}</style></body>
+.alogo{text-align:center;font:900 24px Arial;margin:4px 0}.alogo i{font-style:normal;color:#e8101c}.abody p{text-align:center;margin:6px 0 10px;font-size:12px}.arow{display:flex;justify-content:space-between;padding:9px 2px;border-top:1px solid #1d2029;font-size:12px}.arow span{color:#8d93a3;flex:none;margin-left:12px}.arow b{font-weight:normal;text-align:left}.abody .attr{font-size:10px;color:#6f7585;margin-top:12px}</style><script>
+/* الشبكة: احتياط المكتبة، HTTPS، وبيانات محفوظة عند ضعف الاتصال */
+(function(){
+var SOURCES=['https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.13/hls.min.js','https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js','https://unpkg.com/hls.js@1.5.13/dist/hls.min.js'],loading=null;
+function one(src){return new Promise(function(ok,no){var s=document.createElement('script'),t;function bad(){clearTimeout(t);s.onload=s.onerror=null;if(s.parentNode)s.parentNode.removeChild(s);no()}
+ s.src=src;s.onload=function(){clearTimeout(t);window.Hls?ok():bad()};s.onerror=bad;t=setTimeout(bad,8000);document.head.appendChild(s)})}
+function loadHls(){if(window.Hls)return Promise.resolve();if(!loading){var p=Promise.reject();SOURCES.forEach(function(src){p=p.catch(function(){return one(src)})});loading=p.catch(function(){loading=null})}return loading}
+setTimeout(loadHls,2000);
+var inner=play,stop=stopPlayer,req=0;
+stopPlayer=function(keep){req++;return stop(keep)};
+play=function(u,k,subs,next){u=String(u).replace(/^http:\/\//i,'https://');
+ if(!/\.m3u8(\?|$)/i.test(u)||window.Hls)return inner(u,k,subs,next);
+ var n=++req,me=cur;loadHls().then(function(){if(n==req&&cur===me&&$('#page').style.display=='block')inner(u,k,subs,next)})};
+function line(){var w=$('#warn');if(!w)return;var off=navigator.onLine===false;w.textContent=off?'لا يوجد اتصال، تُعرض البيانات المحفوظة.':'';w.hidden=!off}
+addEventListener('offline',line);addEventListener('online',function(){line();refresh();if($('#page').style.display!='block'&&!$('#ap')&&tab!='search'&&tab!='me')draw()});line();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
+})();
+</script></body>
 </html>
