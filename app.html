@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<!--ui:42-->
+<!--ui:43-->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Superbox</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.13/hls.min.js"></script>
@@ -1396,9 +1396,9 @@ account=function(){
  return'<div class="phead"><div class="av">'+(p&&p.photo?'<img src="'+esc(p.photo)+'">':icon('me'))+'</div><h2>'+esc(p&&p.name||'ضيف')+'</h2></div>'+
  '<div class="nums"><div><b>'+n('movie')+'</b>أفلام</div><div><b>'+n('tv')+'</b>مسلسلات</div><div><b>'+fav.length+'</b>مفضلة</div></div>'+
  (cont?'<h2>تابع المشاهدة</h2><div class="row">'+cont+'</div>':'')+'<h2>المفضلة</h2>'+grid(fav)+
- '<h2>نقل الحساب إلى جهاز آخر</h2><div class="pbox"><button class="main" data-acc="export">إنشاء كود النقل</button><input id="xout" dir="ltr" readonly placeholder="يظهر الكود هنا"><input id="xin" dir="ltr" placeholder="الصق كود الجهاز الآخر"><button data-acc="import">استيراد</button></div>'+google+
+ '<h2>نقل الحساب</h2><div class="xfer"><div class="xrow"><button class="main" data-acc="export">إنشاء كود</button><input id="xout" dir="ltr" readonly placeholder="الكود"></div><div class="xrow"><input id="xin" dir="ltr" placeholder="الصق الكود هنا"><button data-acc="import">استيراد</button></div></div>'+google+
  (dl.length?'<h2>التنزيلات</h2>'+dl.map(function(d){return'<div class="dl"><b>'+esc(d.name)+'</b><button data-a="dlopen" data-v="'+esc(d.id)+'">تشغيل</button><button data-a="dldel" data-v="'+esc(d.id)+'">حذف</button></div>'}).join(''):'')+
- '<h2>الاسم (اختياري)</h2><div class="pbox"><input id="nm" maxlength="30" value="'+esc(p&&p.name||'')+'" placeholder="اسمك"><button data-a="reg">حفظ</button></div>'};
+ '<h2>الاسم (اختياري)</h2><div class="xfer"><input id="nm" class="field" maxlength="30" value="'+esc(p&&p.name||'')+'" placeholder="اكتب اسمك"><button class="main save" data-a="reg">حفظ الاسم</button></div>'};
 document.addEventListener('click',async function(ev){var b=ev.target.closest('[data-acc]');if(!b)return;var a=b.getAttribute('data-acc');
  try{if(a=='export'){var c=await makeCode(),o=$('#xout');o.value=c;o.select();var copied=document.execCommand&&document.execCommand('copy');alert((c.length==8?'الكود: '+c+' (صالح 24 ساعة)':'تم إنشاء الكود')+(copied?' ونُسخ':''))}
   else if(a=='import'){var t=$('#xin').value.trim();if(!t)return alert('الصق الكود أولاً');await useCode(t);alert('تم استيراد الحساب');draw();sync()}
@@ -1411,5 +1411,9 @@ document.addEventListener('visibilitychange',function(){if(document.hidden)sync(
 })();
 </script>
 <style>.phead .av img{width:100%;height:100%;border-radius:50%;object-fit:cover}.pbox input{width:100%}.pbox button{width:100%;padding:13px}.pbox p{text-align:center;margin:0}.pbox>*+*{margin-top:8px}.gbtn{background:#fff!important;color:#222!important;font-weight:bold;direction:ltr}.gbtn b{color:#4285f4;font-size:18px;margin-right:8px}</style>
-</body>
+<style>.xfer{margin:0 16px;padding:12px;background:#101218;border:1px solid #1d2029;border-radius:16px}.xrow{display:flex;align-items:stretch}.xrow+.xrow{margin-top:10px}
+.xfer input{display:block;width:100%;margin:0;padding:11px 12px;background:#000;border:1px solid #3a4050;border-radius:10px;color:#fff;font-size:15px}.xfer input:focus{outline:none;border-color:#e8101c}.xrow input{flex:1;min-width:0;width:auto}
+.xfer .xrow button{flex:0 0 104px;padding:11px 6px;border-radius:10px;white-space:nowrap}.xrow>*:first-child{margin-left:8px}.field{text-align:right}.xfer .save{display:block;width:100%;margin-top:10px;padding:12px;border-radius:10px}
+html:not(.tv) body{padding-bottom:96px!important;padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}footer{display:block;padding:24px 16px 16px;line-height:1.6;color:#8d93a3}
+html:not(.tv) nav{z-index:1;padding-bottom:4px;padding-bottom:calc(4px + env(safe-area-inset-bottom,0px))}</style></body>
 </html>
