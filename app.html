@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<!--ui:35-->
+<!--ui:36-->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Superbox</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.13/hls.min.js"></script>
@@ -1227,6 +1227,33 @@ refresh().then((c) => {
 document.addEventListener("visibilitychange", () => {
   if (!document.hidden) refresh();
 });
+</script>
+<script>
+/* Native Android player bridge */
+window.onPlayerProgress=function(tmdbId,season,episode,position){
+  var key=(season>0?'tv':'movie')+tmdbId+(season>0?':'+season+':'+episode:''),all=get('pos',{});
+  if(position>5)all[key]=Math.floor(position);else delete all[key];
+  put('pos',all);
+};
+window.onPlayerNext=function(){if(cur&&cur.x.type=='tv')start(cur.e+1)};
+var webStart=start;
+start=function(e,srv){
+  srv=srv||0;
+  var x=cur.x,l=cur.l,tv=x.type=='tv',list=servers(tv?(seasonsOf(l)[cur.s]||[])[e-1]:l.servers||l.url),media=/\.(mp4|mkv|webm|m3u8)(\?|$)/i;
+  if(!window.AndroidPlayer||!list[srv]||!media.test(list[srv].url))return webStart(e,srv);
+  cur.e=e;cur.srv=srv;
+  var subs=l.subtitles,s=tv?subs&&subs[cur.s+'x'+e]:subs,first=[].concat(s||[])[0],other=list.length>1?list[(srv+1)%list.length].url:'';
+  var sub=first?(typeof first=='string'?first:first.url):'';
+  markWatched(x,tv?cur.s+'x'+e:0);
+  seen=[x].concat(seen.filter(function(i){return i.type+i.id!=x.type+x.id})).slice(0,12);put('seen2',seen);
+  AndroidPlayer.play(JSON.stringify({
+    title:x.t+(tv?' - م'+cur.s+' ح'+e:''),url:list[srv].url,backupUrl:other,
+    subtitleUrl:sub?new URL(sub,location.href).href:'',
+    startPosition:get('pos',{})[x.type+x.id+(tv?':'+cur.s+':'+e:'')]||0,
+    tmdbId:x.id,season:tv?cur.s:0,episode:tv?e:0,
+    hasNext:tv&&servers((seasonsOf(l)[cur.s]||[])[e]).length>0
+  }));
+};
 </script>
 </body>
 </html>
