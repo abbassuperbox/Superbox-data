@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<!--ui:39-->
+<!--ui:40-->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Superbox</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.13/hls.min.js"></script>
@@ -362,7 +362,9 @@ async function find() {
     if (n == seq) $("#res").innerHTML = errBox;
   }
 }
-const servers = (v) => (Array.isArray(v) ? v : v && v.servers ? v.servers : v ? [v] : []).map((s, i) => ({ name: s.name || "سيرفر " + (i + 1), url: typeof s == "string" ? s : s.url })).filter((s) => s.url);
+const QUALITIES=['1080p','720p','480p','360p'];
+const servers=v=>{if(!v)return[];if(v.qualities)return QUALITIES.filter(q=>v.qualities[q]).map(q=>({name:q,url:v.qualities[q]}));
+ return(Array.isArray(v)?v:v.servers?v.servers:[v]).map(s=>({name:'تلقائي',url:typeof s=='string'?s:s.url})).filter(s=>s.url)};
 const seasonsOf = (l) => l ? l.seasons || (l.episodes ? { 1: l.episodes } : {}) : {};
 async function open_(type, id) {
   const n = ++seq;
@@ -391,7 +393,7 @@ async function open_(type, id) {
   cur = { x, l, d, s: 0, e: 0, srv: 0 };
   const nums = [.../* @__PURE__ */ new Set([...(d.seasons || []).map((s) => s.season_number).filter((v) => v > 0), ...Object.keys(seasonsOf(l)).map(Number)])].sort((a, b) => a - b);
   cur.nums = nums;
-  const has = type == "movie" ? servers(l && (l.servers || l.url)).length : Object.values(seasonsOf(l)).some((a) => a.length);
+  const has = type == "movie" ? servers(l && ((l.qualities?l:l.servers || l.url))).length : Object.values(seasonsOf(l)).some((a) => a.length);
   const meta = [type == "tv" ? "مسلسل" : "فيلم", ...(d.genres || []).map((g) => g.name), x.y, x.r ? "★ " + x.r : "", ...(d.production_countries || []).slice(0, 1).map((c) => c.iso_3166_1)].filter(Boolean);
   P.innerHTML = backBtn + '<div id="player"><div class="dh" style="'.concat(bg(img(d.backdrop_path || x.p, "w780"), l && l.poster), '"><div><h2>').concat(esc(x.t), '</h2><div class="meta">').concat(meta.map((v) => "<span>".concat(esc(v), "</span>")).join(""), '</div></div></div></div><div id="srv"></div>\n <div class="two"><button class="main" data-a="watch" ').concat(has ? "" : "disabled", ">").concat(has ? "▶ شاهد الآن" : "قريباً", '</button><button id="f" data-a="fav"></button></div>\n <p id="ds" class="clamp">').concat(esc(d.overview || ""), "</p>").concat((d.overview || "").length > 140 ? '<button id="more" data-a="text">اقرأ المزيد</button>' : "", '<div id="eps"></div>') + ((d.credits && d.credits.cast || []).length ? '<h2>طاقم العمل</h2><div class="row">'.concat(d.credits.cast.slice(0, 12).map((c) => '<div class="cast"><div style="'.concat(bg(img(c.profile_path, "w185")), '"></div><small>').concat(esc(c.name), '</small><small class="dim">').concat(esc(c.character), "</small></div>")).join(""), "</div>") : "") + row("قد يعجبك", list(d.recommendations || {}, type));
   label();
@@ -419,13 +421,13 @@ function start(e, srv = 0) {
   const { x, l } = cur;
   cur.e = e;
   cur.srv = srv;
-  const tv = x.type == "tv", all = servers(tv ? (seasonsOf(l)[cur.s] || [])[e - 1] : l.servers || l.url);
+  const tv = x.type == "tv", all = servers(tv ? (seasonsOf(l)[cur.s] || [])[e - 1] : (l.qualities?l:l.servers || l.url));
   if (!all[srv]) return;
   const subs = l.subtitles, s = tv ? subs && subs[cur.s + "x" + e] : subs;
   markWatched(x, tv ? cur.s + "x" + e : 0);
   seen = [x, ...seen.filter((i) => i.type + i.id != x.type + x.id)].slice(0, 12);
   put("seen2", seen);
-  $("#srv").innerHTML = (tv ? "<h2>".concat(esc(x.t), "، الموسم ").concat(cur.s, "، الحلقة ").concat(e, "</h2>") : "<h2>".concat(esc(x.t), "</h2>")) + (all.length > 1 ? chips(all.map((v, i) => [i, v.name]), srv, "server") : "");
+  $("#srv").innerHTML = (tv ? "<h2>".concat(esc(x.t), "، الموسم ").concat(cur.s, "، الحلقة ").concat(e, "</h2>") : "<h2>".concat(esc(x.t), "</h2>")) + "";
   document.querySelectorAll(".card2").forEach((c) => c.classList.toggle("now", c.id == "e" + e));
   play(all[srv].url, x.type + x.id + (tv ? ":" + cur.s + ":" + e : ""), s ? [].concat(s) : [], all.length > 1 ? () => start(e, (srv + 1) % all.length) : null);
 }
@@ -497,7 +499,7 @@ function play(u, k, subs, next) {
   const title = cur.x.t + (cur.x.type == "tv" ? "، م".concat(cur.s, " ح").concat(cur.e) : ""), direct = /\.(mp4|webm|mkv|m3u8)(\?|$)/i.test(u);
   const o = document.createElement("div");
   o.id = "vp";
-  o.innerHTML = (direct ? "<video playsinline></video>" : '<iframe allowfullscreen allow="autoplay; fullscreen" src="'.concat(esc(u), '"></iframe>')) + '<div class="sub" dir="auto"></div><div class="ui'.concat(direct ? "" : " embed", '"><button class="top_" data-p="close"><span>').concat(esc(title), "</span>").concat(svg("back"), '</button>\n <div class="mid" dir="ltr"><button data-p="rw">').concat(svg("rw", "10"), '</button><button data-p="pp" class="pp">❚❚</button><button data-p="ff">').concat(svg("ff", "10"), '</button></div>\n <div class="bar"><b class="now">00:00:00</b><input type="range" dir="rtl" min="0" max="1000" value="0"><b class="dur">00:00:00</b></div>\n <div class="opts"><button data-p="cc">').concat(svg("cc"), '<span>الترجمة</span></button><button data-p="sp">').concat(svg("sp"), '<span id="spl">1X</span></button><button data-p="q">').concat(svg("q"), '<span id="ql">تلقائي</span></button><button data-p="fit">').concat(svg("fit"), '<span id="fl">طبيعي</span></button>').concat(canDl(u) ? '<button data-p="dl"><span>⭳ تنزيل</span></button>' : "").concat(next ? '<button data-p="next">'.concat(svg("srv"), "<span>السيرفر التالي</span></button>") : "", '</div></div><div class="menu" hidden></div>');
+  o.innerHTML = (direct ? "<video playsinline></video>" : '<iframe allowfullscreen allow="autoplay; fullscreen" src="'.concat(esc(u), '"></iframe>')) + '<div class="sub" dir="auto"></div><div class="ui'.concat(direct ? "" : " embed", '"><button class="top_" data-p="close"><span>').concat(esc(title), "</span>").concat(svg("back"), '</button>\n <div class="mid" dir="ltr"><button data-p="rw">').concat(svg("rw", "10"), '</button><button data-p="pp" class="pp">❚❚</button><button data-p="ff">').concat(svg("ff", "10"), '</button></div>\n <div class="bar"><b class="now">00:00:00</b><input type="range" dir="rtl" min="0" max="1000" value="0"><b class="dur">00:00:00</b></div>\n <div class="opts"><button data-p="cc">').concat(svg("cc"), '<span>الترجمة</span></button><button data-p="sp">').concat(svg("sp"), '<span id="spl">1X</span></button><button data-p="q">').concat(svg("q"), '<span id="ql">تلقائي</span></button><button data-p="fit">').concat(svg("fit"), '<span id="fl">طبيعي</span></button>').concat(canDl(u) ? '<button data-p="dl"><span>⭳ تنزيل</span></button>' : "").concat(next ? '<button data-p="next">'.concat(svg("srv"), "<span>جودة أقل</span></button>") : "", '</div></div><div class="menu" hidden></div>');
   document.body.appendChild(o);
   document.body.classList.add("playing");
   if (!had) rotate(true);
@@ -667,7 +669,7 @@ function play(u, k, subs, next) {
     hls = null;
     ui.classList.remove("off");
     q(".mid").hidden = q(".bar").hidden = q(".opts").hidden = true;
-    menu.innerHTML = '<p>تعذر تشغيل الفيديو من هذا السيرفر.</p><button id="rt">إعادة المحاولة</button>'.concat(next ? '<button id="nx">السيرفر التالي</button>' : "", '<a href="').concat(esc(u), '">فتح خارجي</a>');
+    menu.innerHTML = '<p>تعذر تشغيل الفيديو بهذه الجودة.</p><button id="rt">إعادة المحاولة</button>'.concat(next ? '<button id="nx">جودة أقل</button>' : "", '<a href="').concat(esc(u), '">فتح خارجي</a>');
     menu.hidden = false;
     q("#rt").onclick = () => play(u, k, subs, next);
     if (next) q("#nx").onclick = next;
@@ -1239,7 +1241,7 @@ window.onPlayerNext=function(){if(cur&&cur.x.type=='tv')start(cur.e+1)};
 var webStart=start;
 start=function(e,srv){
   srv=srv||0;
-  var x=cur.x,l=cur.l,tv=x.type=='tv',list=servers(tv?(seasonsOf(l)[cur.s]||[])[e-1]:l.servers||l.url),media=/\.(mp4|mkv|webm|m3u8)(\?|$)/i;
+  var x=cur.x,l=cur.l,tv=x.type=='tv',list=servers(tv?(seasonsOf(l)[cur.s]||[])[e-1]:(l.qualities?l:l.servers||l.url)),media=/\.(mp4|mkv|webm|m3u8)(\?|$)/i;
   if(!window.AndroidPlayer||!list[srv]||!media.test(list[srv].url))return webStart(e,srv);
   cur.e=e;cur.srv=srv;
   var subs=l.subtitles,s=tv?subs&&subs[cur.s+'x'+e]:subs,first=[].concat(s||[])[0],other=list.length>1?list[(srv+1)%list.length].url:'';
@@ -1261,7 +1263,7 @@ start=function(e,srv){
 var hp=null,token=0,save=null,timer,tried={},oldStop=stopPlayer,oldPlay=play,oldBack=goBack,wake=function(){},MEDIA=/\.(mp4|mkv|webm|m3u8)(\?|$)/i;
 var I={back:'M9 5l7 7-7 7',play:'M8 5l11 7-11 7z',pause:'M8 5v14M16 5v14',rw:'M12 5a7.5 7.5 0 1 1-7.1 5.1M12 5H7m0 0l3-3M7 5l3 3',ff:'M12 5a7.5 7.5 0 1 0 7.1 5.1M12 5h5m0 0l-3-3m3 3l-3 3',eps:'M4 6h16M4 12h16M4 18h10',cc:'M3 6h18v12H3zM7 11h10M7 14h6',srv:'M4 4h16v6H4zM4 14h16v6H4zM8 7h.01M8 17h.01',sp:'M4 18a9 9 0 1 1 16 0zM12 15l5-6',q:'M4 7h10M18 7h2M4 17h4M12 17h8M16 5v4M10 15v4',fit:'M4 9V5h4M16 5h4v4M20 15v4h-4M8 19H4v-4'};
 function ic(n,t){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+I[n]+'"/>'+(t?'<text x="12" y="15.5" font-size="7" font-weight="bold" font-family="Arial" text-anchor="middle" fill="currentColor" stroke="none">10</text>':'')+'</svg>'}
-function servs(e){var l=cur.l;return servers(cur.x.type=='tv'?(seasonsOf(l)[cur.s]||[])[e-1]:l.servers||l.url)}
+function servs(e){var l=cur.l;return servers(cur.x.type=='tv'?(seasonsOf(l)[cur.s]||[])[e-1]:(l.qualities?l:l.servers||l.url))}
 function close(keep){token++;clearTimeout(timer);if(save)save();save=null;var o=$('#ap');if(hp){hp.destroy();hp=null}if(o){var v=o.querySelector('video');if(v){v.pause();v.removeAttribute('src');v.load()}o.parentNode.removeChild(o);document.body.classList.remove('playing');if(!keep)rotate(false)}}
 stopPlayer=function(keep){oldStop(keep);close(keep)};
 goBack=function(){var m=$('#apm');if(m){m.parentNode.removeChild(m);wake();return true}if($('#ap')){close();return true}return oldBack()};
@@ -1273,7 +1275,7 @@ play=function(u,k,subs,next){
  o.innerHTML='<video playsinline></video><div class="sub" dir="auto"></div><div class="ov"><div class="top"><button data-k="back">'+ic('back')+'</button><div class="ttl"><b></b><small></small></div><div class="wm" dir="ltr">SUPER<i>BOX</i></div></div>'+
  '<div class="mid" dir="ltr"><button data-k="rw">'+ic('rw',1)+'</button><button data-k="pp" class="pp">'+ic('pause')+'</button><button data-k="ff">'+ic('ff',1)+'</button></div>'+
  '<div class="btm"><div class="bar" dir="ltr"><span class="now">00:00:00</span><input type="range" min="0" max="1000" value="0"><span class="dur">00:00:00</span></div><div class="opts" dir="rtl">'+
- (tv?opt('eps','eps','الحلقات'):'')+opt('cc','cc','الترجمة')+opt('srv','srv','السيرفر')+opt('sp','sp','1X')+opt('q','q','تلقائي')+opt('fit','fit','طبيعي')+'</div></div></div>';
+ (tv?opt('eps','eps','الحلقات'):'')+opt('cc','cc','الترجمة')+opt('sp','sp','1X')+opt('q','q',list[i]?list[i].name:'تلقائي')+opt('fit','fit','طبيعي')+'</div></div></div>';
  document.body.appendChild(o);document.body.classList.add('playing');if(!had)rotate(true);
  function q(s){return o.querySelector(s)}
  var v=q('video'),ov=q('.ov'),range=q('input'),seeking=false,last=0,sec=-1,cue=[],subI=subs&&subs.length?0:-1,off=0,fit=0;
@@ -1287,14 +1289,15 @@ play=function(u,k,subs,next){
  function loadSub(n){subI=n;cue=[];caption();var s=subs[n];fetch(typeof s=='string'?s:s.url).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(x){if(t==token&&subI==n)cue=cues(x)}).catch(function(){})}
  function menu(title,items){var old=$('#apm');if(old)old.parentNode.removeChild(old);var m=document.createElement('div');m.id='apm';var h=document.createElement('p');h.textContent=title;m.appendChild(h);
   items.concat([['إغلاق',function(){}]]).forEach(function(it){var b=document.createElement('button');b.textContent=it[0];if(it[2])b.className='sel';b.onclick=function(){m.parentNode.removeChild(m);it[1]();if(t==token)wake()};m.appendChild(b)});o.appendChild(m);(m.querySelector('.sel')||m.querySelector('button')).focus()}
- function fail(){if(t!=token)return;tried[i]=1;for(var n=0;n<list.length;n++)if(!tried[n]){var m=n;setTimeout(function(){if(t==token)start(cur.e,m)},0);return}
+ function fail(){if(t!=token)return;tried[i]=1;for(var j=1;j<=list.length;j++){var n=(i+j)%list.length;if(!tried[n]){var m=n;setTimeout(function(){if(t==token)start(cur.e,m)},0);return}}
   menu('تعذر تشغيل الفيديو',[['إعادة المحاولة',function(){tried={};start(cur.e,i)}],['فتح خارجي',function(){location.href=u}]])}
  var act={back:function(){close()},pp:toggle,rw:function(){v.currentTime-=10},ff:function(){v.currentTime+=10},
   eps:function(){var a=seasonsOf(cur.l)[cur.s]||[],items=[];a.forEach(function(x,n){if(servers(x).length)items.push(['الحلقة '+(n+1),function(){tried={};save&&save();start(n+1)},n+1==cur.e])});menu('الموسم '+cur.s,items)},
-  cc:function(){if(!subs||!subs.length)return menu('لا توجد ترجمة لهذا العمل',[]);var items=[['إيقاف',function(){subI=-1;caption()},subI<0]];subs.forEach(function(s,n){items.push([s.label||'العربية',function(){loadSub(n)},subI==n])});items.push(['تأخير +0.5 ث',function(){off+=.5}],['تقديم -0.5 ث',function(){off-=.5}]);menu('الترجمة',items)},
-  srv:function(){var items=list.map(function(s,n){return[s.name,function(){tried={};save&&save();start(cur.e,n)},n==i]});if(hp&&hp.audioTracks&&hp.audioTracks.length>1)hp.audioTracks.forEach(function(a,n){items.push(['الصوت: '+(a.name||a.lang||n+1),function(){hp.audioTrack=n},hp.audioTrack==n])});if(canDl(u))items.push(['تنزيل',function(){download(u)}]);menu('السيرفر والصوت',items)},
+  cc:function(){var au=[];if(hp&&hp.audioTracks&&hp.audioTracks.length>1)hp.audioTracks.forEach(function(a,n){au.push(['الصوت: '+(a.name||a.lang||n+1),function(){hp.audioTrack=n},hp.audioTrack==n])});if(!subs||!subs.length)return menu(au.length?'الصوت':'لا توجد ترجمة لهذا العمل',au);var items=[['إيقاف',function(){subI=-1;caption()},subI<0]];subs.forEach(function(s,n){items.push([s.label||'العربية',function(){loadSub(n)},subI==n])});items.push(['تأخير +0.5 ث',function(){off+=.5}],['تقديم -0.5 ث',function(){off-=.5}]);menu('الترجمة',items.concat(au))},
   sp:function(){menu('السرعة',[.5,.75,1,1.25,1.5,2].map(function(n){return[n+'X',function(){v.playbackRate=n;label('sp',n+'X')},v.playbackRate==n]}))},
-  q:function(){var items=[['تلقائي',function(){if(hp)hp.currentLevel=-1;label('q','تلقائي')},!hp||hp.autoLevelEnabled]];if(hp)hp.levels.forEach(function(l,n){if(l.height)items.push([l.height+'p',function(){hp.currentLevel=n;label('q',l.height+'p')},!hp.autoLevelEnabled&&hp.currentLevel==n])});menu('الجودة',items)},
+  q:function(){var items=list.map(function(s,n){return[s.name,function(){tried={};save&&save();start(cur.e,n)},n==i]});
+   if(list.length==1&&hp&&hp.levels.length>1){items=[['تلقائي',function(){hp.currentLevel=-1;label('q','تلقائي')},hp.autoLevelEnabled]];hp.levels.forEach(function(l,n){if(l.height)items.push([l.height+'p',function(){hp.currentLevel=n;label('q',l.height+'p')},!hp.autoLevelEnabled&&hp.currentLevel==n])})}
+   if(canDl(u))items.push(['تنزيل',function(){download(u)}]);menu('الجودة',items)},
   fit:function(){fit=(fit+1)%3;v.style.objectFit=['contain','cover','fill'][fit];label('fit',['طبيعي','ملء الشاشة','تمديد'][fit])}};
  o.onclick=function(e){var b=e.target.closest('[data-k]');if(b){wake();act[b.getAttribute('data-k')]();return}if(e.target.closest('#apm,.bar'))return;if(ov.classList.contains('off'))wake();else ov.classList.add('off')};
  range.oninput=function(){seeking=true;wake();q('.now').textContent=clock(range.value/1000*v.duration||0)};
