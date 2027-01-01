@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<!--ui:40-->
+<!--ui:41-->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Superbox</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.13/hls.min.js"></script>
@@ -364,7 +364,7 @@ async function find() {
 }
 const QUALITIES=['1080p','720p','480p','360p'];
 const servers=v=>{if(!v)return[];if(v.qualities)return QUALITIES.filter(q=>v.qualities[q]).map(q=>({name:q,url:v.qualities[q]}));
- return(Array.isArray(v)?v:v.servers?v.servers:[v]).map(s=>({name:'تلقائي',url:typeof s=='string'?s:s.url})).filter(s=>s.url)};
+ return(Array.isArray(v)?v:v.servers?v.servers:[v]).map(s=>({name:'1080p',url:typeof s=='string'?s:s.url})).filter(s=>s.url)};
 const seasonsOf = (l) => l ? l.seasons || (l.episodes ? { 1: l.episodes } : {}) : {};
 async function open_(type, id) {
   const n = ++seq;
@@ -1275,7 +1275,7 @@ play=function(u,k,subs,next){
  o.innerHTML='<video playsinline></video><div class="sub" dir="auto"></div><div class="ov"><div class="top"><button data-k="back">'+ic('back')+'</button><div class="ttl"><b></b><small></small></div><div class="wm" dir="ltr">SUPER<i>BOX</i></div></div>'+
  '<div class="mid" dir="ltr"><button data-k="rw">'+ic('rw',1)+'</button><button data-k="pp" class="pp">'+ic('pause')+'</button><button data-k="ff">'+ic('ff',1)+'</button></div>'+
  '<div class="btm"><div class="bar" dir="ltr"><span class="now">00:00:00</span><input type="range" min="0" max="1000" value="0"><span class="dur">00:00:00</span></div><div class="opts" dir="rtl">'+
- (tv?opt('eps','eps','الحلقات'):'')+opt('cc','cc','الترجمة')+opt('sp','sp','1X')+opt('q','q',list[i]?list[i].name:'تلقائي')+opt('fit','fit','طبيعي')+'</div></div></div>';
+ (tv?opt('eps','eps','الحلقات'):'')+opt('cc','cc','الترجمة')+opt('sp','sp','1X')+opt('q','q',list[i]?list[i].name:'1080p')+opt('fit','fit','طبيعي')+'</div></div></div>';
  document.body.appendChild(o);document.body.classList.add('playing');if(!had)rotate(true);
  function q(s){return o.querySelector(s)}
  var v=q('video'),ov=q('.ov'),range=q('input'),seeking=false,last=0,sec=-1,cue=[],subI=subs&&subs.length?0:-1,off=0,fit=0;
@@ -1308,7 +1308,7 @@ play=function(u,k,subs,next){
  v.addEventListener('waiting',function(){o.classList.add('wait')});['playing','canplay'].forEach(function(n){v.addEventListener(n,function(){o.classList.remove('wait')})});v.addEventListener('ended',function(){keep(0)});
  if(subI>=0)loadSub(0);
  function go(){var r=v.play();if(r)r.catch(function(){});wake()}
- if(/\.m3u8(\?|$)/i.test(u)&&window.Hls&&Hls.isSupported()){var net=0,med=0;hp=new Hls({capLevelToPlayerSize:true,maxBufferLength:40,backBufferLength:30});hp.on(Hls.Events.MANIFEST_PARSED,function(){if(t==token)go()});
+ if(/\.m3u8(\?|$)/i.test(u)&&window.Hls&&Hls.isSupported()){var net=0,med=0;hp=new Hls({maxBufferLength:40,backBufferLength:30});hp.on(Hls.Events.MANIFEST_PARSED,function(){if(t!=token)return;if(hp.levels.length>1){var best=-1;hp.levels.forEach(function(l,n){if(l.height&&l.height<=1100&&(best<0||l.height>hp.levels[best].height))best=n});if(best>=0){hp.startLevel=best;hp.currentLevel=best;label('q',hp.levels[best].height+'p')}}go()});
   hp.on(Hls.Events.ERROR,function(e,d){if(!d.fatal||t!=token)return;if(d.type==Hls.ErrorTypes.MEDIA_ERROR&&!med++)hp.recoverMediaError();else if(d.type==Hls.ErrorTypes.NETWORK_ERROR&&!net++&&hp.levels&&hp.levels.length)hp.startLoad();else fail()});hp.loadSource(u);hp.attachMedia(v)}
  else{v.addEventListener('error',fail);v.src=u;go()}
  var first=q('.pp');if(first)first.focus();
