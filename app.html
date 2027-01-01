@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<!--ui:44-->
+<!--ui:46-->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Superbox</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.13/hls.min.js"></script>
@@ -177,7 +177,6 @@ setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el)},4100);
 </script>
 <header><b class="logo" dir="ltr">SUPER<i>BOX</i></b><div class="top"><button aria-label="بحث" data-a="search">⌕</button><button aria-label="المفضلة" data-a="tab" data-v="fav">♥</button></div></header>
 <main id="list"></main>
-<footer>This product uses the TMDB API but is not endorsed or certified by TMDB.</footer>
 <section id="page"></section>
 <nav></nav>
 <script>
@@ -283,7 +282,7 @@ async function draw() {
       const today = (/* @__PURE__ */ new Date()).toISOString().slice(0, 10);
       const [mine, tr, mv, tv] = await Promise.all([ready(), api("trending/all/week"), api("discover/movie", { sort_by: "primary_release_date.desc", "primary_release_date.lte": today, "vote_count.gte": 20 }), api("discover/tv", { sort_by: "first_air_date.desc", "first_air_date.lte": today, "vote_count.gte": 10 })]);
       const t = list(tr), f = (tr.results || []).find((r) => r.backdrop_path);
-      h = hero(tr.results || [], (tv.results || []).map((r) => __spreadProps(__spreadValues({}, r), { media_type: "tv" }))) + strip() + row("متاح للمشاهدة", mine) + row("الرائج هذا الأسبوع", t) + sections() + row("أحدث الأفلام", list(mv, "movie")) + row("أحدث المسلسلات", list(tv, "tv"));
+      h = hero(tr.results || [], (tv.results || []).map((r) => __spreadProps(__spreadValues({}, r), { media_type: "tv" }))) + strip() + '<div id="cont">' + contRow() + "</div>" + row("الرائج هذا الأسبوع", t) + sections() + row("أحدث الأفلام", list(mv, "movie")) + row("أحدث المسلسلات", list(tv, "tv"));
     } else if (tab == "co") {
       const q = __spreadProps(__spreadValues({}, coQuery(coI, coType)), { page: 1 }), d = await api("discover/" + coType, q);
       if (n != seq) return;
@@ -1397,9 +1396,8 @@ account=function(){
  var stats='<div class="nums"><div><b>'+n('movie')+'</b>أفلام</div><div><b>'+n('tv')+'</b>مسلسلات</div><div><b>'+fav.length+'</b>مفضلة</div></div>';
  if(s)top='<h2>حسابي</h2><div class="xfer ucard"><div class="av">'+icon('me')+'</div><h3>'+esc(s.name)+'</h3><small dir="ltr">'+esc(s.email)+'</small><div class="uid"><span>ID</span><b id="uid" dir="ltr">'+esc(s.id)+'</b><button data-u="copy">نسخ</button></div>'+stats+(note?'<small>'+esc(note)+'</small>':'')+(cloud()?'':'<small>الحساب محفوظ على هذا الجهاز فقط</small>')+'<button class="save" data-u="out">تسجيل الخروج</button></div>';
  else top='<h2>'+(mode=='new'?'إنشاء حساب':'تسجيل الدخول')+'</h2><div class="xfer form">'+(mode=='new'?field('un','text','اسم المستخدم'):'')+field('em','email','الإيميل')+field('pw','password','كلمة المرور (6 أحرف على الأقل)')+'<button class="main save" data-u="go">'+(mode=='new'?'إنشاء حساب':'تسجيل دخول')+'</button><button class="save" data-u="mode">'+(mode=='new'?'لدي حساب، تسجيل دخول':'إنشاء حساب جديد')+'</button></div>'+stats;
- var cont=seen.map(function(x){var l=last[x.type+x.id];return card(x).replace('</button>',(l?'<small class="dim">الموسم '+(+l.s)+' • الحلقة '+(+l.e)+'</small>':'')+'</button>')}).join('');
- return top+(cont?'<h2>تابع المشاهدة</h2><div class="row">'+cont+'</div>':'')+'<h2>المفضلة</h2>'+grid(fav)+
- (dl.length?'<h2>التنزيلات</h2>'+dl.map(function(d){return'<div class="dl"><b>'+esc(d.name)+'</b><button data-a="dlopen" data-v="'+esc(d.id)+'">تشغيل</button><button data-a="dldel" data-v="'+esc(d.id)+'">حذف</button></div>'}).join(''):'')};
+ return top+'<h2>المفضلة</h2>'+grid(fav)+
+ '<h2>التحميلات</h2>'+(dl.length?dl.map(function(d){return'<div class="dl"><span style="'+bg(img(d.p,'w185'))+'"></span><b>'+esc(d.name)+'</b><button data-a="dlopen" data-v="'+esc(d.id)+'">تشغيل</button><button data-a="dldel" data-v="'+esc(d.id)+'">حذف</button></div>'}).join(''):'<p class="note">لا توجد تحميلات بعد. من المشغل اضغط زر الجودة ثم «تنزيل».</p>')};
 document.addEventListener('click',async function(ev){var b=ev.target.closest('[data-u]');if(!b||b.disabled)return;var a=b.getAttribute('data-u');
  if(a=='mode'){mode=mode=='new'?'login':'new';draw();return}
  if(a=='copy'){var r=document.createRange();r.selectNodeContents($('#uid'));var sel=getSelection();if(sel){sel.removeAllRanges();sel.addRange(r)}var ok=document.execCommand&&document.execCommand('copy');b.textContent=ok?'تم النسخ':'حدد وانسخ';return}
@@ -1413,5 +1411,21 @@ document.addEventListener('visibilitychange',function(){if(document.hidden)sync(
 })();
 </script>
 <style>.form>*+*{margin-top:10px}.form .save{margin-top:10px}.ucard{text-align:center}.ucard h3{margin:8px 0 2px}.ucard small{display:block;color:#8d93a3;margin:6px 0}.ucard .av{width:72px;height:72px}.ucard .nums{padding:6px 0}
-.uid{display:flex;align-items:center;margin:10px 0;padding:8px 12px;background:#000;border:1px dashed #3a4050;border-radius:10px}.uid span{color:#e8101c;font-weight:bold}.uid b{flex:1;font-size:19px;letter-spacing:2px;user-select:all;-webkit-user-select:all}.uid button{padding:7px 12px}</style></body>
+.uid{display:flex;align-items:center;margin:10px 0;padding:8px 12px;background:#000;border:1px dashed #3a4050;border-radius:10px}.uid span{color:#e8101c;font-weight:bold}.uid b{flex:1;font-size:19px;letter-spacing:2px;user-select:all;-webkit-user-select:all}.uid button{padding:7px 12px}</style><script>
+function contRow(){var last=get('last',{});return seen.length?'<h2>تابع المشاهدة</h2><div class="row">'+seen.map(function(x){var l=last[x.type+x.id];return card(x).replace('</button>',(l?'<small class="dim">الموسم '+(+l.s)+' • الحلقة '+(+l.e)+'</small>':'')+'</button>')}).join('')+'</div>':''}
+(function(){var back=goBack;goBack=function(){var r=back();var c=$('#cont');if(c&&tab=='home'&&$('#page').style.display!='block'&&!$('#ap'))c.innerHTML=contRow();return r}})();
+</script><script>
+/* حول التطبيق */
+(function(){
+var open=false,base=account;
+function item(k,v){return '<div class="arow"><span>'+k+'</span><b>'+v+'</b></div>'}
+account=function(){return base()+'<div class="xfer about"><button class="abtn" data-about="1" aria-expanded="'+open+'"><span>حول التطبيق</span><i>'+(open?'▴':'▾')+'</i></button><div class="abody"'+(open?'':' hidden')+'>'+
+ '<div class="alogo" dir="ltr">SUPER<i>BOX</i></div><p>تطبيق لتصفح الأفلام والمسلسلات ومتابعة مشاهدتك.</p>'+
+ item('الإصدار','<span dir="ltr">46</span>')+item('الأجهزة','هاتف وشاشة أندرويد، والمتصفح')+item('المشغل','MP4 وHLS، واختيار الجودة والترجمة')+item('المزايا','بحث، تصنيفات، مفضلة، تابع المشاهدة')+item('التحميلات','ملفات الفيديو المباشرة داخل تطبيق الأندرويد')+item('معلومات الأعمال','TMDB')+
+ '<p class="attr" dir="ltr">This product uses the TMDB API but is not endorsed or certified by TMDB.</p></div></div>'};
+document.addEventListener('click',function(ev){var b=ev.target.closest('[data-about]');if(!b)return;open=!open;var d=b.parentNode.querySelector('.abody');d.hidden=!open;b.setAttribute('aria-expanded',open);b.querySelector('i').textContent=open?'▴':'▾'});
+})();
+</script>
+<style>.about{margin-top:22px;padding:4px 12px}.abtn{display:flex;width:100%;align-items:center;justify-content:space-between;background:none;padding:12px 2px;font-size:14px}.abtn i{font-style:normal;color:#e8101c}.abody{padding-bottom:8px}.abody[hidden]{display:none}
+.alogo{text-align:center;font:900 24px Arial;margin:4px 0}.alogo i{font-style:normal;color:#e8101c}.abody p{text-align:center;margin:6px 0 10px;font-size:12px}.arow{display:flex;justify-content:space-between;padding:9px 2px;border-top:1px solid #1d2029;font-size:12px}.arow span{color:#8d93a3;flex:none;margin-left:12px}.arow b{font-weight:normal;text-align:left}.abody .attr{font-size:10px;color:#6f7585;margin-top:12px}</style></body>
 </html>
