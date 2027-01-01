@@ -159,5 +159,12 @@
   "qualities": {
    "1080p": "https://cloud02.albox.co/episodes/6ca1d0c8-7f1f-4475-95b6-f98665ebcbf6.mp4"
   }
+ },
+ {
+  "tmdb_id": 1248832,
+  "type": "movie",
+  "qualities": {
+   "1080p": "https://web1112x.faselhdx.life/movies/%d9%81%d9%8a%d9%84%d9%85-digger-2026-%d9%85%d8%aa%d8%b1%d8%ac%d9%85"
+  }
  }
 ]
