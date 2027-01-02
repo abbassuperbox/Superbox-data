@@ -4,36 +4,24 @@
   "type": "tv",
   "seasons": {
    "1": [
-    [
-     {
-      "name": "سيرفر 1",
-      "url": "https://usercontent-media-cdn-w6d24e0iwmh45hhkfwkr.latencywriter-uplink.com/engine/hls2-c/01/19210/hviq0ioq4gun_,n,.urlset/master.m3u8?t=II88sryet7oeC0trMTudzf47bqS3ePViHVeqa_FU9ks&s=1798735736&e=14400&f=96053975&node=WP3l0TU+jNNMB29JkvW0ezHiOYiKYwThyTgPAD4r80M=&i=0.1&sp=2500&asn=207598&q=n&rq=IiMLUQBZ2w71Ti6Ft6yjzRHyJL53kJxnELyjAmST"
-     },
-     {
-      "name": "سيرفر 2",
-      "url": "https://usercontent-media-cdn-w6d24e0iwmh45hhkfwkr.latencywriter-uplink.com/engine/hls2-c/01/19210/hviq0ioq4gun_,n,.urlset/index-v1.m3u8?t=II88sryet7oeC0trMTudzf47bqS3ePViHVeqa_FU9ks&s=1798735736&e=14400&f=96053975&node=WP3l0TU+jNNMB29JkvW0ezHiOYiKYwThyTgPAD4r80M=&i=0.1&sp=2500&asn=207598&q=n&rq=IiMLUQBZ2w71Ti6Ft6yjzRHyJL53kJxnELyjAmST"
+    {
+     "qualities": {
+      "1080p": "https://usercontent-media-cdn-w6d24e0iwmh45hhkfwkr.latencywriter-uplink.com/engine/hls2-c/01/19210/hviq0ioq4gun_,n,.urlset/master.m3u8?t=II88sryet7oeC0trMTudzf47bqS3ePViHVeqa_FU9ks&s=1798735736&e=14400&f=96053975&node=WP3l0TU+jNNMB29JkvW0ezHiOYiKYwThyTgPAD4r80M=&i=0.1&sp=2500&asn=207598&q=n&rq=IiMLUQBZ2w71Ti6Ft6yjzRHyJL53kJxnELyjAmST",
+      "720p": "https://usercontent-media-cdn-w6d24e0iwmh45hhkfwkr.latencywriter-uplink.com/engine/hls2-c/01/19210/hviq0ioq4gun_,n,.urlset/index-v1.m3u8?t=II88sryet7oeC0trMTudzf47bqS3ePViHVeqa_FU9ks&s=1798735736&e=14400&f=96053975&node=WP3l0TU+jNNMB29JkvW0ezHiOYiKYwThyTgPAD4r80M=&i=0.1&sp=2500&asn=207598&q=n&rq=IiMLUQBZ2w71Ti6Ft6yjzRHyJL53kJxnELyjAmST"
      }
-    ],
-    [
-     {
-      "name": "سيرفر 1",
-      "url": "https://usercontent-media-cdn-w6d2mqgdbmysvmw0rswd.latencywriter-uplink.com/engine/hls2-c/01/19220/d2yrnryopwb7_,n,.urlset/master.m3u8?t=FF__f4KSK9v54s6aubXlAF3rA_bAdSjVSPzhmGY1OgM&s=1798735967&e=14400&f=96100288&node=CLm2eOGRevSTZgyQx/PcAgJtEg7gAsCvmvCAHOJD8TQ=&i=0.1&sp=2500&asn=207598&q=n&rq=IiMLUQBZ2w71Ti6Ft6yjzRHyJL53kJxnELyjAmST"
-     },
-     {
-      "name": "سيرفر 2",
-      "url": "https://usercontent-media-cdn-w6d2mqgdbmysvmw0rswd.latencywriter-uplink.com/engine/hls2-c/01/19220/d2yrnryopwb7_,n,.urlset/index-v1.m3u8?t=FF__f4KSK9v54s6aubXlAF3rA_bAdSjVSPzhmGY1OgM&s=1798735967&e=14400&f=96100288&node=CLm2eOGRevSTZgyQx/PcAgJtEg7gAsCvmvCAHOJD8TQ=&i=0.1&sp=2500&asn=207598&q=n&rq=IiMLUQBZ2w71Ti6Ft6yjzRHyJL53kJxnELyjAmST"
+    },
+    {
+     "qualities": {
+      "1080p": "https://usercontent-media-cdn-w6d2mqgdbmysvmw0rswd.latencywriter-uplink.com/engine/hls2-c/01/19220/d2yrnryopwb7_,n,.urlset/master.m3u8?t=FF__f4KSK9v54s6aubXlAF3rA_bAdSjVSPzhmGY1OgM&s=1798735967&e=14400&f=96100288&node=CLm2eOGRevSTZgyQx/PcAgJtEg7gAsCvmvCAHOJD8TQ=&i=0.1&sp=2500&asn=207598&q=n&rq=IiMLUQBZ2w71Ti6Ft6yjzRHyJL53kJxnELyjAmST",
+      "720p": "https://usercontent-media-cdn-w6d2mqgdbmysvmw0rswd.latencywriter-uplink.com/engine/hls2-c/01/19220/d2yrnryopwb7_,n,.urlset/index-v1.m3u8?t=FF__f4KSK9v54s6aubXlAF3rA_bAdSjVSPzhmGY1OgM&s=1798735967&e=14400&f=96100288&node=CLm2eOGRevSTZgyQx/PcAgJtEg7gAsCvmvCAHOJD8TQ=&i=0.1&sp=2500&asn=207598&q=n&rq=IiMLUQBZ2w71Ti6Ft6yjzRHyJL53kJxnELyjAmST"
      }
-    ],
-    [
-     {
-      "name": "سيرفر 1",
-      "url": "https://usercontent-media-cdn-w6d2kuc3ehpz4wnczfyz.latencywriter-uplink.com/engine/hls2-c/01/19286/nskqoh9ybobi_,n,.urlset/master.m3u8?t=7MKbtvfszv62NLD-CCXgGPsGvnoiew456qpFIobbJM0&s=1798736026&e=14400&f=96430753&node=W0Eal1TCu6vKjufsbvsR9gTCaYp52FbWUD5hPtoMpTc=&i=0.1&sp=2500&asn=207598&q=n&rq=IiMLUQBZ2w71Ti6Ft6yjzRHyJL53kJxnELyjAmST"
-     },
-     {
-      "name": "سيرفر 2",
-      "url": "https://vk6-6.vkuser.net/?expires=1798995488907&srcIp=185.158.20.89&pr=40&srcAg=CHROME_ANDROID&ch=-1622018465&ms=95.142.206.165&type=1&sig=UxZmm5S-5t0&ct=6&urls=178.237.23.208%3B95.163.35.199&clientType=14&appId=512000384397&zs=43&id=22318449822460"
+    },
+    {
+     "qualities": {
+      "1080p": "https://pub-1ad4100ee8c74b5f9f74391fca69426c.r2.dev/series/%5BSHOOF.VIP%5D_Eshref.Tek.S01E01.1080p.mp4",
+      "720p": "https://vk6-6.vkuser.net/?expires=1798995488907&srcIp=185.158.20.89&pr=40&srcAg=CHROME_ANDROID&ch=-1622018465&ms=95.142.206.165&type=1&sig=UxZmm5S-5t0&ct=6&urls=178.237.23.208%3B95.163.35.199&clientType=14&appId=512000384397&zs=43&id=22318449822460"
      }
-    ]
+    }
    ]
   }
  },
