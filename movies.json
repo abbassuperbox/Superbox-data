@@ -173,5 +173,18 @@
   "qualities": {
    "1080p": "https://cdn9.albox.co/storage/CLOUD01/episodes/7baa39f5-6d67-48b9-be02-94513fa61192.mp4"
   }
+ },
+ {
+  "tmdb_id": 337982,
+  "type": "tv",
+  "seasons": {
+   "1": [
+    {
+     "qualities": {
+      "1080p": "https://aflm-s4-xub.cdnz.quest/yh5chl3omhikjnl75yukr6boxjwbiz3czokezp5omc4fyn4ewdeqilicqkza/v.mp4"
+     }
+    }
+   ]
+  }
  }
 ]
